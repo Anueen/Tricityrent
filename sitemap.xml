@@ -32,7 +32,7 @@
         <loc>https://www.tricityrent.com/Offices/</loc>
     </url>
     <url>
-        <loc>https://www.tricityrent.com/PG_House/</loc>
+        <loc>https://www.tricityrent.com/pg-house/</loc>
     </url>
 
     <!-- Legal -->
@@ -42,5 +42,7 @@
     <url>
         <loc>https://www.tricityrent.com/legal/terms/</loc>
     </url>
-
+    <url>
+        <loc>https://www.tricityrent.com/pg-house/pg-chandigarh/</loc>
+    </url>
 </urlset>
