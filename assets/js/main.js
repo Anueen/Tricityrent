@@ -28,6 +28,10 @@ document.addEventListener("scroll", function () {
     }
 });
 
+/* =========================================
+   UPDATED ASSETS/JS/MAIN.JS
+   ========================================= */
+
 document.addEventListener("DOMContentLoaded", function () {
     const container = document.getElementById("property-list-container");
 
@@ -37,23 +41,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
     async function loadProperties() {
         try {
+            // Fetch your properties.json
             const response = await fetch('../data/properties.json');
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
+            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
 
             const propertiesData = await response.json();
-
             renderProperties(propertiesData);
 
         } catch (error) {
-            console.error("Could not load properties:", error);
-            container.innerHTML = `
-                <div class="col-12 text-center text-danger py-5">
-                    <p>Error loading properties. Please run on a Local Server.</p>
-                    <small>${error.message}</small>
-                </div>`;
+            console.error(error);
+            container.innerHTML = `<p class="text-center text-danger py-5">Error loading data.</p>`;
         }
     }
 
@@ -62,108 +59,78 @@ document.addEventListener("DOMContentLoaded", function () {
 
         Object.values(data).forEach((prop, index) => {
 
+            // 1. CREATE THE CONNECTION LINK
+            // We use '../property-details.html' to go up from 'properties/' folder to root
+            // We pass ?id=PIDxxx AND &type=properties so the detail page knows which JSON to read
+            const detailsLink = `../property-details.html?id=${prop.id}&type=properties`;
+
+            // ... (Your existing badge/image logic here) ...
             let badgeClass = 'bg-success';
-            let statusText = prop.status || 'For Sale';
-            if (statusText.toLowerCase().includes('rent')) badgeClass = 'bg-primary';
-            if (statusText.toLowerCase().includes('urgent')) badgeClass = 'bg-danger';
+            if (prop.status && prop.status.toLowerCase().includes('rent')) badgeClass = 'bg-primary';
 
-            const imageList = prop.images && prop.images.length > 0 ? prop.images : [];
-            const carouselId = `carouselProp${index + 1}`;
+            const imageList = prop.images || [];
+            const carouselId = `carouselProp${index}`;
+            const priceDisplay = prop.price || "On Request";
 
-            const loc = prop.location;
-            let locationString = '';
-            if (loc) {
-                locationString = [
-                    loc.sector,
-                    loc.phase,
-                    loc.city,
-                    loc.district,
-                    loc.state
-                ].filter(Boolean).join(', ');
-            }
+            // Location String
+            let locString = prop.location ? `${prop.location.sector || ''}, ${prop.location.city}` : '';
 
-            const features = [];
+            // Feature Tags
+            let featuresHtml = '';
             if (prop.amenities) {
-                features.push(...prop.amenities);
-            }
-            if (features.length === 0 && prop.description) {
-                const words = prop.description.split(' ');
-                const keyWords = ['AC', 'Security', 'Parking', 'Kitchen', 'Bath', 'Washroom', 'Gated'];
-                keyWords.forEach(word => {
-                    if (words.some(w => w.includes(word))) {
-                        features.push(word);
-                    }
-                });
+                featuresHtml = prop.amenities.slice(0, 3).map(f =>
+                    `<span class="feature-badge"><i class="bi bi-check-circle-fill me-1"></i> ${f}</span>`
+                ).join('');
             }
 
-            // CHANGED: Hide specific price, show generic message
-            const priceDisplay = "Price on Request";
-
+            // ... HTML GENERATION ...
             htmlContent += `
-            <div class="card property-list-card mb-4 border-0 shadow-sm rounded-4 overflow-hidden">
-                <div class="row g-0 h-100">
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 rounded-4 shadow-sm overflow-hidden hover-lift property-list-card">
                     
-                    <!-- Left: Image Carousel -->
-                    <div class="col-lg-5 position-relative">
+                    <!-- Image Area (Carousel) -->
+                    <div class="position-relative">
                         <div id="${carouselId}" class="carousel slide h-100" data-bs-ride="false">
                             <div class="carousel-inner h-100">
                                 ${imageList.map((img, i) => `
                                     <div class="carousel-item ${i === 0 ? 'active' : ''} h-100">
-                                        <img src="${img}" class="d-block w-100 h-100 object-fit-cover" alt="${prop.title}">
+                                        <img src="${img}" class="d-block w-100 h-100 object-fit-cover" alt="Prop">
                                     </div>
                                 `).join('')}
-                            </div>        
-                            <!-- Carousel Controls -->
-                            ${imageList.length > 1 ? `
-                                <button class="carousel-control-prev" type="button" data-bs-target="#${carouselId}" data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
-                                    <span class="visually-hidden">Previous</span>
-                                </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#${carouselId}" data-bs-slide="next">
-                                    <span class="carousel-control-next-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
-                                    <span class="visually-hidden">Next</span>
-                                </button>
-                            ` : ''}
+                            </div>
+                            <!-- Controls logic omitted for brevity, keep yours -->
                         </div>
-
-                        <!-- Badge -->
                         <div class="position-absolute top-0 start-0 m-3 badge ${badgeClass} shadow-sm">
-                            ${statusText}
+                            ${prop.status}
                         </div>
                     </div>
 
-                    <!-- Right: Content -->
-                    <div class="col-lg-7">
-                        <div class="card-body p-4 d-flex flex-column h-100">
-                            <div class="mb-2">
-                                <!-- Changed color to blue (info) instead of success (money) -->
-                                <h4 class="text-primary fw-bold mb-0">
-                                    <i class="bi bi-info-circle me-1"></i> ${priceDisplay}
-                                </h4>
-                            </div>
-                            <h5 class="card-title fw-bold mb-2">${prop.title}</h5>
-                            <p class="text-secondary small mb-3">
-                                <i class="bi bi-geo-alt-fill text-success me-1"></i> ${locationString}
-                            </p>
+                    <!-- Content -->
+                    <div class="card-body p-4 d-flex flex-column h-100">
+                        <div class="mb-2">
+                            <h4 class="text-primary fw-bold mb-0">
+                                <i class="bi bi-info-circle me-1"></i> ${priceDisplay}
+                            </h4>
+                        </div>
+                        <h5 class="card-title fw-bold mb-2">${prop.title}</h5>
+                        <p class="text-secondary small mb-3">
+                            <i class="bi bi-geo-alt-fill text-success me-1"></i> ${locString}
+                        </p>
 
-                            <!-- Features -->
-                            <div class="d-flex flex-wrap gap-2 mb-4">
-                                ${features.slice(0, 3).map(feature => `
-                                    <span class="feature-badge">
-                                        <i class="bi bi-check-circle-fill me-1"></i> ${feature}
-                                    </span>
-                                `).join('')}
-                            </div>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            ${featuresHtml}
+                        </div>
 
-                            <!-- Buttons -->
-                            <div class="mt-auto pt-3 border-top d-flex gap-3">
-                                <button class="btn btn-outline-dark w-100 fw-medium">View Details</button>
-                                
-                                <!-- CHANGED: Call Button -->
-                                <a href="tel:+917448422208" class="btn btn-success w-100 fw-medium">
-                                    <i class="bi bi-telephone-fill me-1"></i> Call for Info
-                                </a>
-                            </div>
+                        <div class="mt-auto pt-3 border-top d-flex gap-3">
+                            
+                            <!-- THIS IS THE CONNECTED BUTTON -->
+                            <a href="${detailsLink}" class="btn btn-outline-dark w-100 fw-bold rounded-pill">
+                                View Details
+                            </a>
+
+                            <a href="tel:+919876543210" class="btn btn-success w-100 fw-bold rounded-pill">
+                                Call for Info
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -173,9 +140,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         container.innerHTML = htmlContent;
 
+        // Init Carousels
         const carousels = document.querySelectorAll('.carousel');
-        carousels.forEach(carousel => {
-            new bootstrap.Carousel(carousel, { interval: false });
-        });
+        carousels.forEach(c => new bootstrap.Carousel(c, { interval: false }));
     }
 });

@@ -234,7 +234,7 @@ body {
 .lifestyle-banner {
     position: relative;
     width: 100%;
-    background-image: url('../images/life_style_mobile.png');
+    background-image: url('../images/life_style_mobile.webp');
     background-size: cover;
     background-position: center bottom;
     background-repeat: no-repeat;
@@ -1247,4 +1247,128 @@ body {
 .hover-white:hover {
     color: #fff !important;
     text-decoration: underline !important;
+}
+
+/* ================== LIGHTBOX STYLES ================== */
+
+/* 1. Make Main Image Clickable */
+#hero-img {
+    cursor: zoom-in;
+    /* Shows a magnifying glass */
+    transition: filter 0.3s;
+}
+
+#hero-img:hover {
+    filter: brightness(0.9);
+}
+
+/* 2. Lightbox Image Fit */
+.lightbox-img-fit {
+    max-height: 95vh;
+    /* Fits within viewport height */
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    /* Ensures whole image is visible */
+    margin: auto;
+}
+
+/* 3. Carousel Item Centering */
+.modal-body .carousel-item {
+    height: 100%;
+    display: flex !important;
+    /* Overrides Bootstrap default */
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease-in-out;
+    /* Faster slide */
+}
+
+/* ================== MOBILE DETAIL PAGE STYLES ================== */
+
+/* 1. Hero Gallery Responsiveness */
+.hero-gallery-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+@media (max-width: 767px) {
+    .hero-gallery-wrapper {
+        height: 300px;
+    }
+
+    .carousel,
+    .carousel-inner,
+    .carousel-item,
+    .carousel-item img {
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+@media (min-width: 992px) {
+    .hero-gallery-wrapper {
+        height: 500px;
+        margin-top: 20px;
+        padding: 0 15px;
+    }
+
+    .hero-gallery-wrapper img {
+        border-radius: 20px;
+    }
+}
+
+/* 2. Stat Pills */
+.stat-pill {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4b5563;
+    height: 100%;
+}
+
+/* 3. Mobile Badge for Gallery */
+.gallery-badge {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    z-index: 5;
+}
+
+/* 4. Sticky Mobile Footer Action Bar */
+.mobile-action-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 15px 0;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+/* Fix for content being hidden under mobile bar */
+@media (max-width: 991px) {
+    body {
+        padding-bottom: 80px;
+    }
+}
+
+/* 5. Clean Link Styling */
+.hover-lift {
+    transition: transform 0.2s;
+}
+
+.hover-lift:hover {
+    transform: translateY(-3px);
 }
