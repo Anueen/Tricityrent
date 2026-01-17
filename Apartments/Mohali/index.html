@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apartments in Mohali - TricityRent</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+
+    <style>
+        /* MOHALI THEME */
+        .hero-mohali {
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.8)),
+                url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: #16a34a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top bg-white border-bottom">
+        <div class="container-xl">
+            <a class="navbar-brand" href="../../index.html">
+                <img src="../../assets/images/Logo1.png" alt="HouseHunt" height="40">
+            </a>
+            <button class="navbar-toggler border-0 p-2" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarContent">
+                <i class="bi bi-list fs-1 text-secondary"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <div class="navbar-nav mx-auto d-none d-lg-flex align-items-center gap-3">
+                    <a class="nav-link fw-bold text-secondary" href="../../index.html">Home</a>
+                    <a class="nav-link fw-bold text-secondary" href="../../Apartment/index.html">All Cities</a>
+                    <a class="nav-link fw-bold text-success active" href="#">Mohali</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-mohali">
+        <div class="container text-center text-white z-2">
+            <span class="badge bg-white text-primary px-3 py-2 rounded-pill mb-3 fw-bold ls-1">IT Hub of Punjab</span>
+            <h1 class="display-3 fw-bold mb-3">Apartments in <span class="text-success">Mohali</span></h1>
+            <p class="lead text-white-50 mx-auto mb-5" style="max-width: 600px;">
+                Find your dream home near Airport Road, Aerocity, Sector 82, and Kharar.
+            </p>
+            <a href="#listings" class="btn btn-light text-dark btn-lg rounded-pill px-5 fw-bold shadow-lg hover-lift">
+                Explore Flats
+            </a>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="py-5 bg-light" style="margin-top: -50px; position: relative; z-index: 10;">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center shadow-sm">
+                        <i class="bi bi-buildings-fill fs-1 text-primary mb-2"></i>
+                        <h4 class="fw-bold">Modern Societies</h4>
+                        <p class="small text-secondary mb-0">Gated & Secure</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center shadow-sm">
+                        <i class="bi bi-airplane-fill fs-1 text-info mb-2"></i>
+                        <h4 class="fw-bold">Airport Road</h4>
+                        <p class="small text-secondary mb-0">Prime Connectivity</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center shadow-sm">
+                        <i class="bi bi-lightning-charge-fill fs-1 text-warning mb-2"></i>
+                        <h4 class="fw-bold">IT City</h4>
+                        <p class="small text-secondary mb-0">Near Quark City & Bestech</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LISTINGS -->
+    <section class="py-5 bg-white" id="listings">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-end mb-4 border-bottom pb-3">
+                <h2 class="fw-bold text-dark mb-0">Top Listings in Mohali</h2>
+                <span class="text-primary fw-bold" id="listing-count">Loading...</span>
+            </div>
+
+            <div class="row g-4" id="property-container">
+                <div class="text-center py-5 w-100">
+                    <div class="spinner-border text-primary"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MOBILE NAV -->
+    <div id="mobileBottomNav" class="fixed-bottom d-block d-lg-none z-3 pb-3 px-3 transition-nav">
+        <div class="mobile-nav-container shadow-lg border">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="../../index.html" class="mobile-nav-item"><i class="bi bi-house"></i><span>Home</span></a>
+                <a href="../../properties/index.html" class="mobile-nav-item"><i
+                        class="bi bi-building"></i><span>Buy</span></a>
+                <a href="#" class="mobile-nav-item active"><i class="bi bi-geo-alt"></i><span>Mohali</span></a>
+                <a href="../../contact-us/index.html" class="mobile-nav-item"><i
+                        class="bi bi-chat"></i><span>Contact</span></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const container = document.getElementById("property-container");
+            const countLabel = document.getElementById("listing-count");
+
+            try {
+                // 1. Fetch JSON
+                const response = await fetch('../../data/apartments.json');
+                const data = await response.json();
+
+                // 2. Filter for MOHALI
+                const filtered = Object.values(data).filter(item =>
+                    item.location && item.location.city.toLowerCase() === "mohali"
+                );
+
+                countLabel.innerText = `${filtered.length} Properties Found`;
+
+                if (filtered.length === 0) {
+                    container.innerHTML = `<div class="col-12 text-center py-5"><h5>No properties found in Mohali currently.</h5></div>`;
+                    return;
+                }
+
+                // 3. Render
+                let html = "";
+                filtered.forEach(prop => {
+                    const img = (prop.images && prop.images[0]) ? prop.images[0] : (prop.image || 'https://via.placeholder.com/400');
+
+                    let priceTag = prop.price;
+                    if (typeof prop.price === 'object') priceTag = "View Prices";
+
+                    const link = `../../property-details.html?id=${prop.id}&type=apartments`;
+
+                    html += `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 rounded-4 shadow-sm overflow-hidden hover-lift">
+                            <div class="position-relative">
+                                <img src="${img}" class="card-img-top object-fit-cover" style="height: 250px;" alt="${prop.title}">
+                                <div class="position-absolute top-0 end-0 m-3">
+                                    <span class="badge bg-white text-dark shadow fw-bold">${priceTag}</span>
+                                </div>
+                                <div class="position-absolute bottom-0 start-0 m-3">
+                                    <span class="badge bg-primary shadow">${prop.category || prop.type}</span>
+                                </div>
+                            </div>
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold text-truncate">${prop.title}</h5>
+                                <p class="text-secondary small mb-3"><i class="bi bi-geo-alt-fill text-danger"></i> ${prop.location.sector}, ${prop.location.city}</p>
+                                
+                                <div class="d-flex gap-2 mb-3">
+                                    ${(prop.features || []).slice(0, 2).map(f => `<span class="badge bg-light text-secondary border fw-normal">${f}</span>`).join('')}
+                                </div>
+
+                                <a href="${link}" class="btn btn-outline-primary w-100 rounded-pill fw-bold">View Details</a>
+                            </div>
+                        </div>
+                    </div>`;
+                });
+                container.innerHTML = html;
+
+            } catch (error) {
+                console.error(error);
+                container.innerHTML = `<p class="text-danger text-center">Error loading data.</p>`;
+            }
+        });
+    </script>
+</body>
+
+</html>

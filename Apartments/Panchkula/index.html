@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apartments in Panchkula - TricityRent</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+
+    <style>
+        .hero-pkl {
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7)),
+                url('https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 65vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top bg-white border-bottom">
+        <div class="container-xl">
+            <a class="navbar-brand" href="../../index.html"><img src="../../assets/images/Logo1.png" alt="HouseHunt"
+                    height="40"></a>
+            <div class="ms-auto"><a href="../../index.html" class="btn btn-outline-dark rounded-pill">Home</a></div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-pkl text-white text-center">
+        <div class="container">
+            <span class="badge bg-success px-3 py-2 rounded-pill mb-3">Serene Living</span>
+            <h1 class="display-3 fw-bold mb-3">Living in Panchkula</h1>
+            <p class="lead text-white-50 mx-auto mb-5" style="max-width: 600px;">
+                Luxury homes in MDC and Sector 20 with Shivalik views.
+            </p>
+            <a href="#listings" class="btn btn-success btn-lg rounded-pill px-5 fw-bold shadow-lg">View Homes</a>
+        </div>
+    </section>
+
+    <!-- LISTINGS -->
+    <section class="py-5 bg-light" id="listings">
+        <div class="container">
+            <h3 class="fw-bold mb-4">Properties in Panchkula</h3>
+            <div class="row g-4" id="property-container"></div>
+        </div>
+    </section>
+
+    <!-- MOBILE NAV -->
+    <div id="mobileBottomNav" class="fixed-bottom d-block d-lg-none z-3 pb-3 px-3 transition-nav">
+        <div class="mobile-nav-container shadow-lg border">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="../../index.html" class="mobile-nav-item"><i class="bi bi-house"></i><span>Home</span></a>
+                <a href="../../properties/index.html" class="mobile-nav-item"><i
+                        class="bi bi-building"></i><span>Buy</span></a>
+                <a href="#" class="mobile-nav-item active"><i class="bi bi-geo-alt"></i><span>Panchkula</span></a>
+                <a href="../../contact-us/index.html" class="mobile-nav-item"><i
+                        class="bi bi-chat"></i><span>Contact</span></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const container = document.getElementById("property-container");
+            try {
+                const response = await fetch('../../data/apartments.json');
+                const data = await response.json();
+                const filtered = Object.values(data).filter(item => item.location.city.toLowerCase() === "panchkula");
+
+                if (filtered.length === 0) { container.innerHTML = "<p>No properties found.</p>"; return; }
+
+                container.innerHTML = filtered.map(prop => `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 rounded-4 shadow-sm overflow-hidden hover-lift">
+                            <div class="position-relative">
+                                <img src="${prop.images[0]}" class="card-img-top object-fit-cover" style="height: 250px;">
+                                <span class="badge bg-success position-absolute bottom-0 start-0 m-3">${prop.category}</span>
+                            </div>
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold">${prop.title}</h5>
+                                <p class="small text-secondary"><i class="bi bi-geo-alt-fill text-danger"></i> ${prop.location.sector}, ${prop.location.city}</p>
+                                <a href="../../property-details.html?id=${prop.id}&type=apartments" class="btn btn-outline-success w-100 rounded-pill fw-bold">View Details</a>
+                            </div>
+                        </div>
+                    </div>`).join('');
+            } catch (error) { console.error(error); }
+        });
+    </script>
+</body>
+
+</html>

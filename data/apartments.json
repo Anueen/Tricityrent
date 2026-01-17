@@ -1,82 +1,364 @@
 {
-    "APT001": {
-        "id": "APT001",
-        "title": "Luxury 3 BHK High Rise",
+    "MOH_001": {
+        "id": "MOH_001",
+        "title": "Luxury 3 BHK Near Airport Road",
         "type": "3 BHK",
         "category": "Sale",
         "status": "Ready to Move",
-        "price": "₹85,00,000",
+        "price": "₹65,00,000",
+        "location": {
+            "sector": "Sector 82, IT City",
+            "city": "Mohali"
+        },
+        "area": "1650 Sq.Ft",
+        "possession": "Immediate",
+        "features": [
+            "Gated Society",
+            "Near International Airport",
+            "Modular Kitchen",
+            "Power Backup"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
+        ],
+        "description": "Premium 3 BHK apartment in a high-rise society on Airport Road. Features wide balconies, branded fittings, and is walking distance from Quark City and Bestech Mall."
+    },
+    "MOH_002": {
+        "id": "MOH_002",
+        "title": "Fully Furnished 1 BHK Studio",
+        "type": "1 BHK",
+        "category": "Rent",
+        "status": "Available",
+        "price": "₹14,500 / mo",
+        "location": {
+            "sector": "Sector 127",
+            "city": "Mohali"
+        },
+        "area": "650 Sq.Ft",
+        "possession": "Ready",
+        "features": [
+            "AC & Geyser Installed",
+            "Wi-Fi Included",
+            "Refrigerator",
+            "Balcony"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80"
+        ],
+        "description": "Perfect for IT professionals. This 1 BHK unit comes with a double bed, wardrobe, and working kitchen. Located in a secure gated community with 24/7 security."
+    },
+    "MOH_003": {
+        "id": "MOH_003",
+        "title": "Independent Floor 2 BHK",
+        "type": "2 BHK",
+        "category": "Sale",
+        "status": "Resale",
+        "price": "₹38,00,000",
+        "location": {
+            "sector": "Sunny Enclave",
+            "city": "Mohali"
+        },
+        "area": "1100 Sq.Ft",
+        "possession": "Ready to Move",
+        "features": [
+            "Independent Roof Rights",
+            "Car Parking",
+            "Park Facing",
+            "Near Market"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80"
+        ],
+        "description": "Corner property with excellent ventilation. 2nd floor with roof rights. Quiet neighborhood close to Gillco Valley and North Country Mall."
+    },
+    "CHD_001": {
+        "id": "CHD_001",
+        "title": "Classic 2 BHK Floor",
+        "type": "2 BHK",
+        "category": "Rent",
+        "status": "Available",
+        "price": "₹22,000 / mo",
+        "location": {
+            "sector": "Sector 44-D",
+            "city": "Chandigarh"
+        },
+        "area": "10 Marla Floor",
+        "possession": "Immediate",
+        "features": [
+            "First Floor",
+            "Renovated Washrooms",
+            "Green Park View",
+            "Car Parking"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1502005229766-31e7ad666011?auto=format&fit=crop&w=800&q=80"
+        ],
+        "description": "Recently renovated floor in the heart of Chandigarh. Close to Burail market and easy access to public transport. Ideal for small families."
+    },
+    "CHD_002": {
+        "id": "CHD_002",
+        "title": "Modern Housing Complex Flat",
+        "type": "3 BHK",
+        "category": "Sale",
+        "status": "Ready to Move",
+        "price": "₹1.25 Cr",
+        "location": {
+            "sector": "Manimajra (MHC)",
+            "city": "Chandigarh"
+        },
+        "area": "1800 Sq.Ft",
+        "possession": "Transferable",
+        "features": [
+            "Duplex Unit",
+            "Gated Society",
+            "24h Water",
+            "Shopping Complex Inside"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1600596542815-2a4d9f10131e?auto=format&fit=crop&w=800&q=80"
+        ],
+        "description": "Rare duplex flat in MHC Manimajra. Peaceful society with parks, schools, and daily needs shops within the complex."
+    },
+    "CHD_003": {
+        "id": "CHD_003",
+        "title": "Budget 1 Room Set",
+        "type": "1 RK",
+        "category": "Rent",
+        "status": "Available",
+        "price": "₹10,000 / mo",
+        "location": {
+            "sector": "Sector 37",
+            "city": "Chandigarh"
+        },
+        "area": "250 Sq.Ft",
+        "possession": "Immediate",
+        "features": [
+            "Attached Washroom",
+            "Separate Entry",
+            "Includes Water Bill",
+            "Near Coaching Centers"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=800&q=80"
+        ],
+        "description": "Clean and safe 1 room set with kitchenette and attached bath. Preferred for students or working bachelors."
+    },
+    "KHA_001": {
+        "id": "KHA_001",
+        "title": "Spacious 3 BHK Independent Floor",
+        "type": "3 BHK",
+        "category": "Sale",
+        "status": "Brand New",
+        "price": "₹42,90,000",
+        "location": {
+            "sector": "Sector 115",
+            "city": "Kharar"
+        },
+        "area": "1350 Sq.Ft",
+        "possession": "Ready to Move",
+        "features": [
+            "Lift Available",
+            "Stilt Parking",
+            "Modular Kitchen",
+            "False Ceiling"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1484154218962-a1c002085d2f?auto=format&fit=crop&w=800&q=80"
+        ],
+        "description": "Brand new construction on Kharar-Landran road. High-quality construction with Kajaria tiles and Jaquar fittings. Loan available from all major banks."
+    },
+    "KHA_002": {
+        "id": "KHA_002",
+        "title": "Affordable 2 BHK Flat",
+        "type": "2 BHK",
+        "category": "Rent",
+        "status": "Available",
+        "price": "₹11,000 / mo",
+        "location": {
+            "sector": "Gulmohar City",
+            "city": "Kharar"
+        },
+        "area": "950 Sq.Ft",
+        "possession": "Immediate",
+        "features": [
+            "Semi-Furnished",
+            "Gated Colony",
+            "CCTV Security",
+            "Fans & Lights Installed"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80"
+        ],
+        "description": "Best value for money. 2 bedrooms with wardrobes and modular kitchen. Direct connectivity to Chandigarh University."
+    },
+    "KHA_003": {
+        "id": "KHA_003",
+        "title": "1 BHK Furnished Apartment",
+        "type": "1 BHK",
+        "category": "Sale",
+        "status": "Resale",
+        "price": "₹21,00,000",
+        "location": {
+            "sector": "Omega City",
+            "city": "Kharar"
+        },
+        "area": "600 Sq.Ft",
+        "possession": "Ready",
+        "features": [
+            "Rental Income Asset",
+            "Furnished",
+            "Society Park",
+            "Low Maintenance"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80"
+        ],
+        "description": "Excellent investment property already generating rental income. Fully furnished unit in a populated society."
+    },
+    "ZIR_001": {
+        "id": "ZIR_001",
+        "title": "Luxury 3 BHK on VIP Road",
+        "type": "3 BHK",
+        "category": "Sale",
+        "status": "Under Construction",
+        "price": "₹62,00,000",
         "location": {
             "sector": "VIP Road",
             "city": "Zirakpur"
         },
-        "area": "1850 Sq.Ft",
+        "area": "1750 Sq.Ft",
+        "possession": "Dec 2025",
         "features": [
-            "Club House",
-            "Pool View",
-            "Modular Kitchen"
+            "Club House & Pool",
+            "Double Height Balcony",
+            "Gymnasium",
+            "Shopping Arcade"
         ],
-        "image": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80",
-        "description": "A premium high-rise apartment offering stunning pool views and modern amenities. Located on VIP Road, close to all major markets."
+        "images": [
+            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80"
+        ],
+        "description": "Live the high life on VIP Road. A premium society offering resort-style living with 70% open green area."
     },
-    "APT002": {
-        "id": "APT002",
-        "title": "Affordable 2 BHK Flat",
-        "type": "2 BHK",
+    "ZIR_002": {
+        "id": "ZIR_002",
+        "title": "Spacious 4 BHK Penthouse",
+        "type": "4 BHK",
         "category": "Sale",
-        "status": "Under Construction",
-        "price": "₹45,00,000",
+        "status": "Ready to Move",
+        "price": "₹1.10 Cr",
         "location": {
-            "sector": "Sector 115",
-            "city": "Mohali"
+            "sector": "Highland Marg",
+            "city": "Zirakpur"
         },
-        "area": "1100 Sq.Ft",
+        "area": "2600 Sq.Ft",
+        "possession": "Immediate",
         "features": [
-            "Gated Society",
-            "Lift",
-            "Parking"
+            "Private Terrace",
+            "Servant Quarter",
+            "Pool Facing",
+            "2 Covered Parkings"
         ],
-        "image": "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80",
-        "description": "Perfect starter home for small families. Secure gated society with ample parking and 24/7 water supply."
+        "images": [
+            "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+        ],
+        "description": "Penthouse living at its finest. Huge private terrace for parties, separate servant entry, and Italian marble flooring."
     },
-    "APT003": {
-        "id": "APT003",
-        "title": "Furnished 2 BHK for Rent",
+    "ZIR_003": {
+        "id": "ZIR_003",
+        "title": "2 BHK Flat for Family",
+        "type": "2 BHK",
+        "category": "Rent",
+        "status": "Available",
+        "price": "₹15,000 / mo",
+        "location": {
+            "sector": "Ambala Highway",
+            "city": "Zirakpur"
+        },
+        "area": "1150 Sq.Ft",
+        "possession": "Ready",
+        "features": [
+            "Semi-Furnished",
+            "Kids Play Area",
+            "Power Backup",
+            "Gas Pipeline"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=800&q=80"
+        ],
+        "description": "Located in a well-maintained society (Maya Garden / similar). Safe environment for families with dedicated kids play area."
+    },
+    "PKL_001": {
+        "id": "PKL_001",
+        "title": "Premium 3 BHK in Sector 20",
+        "type": "3 BHK",
+        "category": "Sale",
+        "status": "Resale",
+        "price": "₹95,00,000",
+        "location": {
+            "sector": "Sector 20",
+            "city": "Panchkula"
+        },
+        "area": "1900 Sq.Ft",
+        "possession": "Ready to Move",
+        "features": [
+            "Society Flat",
+            "Corner Unit",
+            "Sun Facing",
+            "Reserved Parking"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1567684014761-b65e2de2ef80?auto=format&fit=crop&w=800&q=80"
+        ],
+        "description": "Ideally located in the most sought-after society of Sector 20. Sun-facing unit with woodwork completed in all rooms."
+    },
+    "PKL_002": {
+        "id": "PKL_002",
+        "title": "Independent House Floor",
         "type": "2 BHK",
         "category": "Rent",
         "status": "Available",
         "price": "₹18,000 / mo",
         "location": {
-            "sector": "Sector 70",
-            "city": "Mohali"
+            "sector": "Sector 12",
+            "city": "Panchkula"
         },
-        "area": "1200 Sq.Ft",
+        "area": "10 Marla",
+        "possession": "Immediate",
         "features": [
-            "Fully Furnished",
-            "AC",
-            "Near Market"
+            "Ground Floor",
+            "Front Lawn",
+            "Quiet Sector",
+            "Near Bus Stand"
         ],
-        "image": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80",
-        "description": "Move-in ready flat with AC, Bed, and Modular Kitchen. Ideal for working professionals."
+        "images": [
+            "https://images.unsplash.com/photo-1593696140826-c58b5e636894?auto=format&fit=crop&w=800&q=80"
+        ],
+        "description": "Ground floor of an independent kothi. Includes access to front garden. Very peaceful residential area near amenities."
     },
-    "APT004": {
-        "id": "APT004",
-        "title": "4 BHK Premium Penthouse",
+    "PKL_003": {
+        "id": "PKL_003",
+        "title": "Luxury Apartment MDC",
         "type": "4 BHK",
         "category": "Sale",
         "status": "Ready to Move",
-        "price": "₹1.65 Cr",
+        "price": "₹2.10 Cr",
         "location": {
-            "sector": "Aerocity",
-            "city": "Mohali"
+            "sector": "Mansa Devi Complex (MDC)",
+            "city": "Panchkula"
         },
-        "area": "2800 Sq.Ft",
+        "area": "2400 Sq.Ft",
+        "possession": "Immediate",
         "features": [
-            "Terrace Garden",
+            "Hill View",
+            "Ultra Luxury",
             "Servant Room",
-            "Gym"
+            "3 Tier Security"
         ],
-        "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
-        "description": "Ultra-luxury penthouse with private terrace garden. Located in the prime Aerocity location."
+        "images": [
+            "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=800&q=80"
+        ],
+        "description": "Wake up to the view of Shivalik Hills. A prestigious address in MDC Sector 5 with top-class construction and neighbors."
     }
 }

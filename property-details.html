@@ -4,7 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Property Details - TricityRent</title>
+
+    <!-- DYNAMIC SEO (JS Will Inject) -->
+    <title>Property Details</title>
+    <meta name="description" content="">
 
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -13,50 +16,103 @@
     <link rel="stylesheet" href="/assets/css/style.css">
 
     <style>
-        /* Premium Detail Styles */
+        /* --- PREMIUM UI STYLES --- */
         body {
-            background-color: #f3f4f6;
+            background-color: #ffffff;
+            color: #222;
         }
 
-        .hero-gallery {
-            position: relative;
-            height: 60vh;
-            min-height: 500px;
-            border-radius: 0 0 30px 30px;
+        /* 1. Bento Grid Gallery */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            grid-gap: 10px;
+            height: 500px;
+            margin-bottom: 30px;
+            border-radius: 20px;
             overflow: hidden;
         }
 
-        .glass-header {
-            position: absolute;
-            bottom: 0;
-            left: 0;
+        .main-photo {
+            grid-row: span 2;
+            height: 100%;
+        }
+
+        .sub-photo-col {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            grid-gap: 10px;
+            height: 100%;
+        }
+
+        .gallery-img {
             width: 100%;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
-            padding: 4rem 0 2rem;
-            color: white;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s;
         }
 
-        .detail-card {
+        .gallery-img:hover {
+            filter: brightness(0.9);
+        }
+
+        /* Mobile Gallery (Carousel instead of Grid) */
+        @media (max-width: 991px) {
+            .photo-grid {
+                display: none;
+            }
+
+            .mobile-carousel {
+                display: block;
+                height: 350px;
+            }
+
+            .carousel-item img {
+                height: 350px;
+                object-fit: cover;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .mobile-carousel {
+                display: none;
+            }
+        }
+
+        /* 2. Sticky Pricing Card */
+        .booking-card {
+            position: sticky;
+            top: 100px;
+            border: 1px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
             background: white;
-            border-radius: 20px;
-            padding: 2rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            margin-bottom: 2rem;
+            z-index: 10;
         }
 
-        .info-pill {
-            background: #f8f9fa;
-            padding: 10px 20px;
-            border-radius: 12px;
-            display: flex;
+        /* 3. Feature Chips */
+        .feature-chip {
+            display: inline-flex;
             align-items: center;
-            gap: 10px;
-            font-weight: 600;
-            color: #4b5563;
+            gap: 8px;
+            padding: 10px 16px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #444;
         }
 
-        /* Hidden class for conditional rendering */
-        .d-none-dynamic {
+        /* 4. Utilities */
+        .text-gradient {
+            background: linear-gradient(45deg, #16a34a, #15803d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .d-none-force {
             display: none !important;
         }
     </style>
@@ -64,142 +120,151 @@
 
 <body>
 
-    <!-- NAV -->
-    <nav class="navbar navbar-expand-lg fixed-top bg-white border-bottom shadow-sm">
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top bg-white border-bottom">
         <div class="container-xl">
             <a class="navbar-brand" href="/">
-                <img src="/assets/images/Logo1.png" alt="HouseHunt" height="45">
+                <img src="/assets/images/Logo1.png" alt="HouseHunt" height="40">
             </a>
-            <a href="javascript:history.back()" class="btn btn-light rounded-pill border px-4 fw-bold">Back</a>
+            <div class="ms-auto d-flex gap-3">
+                <button class="btn btn-light rounded-circle border"><i class="bi bi-share"></i></button>
+                <button class="btn btn-light rounded-circle border"><i class="bi bi-heart"></i></button>
+                <a href="javascript:history.back()" class="btn btn-dark rounded-pill px-4">Back</a>
+            </div>
         </div>
     </nav>
 
-    <!-- LOADING SPINNER -->
-    <div id="loading" class="min-vh-100 d-flex align-items-center justify-content-center">
-        <div class="spinner-border text-success" style="width: 3rem; height: 3rem;"></div>
+    <!-- LOADING SCREEN -->
+    <div id="loading" class="min-vh-100 d-flex align-items-center justify-content-center bg-white">
+        <div class="spinner-grow text-success" role="status"></div>
     </div>
 
-    <!-- MAIN CONTENT (Hidden initially) -->
-    <main id="main-content" class="d-none">
+    <!-- MAIN CONTENT -->
+    <main id="main-content" class="d-none" style="padding-top: 80px;">
+        <div class="container-xl">
 
-        <!-- 1. HERO GALLERY (Big Image) -->
-        <div class="hero-gallery">
-            <img id="hero-img" src="" class="w-100 h-100 object-fit-cover" alt="Property">
-            <div class="glass-header">
-                <div class="container">
-                    <div class="d-flex justify-content-between align-items-end">
-                        <div>
-                            <span class="badge bg-success px-3 py-2 rounded-pill mb-2" id="hero-status">Status</span>
-                            <h1 class="display-4 fw-bold mb-1" id="hero-title">Title</h1>
-                            <p class="fs-5 mb-0 text-white-50"><i class="bi bi-geo-alt-fill text-danger"></i> <span
-                                    id="hero-loc">Location</span></p>
-                        </div>
-                        <div class="text-end d-none d-md-block">
-                            <h2 class="display-5 fw-bold text-white mb-0" id="hero-price">Price</h2>
-                            <small class="text-white-50">Estimated Value</small>
+            <!-- 1. TITLE HEADER -->
+            <div class="mb-4">
+                <h1 class="display-5 fw-bold mb-2" id="ui-title">Property Title</h1>
+                <p class="text-secondary fs-5 mb-0">
+                    <i class="bi bi-geo-alt-fill text-success"></i> <span id="ui-location">Location...</span>
+                </p>
+            </div>
+
+            <!-- 2. GALLERY (Bento Grid for Desktop, Slider for Mobile) -->
+
+            <!-- Desktop Layout -->
+            <div class="photo-grid">
+                <div class="main-photo overflow-hidden rounded-4">
+                    <img id="img-1" src="" class="gallery-img" onclick="openLightbox(0)">
+                </div>
+                <div class="sub-photo-col">
+                    <div class="overflow-hidden rounded-4">
+                        <img id="img-2" src="" class="gallery-img" onclick="openLightbox(1)">
+                    </div>
+                    <div class="overflow-hidden rounded-4 position-relative">
+                        <img id="img-3" src="" class="gallery-img" onclick="openLightbox(2)">
+                        <!-- View All Button Overlay -->
+                        <div class="position-absolute bottom-0 end-0 m-3">
+                            <button class="btn btn-light btn-sm fw-bold shadow" onclick="openLightbox(0)">
+                                <i class="bi bi-grid-3x3-gap"></i> View All Photos
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="container" style="margin-top: -50px; position: relative; z-index: 10;">
-            <div class="row g-4">
+            <!-- Mobile Layout -->
+            <div class="mobile-carousel rounded-4 overflow-hidden mb-4 position-relative">
+                <div id="mobileCarousel" class="carousel slide h-100">
+                    <div class="carousel-inner h-100" id="mobile-slides">
+                        <!-- JS Injected -->
+                    </div>
+                    <span class="position-absolute bottom-0 end-0 m-3 badge bg-dark bg-opacity-75"
+                        id="mobile-counter">1/5</span>
+                </div>
+            </div>
 
-                <!-- LEFT COLUMN: Main Info -->
+            <!-- 3. DETAILS SPLIT -->
+            <div class="row g-5">
+
+                <!-- LEFT CONTENT -->
                 <div class="col-lg-8">
 
-                    <!-- 2. QUICK STATS ROW -->
-                    <div class="detail-card d-flex flex-wrap gap-3 justify-content-between">
-                        <div class="info-pill"><i class="bi bi-aspect-ratio fs-4 text-primary"></i> <span
-                                id="stat-area">N/A</span></div>
-                        <div class="info-pill"><i class="bi bi-houses fs-4 text-success"></i> <span
-                                id="stat-type">Type</span></div>
-                        <div class="info-pill"><i class="bi bi-key fs-4 text-warning"></i> <span
-                                id="stat-poss">Possession</span></div>
-                        <div class="info-pill" id="stat-furnished-box"><i class="bi bi-lamp fs-4 text-info"></i> <span
-                                id="stat-furnished">Furnished</span></div>
-                    </div>
-
-                    <!-- 3. DESCRIPTION -->
-                    <div class="detail-card">
-                        <h3 class="fw-bold mb-3">Property Overview</h3>
-                        <p class="text-secondary leading-relaxed fs-5" id="full-desc"></p>
-                    </div>
-
-                    <!-- 4. EXTENSIVE DETAILS (Conditional) -->
-                    <div class="detail-card">
-                        <h3 class="fw-bold mb-4">Detailed Information</h3>
-                        <div class="row g-4">
-                            <!-- Items auto-hide if data is null -->
-                            <div class="col-md-6 info-item" id="info-pets">
-                                <small class="text-uppercase text-secondary fw-bold ls-1">Pet Policy</small>
-                                <p class="fw-bold fs-5 text-dark mb-0" id="val-pets">N/A</p>
-                            </div>
-                            <div class="col-md-6 info-item" id="info-floor">
-                                <small class="text-uppercase text-secondary fw-bold ls-1">Floor Number</small>
-                                <p class="fw-bold fs-5 text-dark mb-0" id="val-floor">N/A</p>
-                            </div>
-                            <div class="col-md-6 info-item" id="info-parking">
-                                <small class="text-uppercase text-secondary fw-bold ls-1">Parking</small>
-                                <p class="fw-bold fs-5 text-dark mb-0" id="val-parking">N/A</p>
-                            </div>
-                            <div class="col-md-6 info-item" id="info-facing">
-                                <small class="text-uppercase text-secondary fw-bold ls-1">Facing</small>
-                                <p class="fw-bold fs-5 text-dark mb-0" id="val-facing">N/A</p>
-                            </div>
-                            <div class="col-md-6 info-item" id="info-age">
-                                <small class="text-uppercase text-secondary fw-bold ls-1">Property Age</small>
-                                <p class="fw-bold fs-5 text-dark mb-0" id="val-age">N/A</p>
-                            </div>
-                            <div class="col-md-6 info-item" id="info-water">
-                                <small class="text-uppercase text-secondary fw-bold ls-1">Water Supply</small>
-                                <p class="fw-bold fs-5 text-dark mb-0" id="val-water">N/A</p>
-                            </div>
+                    <!-- Quick Stats (Hides if empty) -->
+                    <div class="d-flex flex-wrap gap-3 mb-5 border-bottom pb-4">
+                        <div class="feature-chip" id="box-type"><i class="bi bi-house"></i> <span id="val-type"></span>
+                        </div>
+                        <div class="feature-chip" id="box-area"><i class="bi bi-aspect-ratio"></i> <span
+                                id="val-area"></span></div>
+                        <div class="feature-chip" id="box-poss"><i class="bi bi-key"></i> <span id="val-poss"></span>
+                        </div>
+                        <div class="feature-chip" id="box-furn"><i class="bi bi-lamp"></i> <span id="val-furn"></span>
                         </div>
                     </div>
 
-                    <!-- 5. AMENITIES -->
-                    <div class="detail-card">
-                        <h3 class="fw-bold mb-4">Amenities</h3>
-                        <div class="d-flex flex-wrap gap-3" id="amenities-box">
-                            <!-- Injected via JS -->
+                    <!-- Description -->
+                    <div class="mb-5">
+                        <h3 class="fw-bold mb-3">About this place</h3>
+                        <p class="text-secondary leading-relaxed fs-5" id="val-desc"></p>
+                    </div>
+
+                    <!-- Amenities -->
+                    <div class="mb-5">
+                        <h3 class="fw-bold mb-4">What this place offers</h3>
+                        <div class="row g-3" id="amenities-grid">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Technical Details (Accordion Style) -->
+                    <div class="bg-light p-4 rounded-4 mb-5">
+                        <h4 class="fw-bold mb-3">Property Details</h4>
+                        <div class="row g-3">
+                            <div class="col-6 col-md-4 d-none-force" id="row-floor">
+                                <small class="text-muted">Floor</small>
+                                <p class="fw-bold" id="val-floor"></p>
+                            </div>
+                            <div class="col-6 col-md-4 d-none-force" id="row-facing">
+                                <small class="text-muted">Facing</small>
+                                <p class="fw-bold" id="val-facing"></p>
+                            </div>
+                            <div class="col-6 col-md-4 d-none-force" id="row-parking">
+                                <small class="text-muted">Parking</small>
+                                <p class="fw-bold" id="val-parking"></p>
+                            </div>
+                            <div class="col-6 col-md-4 d-none-force" id="row-age">
+                                <small class="text-muted">Age</small>
+                                <p class="fw-bold" id="val-age"></p>
+                            </div>
                         </div>
                     </div>
 
                 </div>
 
-                <!-- RIGHT COLUMN: Sticky Contact -->
+                <!-- RIGHT SIDEBAR (Sticky) -->
                 <div class="col-lg-4">
-                    <div class="detail-card sticky-top" style="top: 100px;">
-                        <div class="d-md-none mb-4">
-                            <h2 class="text-primary fw-bold" id="mobile-price">Price</h2>
-                        </div>
-
-                        <div class="bg-light p-3 rounded-3 mb-4 border-start border-4 border-success">
-                            <h5 class="fw-bold mb-1">Interested?</h5>
-                            <p class="small text-secondary mb-0">Contact us to schedule a visit.</p>
-                        </div>
+                    <div class="booking-card">
+                        <h2 class="fw-bold text-success mb-1" id="ui-price">Price</h2>
+                        <p class="text-secondary small mb-4">Estimated Market Price</p>
 
                         <div class="d-grid gap-3">
-                            <a href="tel:+919876543210" class="btn btn-success btn-lg rounded-pill fw-bold">
-                                <i class="bi bi-telephone-fill me-2"></i> Call Owner
+                            <a href="tel:+919876543210" class="btn btn-success btn-lg rounded-3 fw-bold py-3">
+                                Call Owner
                             </a>
                             <a href="https://wa.me/+919876543210"
-                                class="btn btn-outline-success btn-lg rounded-pill fw-bold">
-                                <i class="bi bi-whatsapp me-2"></i> WhatsApp
+                                class="btn btn-outline-success btn-lg rounded-3 fw-bold py-3">
+                                WhatsApp
                             </a>
                         </div>
 
-                        <hr class="my-4 text-secondary opacity-25">
-
-                        <!-- Agent Info -->
-                        <div class="d-flex align-items-center gap-3">
-                            <img src="/assets/images/Logo1.png" width="60" class="rounded-circle border" alt="Agent">
-                            <div>
-                                <h6 class="fw-bold mb-0">TricityRent Team</h6>
-                                <small class="text-success"><i class="bi bi-patch-check-fill"></i> Verified
-                                    Listing</small>
+                        <div class="mt-4 pt-4 border-top">
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="/assets/images/Logo1.png" width="50" class="rounded-circle border">
+                                <div>
+                                    <h6 class="fw-bold mb-0">TricityRent</h6>
+                                    <small class="text-muted">Verified Listing Partner</small>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -208,132 +273,190 @@
             </div>
         </div>
     </main>
-    <!-- ==================== IMAGE LIGHTBOX MODAL ==================== -->
-    <div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
+
+    <!-- LIGHTBOX (Fullscreen Gallery) -->
+    <div class="modal fade" id="galleryModal" tabindex="-1">
         <div class="modal-dialog modal-fullscreen">
-            <div class="modal-content bg-dark bg-opacity-95 text-white">
-
-                <!-- Header (Close Button) -->
-                <div class="modal-header border-0 position-absolute top-0 w-100 p-4" style="z-index: 1055;">
-                    <h5 class="modal-title fs-6" id="galleryCounter">1 / 1</h5>
-                    <button type="button" class="btn-close btn-close-white rounded-circle bg-white p-3"
-                        data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-
-                <!-- Body (Carousel) -->
-                <div class="modal-body p-0 d-flex align-items-center justify-content-center">
-                    <div id="lightboxCarousel" class="carousel slide h-100 w-100" data-bs-interval="false">
-                        <!-- No auto slide -->
-                        <div class="carousel-inner h-100 d-flex align-items-center" id="lightbox-items">
-                            <!-- JS WILL INJECT IMAGES HERE -->
-                        </div>
-
-                        <!-- Left Arrow -->
-                        <button class="carousel-control-prev" type="button" data-bs-target="#lightboxCarousel"
+            <div class="modal-content bg-black">
+                <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-4 z-3"
+                    data-bs-dismiss="modal"></button>
+                <div class="modal-body p-0 d-flex align-items-center">
+                    <div id="lbCarousel" class="carousel slide w-100 h-100" data-bs-interval="false">
+                        <div class="carousel-inner h-100 d-flex align-items-center" id="lb-items"></div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#lbCarousel"
                             data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon p-4 bg-dark rounded-circle bg-opacity-50"
-                                aria-hidden="true"></span>
-                            <span class="visually-hidden">Previous</span>
+                            <span class="carousel-control-prev-icon"></span>
                         </button>
-
-                        <!-- Right Arrow -->
-                        <button class="carousel-control-next" type="button" data-bs-target="#lightboxCarousel"
+                        <button class="carousel-control-next" type="button" data-bs-target="#lbCarousel"
                             data-bs-slide="next">
-                            <span class="carousel-control-next-icon p-4 bg-dark rounded-circle bg-opacity-50"
-                                aria-hidden="true"></span>
-                            <span class="visually-hidden">Next</span>
+                            <span class="carousel-control-next-icon"></span>
                         </button>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
+
     <!-- LOGIC SCRIPT -->
     <script>
         document.addEventListener("DOMContentLoaded", async () => {
 
-            // --- 1. SETUP ---
+            // 1. SETUP
             const params = new URLSearchParams(window.location.search);
-            const propId = params.get("id");
-            const type = params.get("type") || "properties";
-            let currentImages = []; // Global variable to store images
+            let propId = params.get("id");
+            let type = params.get("type") || "properties";
 
-            if (!propId) { alert("No ID"); window.location.href = "/"; return; }
+            // URL Cleanup
+            const pathSegments = window.location.pathname.split('/');
+            const lastSegment = pathSegments[pathSegments.length - 1];
+            if (lastSegment && !lastSegment.includes(".html")) propId = lastSegment;
+
+            if (!propId) { console.error("No ID"); return; }
+
+            // Auto-detect JSON Type
+            if (propId.startsWith("HOTEL") || propId.startsWith("STAY") || propId.startsWith("APT")) type = "apartments";
+            else if (propId.startsWith("OFF")) type = "offices";
+            else if (propId.startsWith("PG")) type = "pgdata";
+
+            let currentImages = [];
 
             try {
+                // 2. FETCH DATA
                 const response = await fetch(`/data/${type}.json`);
+                if (!response.ok) throw new Error("File not found");
                 const data = await response.json();
-                const prop = data[propId];
 
-                if (!prop) throw new Error("Not Found");
+                // Find Property (Handle Array vs Object)
+                let prop = Array.isArray(data) ? data.find(i => i.id === propId) : data[propId];
+                if (!prop) throw new Error("Property not found");
 
-                // --- 2. FILL DATA (Same as before) ---
+                // 3. FILL CONTENT (SMART MODE)
 
-                // Normalize Images
-                currentImages = prop.images || prop.img || ['https://via.placeholder.com/800x500?text=No+Image'];
+                // Text
+                setText("ui-title", prop.title || prop.name);
+                setText("ui-location", formatLocation(prop.location));
+                setText("val-desc", prop.description || "No description provided.");
 
-                // Fix relative paths if needed
-                currentImages = currentImages.map(src => {
-                    if (!src.startsWith("http") && !src.startsWith("/")) return `/${src}`;
-                    return src;
+                // Price
+                let price = "On Request";
+                if (typeof prop.price === 'object') price = Object.values(prop.price)[0];
+                else if (prop.price) price = prop.price;
+                setText("ui-price", price);
+
+                // Stats (Hide if N/A)
+                checkAndHide("box-type", "val-type", prop.type || prop.propertyType);
+                checkAndHide("box-area", "val-area", normalizeArea(prop));
+                checkAndHide("box-poss", "val-poss", prop.possession || (prop.maxGuests ? `Max ${prop.maxGuests} Guests` : null));
+                checkAndHide("box-furn", "val-furn", prop.furnished || prop.residenceDetails?.furnished);
+
+                // Details Grid (Hide if N/A)
+                checkAndHide("row-floor", "val-floor", prop.floor || prop.residenceDetails?.floor);
+                checkAndHide("row-parking", "val-parking", prop.facilities?.parking);
+                checkAndHide("row-facing", "val-facing", prop.facing);
+                checkAndHide("row-age", "val-age", prop.residenceDetails?.propertyAge);
+
+                // 4. IMAGES (Bento + Carousel)
+                currentImages = normalizeImages(prop);
+
+                // Desktop Grid
+                setImage("img-1", currentImages[0]);
+                setImage("img-2", currentImages[1] || currentImages[0]);
+                setImage("img-3", currentImages[2] || currentImages[0]);
+
+                // Mobile Carousel & Lightbox
+                const mobileContainer = document.getElementById("mobile-slides");
+                const lbContainer = document.getElementById("lb-items");
+                let imgHtml = "";
+
+                currentImages.forEach((src, idx) => {
+                    const active = idx === 0 ? "active" : "";
+                    const slide = `<div class="carousel-item ${active} h-100"><img src="${src}" class="w-100 h-100 object-fit-cover" onclick="openLightbox(${idx})"></div>`;
+                    const lbSlide = `<div class="carousel-item ${active} h-100 d-flex align-items-center justify-content-center"><img src="${src}" style="max-height:90vh; max-width:100%;"></div>`;
+
+                    mobileContainer.innerHTML += slide;
+                    lbContainer.innerHTML += lbSlide;
                 });
 
-                // Set Main Hero Image
-                const heroImg = document.getElementById("hero-img");
-                heroImg.src = currentImages[0];
+                // Update Mobile Counter
+                document.getElementById('mobileCarousel').addEventListener('slid.bs.carousel', e => {
+                    document.getElementById("mobile-counter").innerText = `${e.to + 1}/${currentImages.length}`;
+                });
 
-                // CLICK EVENT: Open Lightbox
-                heroImg.onclick = function () {
-                    openLightbox(0); // Open starting at index 0
-                };
+                // 5. AMENITIES
+                const amenGrid = document.getElementById("amenities-grid");
+                const amenities = prop.amenities || prop.features || [];
+                amenities.forEach(a => {
+                    let text = typeof a === 'object' ? a.name : a;
+                    amenGrid.innerHTML += `
+                    <div class="col-6 col-md-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-check-circle text-success"></i> <span>${text}</span>
+                        </div>
+                    </div>`;
+                });
 
-                // ... (Keep your existing text filling logic here for title, price, etc.) ...
-                document.getElementById("hero-title").innerText = prop.title || prop.name;
-                document.getElementById("hero-price").innerText = prop.price;
-                // ... etc ...
-
-                // --- 3. SHOW PAGE ---
-                document.getElementById("loading").classList.add("d-none-dynamic");
+                // REVEAL
+                document.getElementById("loading").classList.add("d-none-force");
                 document.getElementById("main-content").classList.remove("d-none");
+
+                // SEO Injection
+                document.title = `${prop.title} | TricityRent`;
 
             } catch (err) {
                 console.error(err);
-                document.getElementById("loading").innerHTML = "Error Loading";
+                document.body.innerHTML = `<div class="text-center py-5"><h3>Property Not Found</h3><a href="/" class="btn btn-dark">Home</a></div>`;
             }
 
-            // --- 4. LIGHTBOX FUNCTION ---
-            window.openLightbox = function (startIndex) {
-                const container = document.getElementById("lightbox-items");
-                const counter = document.getElementById("galleryCounter");
-                let html = "";
-
-                currentImages.forEach((src, index) => {
-                    const activeClass = (index === startIndex) ? "active" : "";
-
-                    html += `
-                <div class="carousel-item ${activeClass}">
-                    <img src="${src}" class="lightbox-img-fit" alt="Gallery Image">
-                </div>
-                `;
-                });
-
-                container.innerHTML = html;
-
-                // Initialize Bootstrap Modal
+            // Lightbox
+            window.openLightbox = function (idx) {
                 const myModal = new bootstrap.Modal(document.getElementById('galleryModal'));
+                const carousel = new bootstrap.Carousel(document.getElementById('lbCarousel'));
+                carousel.to(idx);
                 myModal.show();
-
-                // Update Counter on Slide (e.g., "2 / 5")
-                const carouselEl = document.getElementById('lightboxCarousel');
-                carouselEl.addEventListener('slid.bs.carousel', event => {
-                    counter.innerText = `${event.to + 1} / ${currentImages.length}`;
-                });
-
-                // Set initial count
-                counter.innerText = `${startIndex + 1} / ${currentImages.length}`;
-            };
+            }
         });
+
+        // --- HELPERS ---
+        function setText(id, txt) { document.getElementById(id).innerText = txt; }
+
+        function setImage(id, src) {
+            const el = document.getElementById(id);
+            if (el) el.src = src;
+        }
+
+        // Hides the PARENT container if value is null
+        function checkAndHide(containerId, textId, value) {
+            if (value && value !== "N/A") {
+                document.getElementById(textId).innerText = value;
+            } else {
+                document.getElementById(containerId).classList.add("d-none-force");
+            }
+        }
+
+        function formatLocation(loc) {
+            if (!loc) return "Tricity";
+            if (typeof loc === 'string') return loc;
+            return `${loc.sector || ''}, ${loc.city}`;
+        }
+
+        function normalizeArea(prop) {
+            if (prop.area) return Array.isArray(prop.area) ? prop.area[0] : prop.area;
+            if (prop.plotSize) return prop.plotSize;
+            if (prop.residenceDetails?.superArea) return prop.residenceDetails.superArea;
+            return null;
+        }
+
+        function normalizeImages(prop) {
+            let imgs = prop.images || prop.img || (prop.image ? [prop.image] : []);
+            if (imgs.length === 0) imgs = ['https://via.placeholder.com/800x500'];
+
+            return imgs.map(src => {
+                if (src.startsWith("http")) return src;
+                if (src.startsWith("/")) return src;
+                if (src.startsWith("Property/")) return `/assets/images/${src}`; // Fix for offices
+                return `/${src}`;
+            });
+        }
     </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
