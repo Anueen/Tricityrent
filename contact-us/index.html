@@ -9,6 +9,8 @@
     <title>Contact TriCityRent | Flats, PGs & Rental Property Help in Tricity</title>
     <meta name="description"
         content="Contact TriCityRent for assistance with flats, houses, PGs and office space rentals in Chandigarh, Mohali and Panchkula. Quick support available.">
+    <meta name="keywords"
+        content="TricityRent contact, contact TricityRent, property rental Tricity, Chandigarh property rent, Mohali rental services, Panchkula property dealers, real estate Tricity, rental property contact, Tricity real estate services, house rent Chandigarh, flat rent Mohali, property consultants Tricity">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.tricityrent.com/contact-us/" />
     <link rel="icon" href="/assets/images/favicon.ico" type="image/x-icon">
@@ -29,9 +31,10 @@
     <meta name="twitter:image" content="https://www.tricityrent.com/assets/images/Logo1.png">
 
     <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Bootstrap Icons (Keep ONE) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 
     <!-- Custom CSS -->
@@ -332,41 +335,40 @@
                 <!-- Left Column: The Form -->
                 <div class="col-lg-6">
                     <div class="bg-white p-4 p-md-5 rounded-5 shadow h-100">
-                        <form>
+                        <form id="contactForm">
+
+                            <input type="hidden" name="_captcha" value="false">
+
                             <!-- Name -->
                             <div class="mb-4">
-                                <label for="name" class="form-label fw-bold text-dark fs-5">Your Name</label>
-                                <input type="text" class="form-control form-control-lg custom-input" id="name"
-                                    placeholder="John Doe" required>
+                                <label class="form-label fw-bold fs-5">Your Name</label>
+                                <input type="text" name="name" class="form-control form-control-lg" required>
                             </div>
 
                             <!-- Email -->
                             <div class="mb-4">
-                                <label for="email" class="form-label fw-bold text-dark fs-5">Email Address</label>
-                                <input type="email" class="form-control form-control-lg custom-input" id="email"
-                                    placeholder="john@example.com" required>
+                                <label class="form-label fw-bold fs-5">Email Address</label>
+                                <input type="email" name="email" class="form-control form-control-lg" required>
                             </div>
 
                             <!-- Phone -->
                             <div class="mb-4">
-                                <label for="phone" class="form-label fw-bold text-dark fs-5">Phone Number</label>
-                                <input type="tel" class="form-control form-control-lg custom-input" id="phone"
-                                    placeholder="+91 98765 43210" required>
+                                <label class="form-label fw-bold fs-5">Phone Number</label>
+                                <input type="tel" name="phone" class="form-control form-control-lg" required>
                             </div>
 
                             <!-- Message -->
                             <div class="mb-4">
-                                <label for="message" class="form-label fw-bold text-dark fs-5">Your Message</label>
-                                <textarea class="form-control form-control-lg custom-input" id="message" rows="6"
-                                    placeholder="I'm interested in properties in Tricityrent..." required></textarea>
+                                <label class="form-label fw-bold fs-5">Your Message</label>
+                                <textarea name="message" class="form-control form-control-lg" rows="6"
+                                    required></textarea>
                             </div>
 
-                            <!-- Submit Button -->
-                            <button type="submit"
-                                class="btn btn-success w-100 py-3 rounded-4 fw-bold fs-5 d-flex align-items-center justify-content-center gap-2 hover-lift">
-                                <i class="bi bi-send-fill"></i> Send Message <i class="bi bi-arrow-right"></i>
+                            <button type="submit" class="btn btn-success w-100 py-3 rounded-4 fw-bold fs-5">
+                                <i class="bi bi-send-fill"></i> Send Message
                             </button>
                         </form>
+
                     </div>
                 </div>
 
@@ -660,11 +662,51 @@
             </div>
         </div>
     </footer>
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 shadow-lg">
+                <div class="modal-body text-center p-5">
+                    <div class="mb-3">
+                        <i class="bi bi-check-circle-fill text-success fs-1"></i>
+                    </div>
+                    <h3 class="fw-bold">Message Sent!</h3>
+                    <p class="text-muted mt-2">
+                        Thank you for contacting TricityRent.<br>
+                        We’ll get back to you shortly.
+                    </p>
+                    <button type="button" class="btn btn-success px-4 rounded-pill mt-3" data-bs-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
 
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/main.js"></script>
+            const form = e.target;
+            const formData = new FormData(form);
+
+            fetch("https://formsubmit.co/ajax/tricity0rent@gmail.com", {
+                method: "POST",
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success === "true") {
+                        const modal = new bootstrap.Modal(document.getElementById("successModal"));
+                        modal.show();
+                        form.reset();
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
 
 </body>
 

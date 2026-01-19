@@ -1,6 +1,86 @@
 {
-    "OFF001": {
-        "id": "OFF001",
+    "CHD001": {
+        "id": "CHD001",
+        "title": "Furnished Office Sector 34",
+        "type": "Office",
+        "status": "For Rent",
+        "area": "250 Sq.Ft",
+        "location": {
+            "sector": "Sector 34",
+            "city": "Chandigarh"
+        },
+        "price": "₹28,000",
+        "features": [
+            "AC",
+            "Power Backup",
+            "RO System"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
+        ]
+    },
+    "CHD002": {
+        "id": "CHD002",
+        "title": "Ready Office Space",
+        "type": "Office",
+        "status": "For Rent",
+        "area": "900 Sq.Ft",
+        "location": {
+            "sector": "Sector 34",
+            "city": "Chandigarh"
+        },
+        "price": "₹30,000",
+        "features": [
+            "CCTV",
+            "Fire Safety",
+            "8-10 Seats"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
+        ]
+    },
+    "CHD003": {
+        "id": "CHD003",
+        "title": "Semi-Furnished Suite",
+        "type": "Office",
+        "status": "For Rent",
+        "area": "250 Sq.Ft",
+        "location": {
+            "sector": "Sector 34",
+            "city": "Chandigarh"
+        },
+        "price": "₹25,000",
+        "features": [
+            "Wet Pantry",
+            "Washroom",
+            "Parking"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
+        ]
+    },
+    "CHD004": {
+        "id": "CHD004",
+        "title": "Prime Office Space",
+        "type": "Office",
+        "status": "For Rent",
+        "area": "850 Sq.Ft",
+        "location": {
+            "sector": "Sector 34",
+            "city": "Chandigarh"
+        },
+        "price": "₹85,000",
+        "features": [
+            "Modern Amenities",
+            "Prime Location",
+            "Lift Access"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
+        ]
+    },
+    "MOH001": {
+        "id": "MOH001",
         "title": "Premium IT Office Space",
         "type": "IT Park",
         "status": "For Lease",
@@ -19,8 +99,228 @@
             "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
         ]
     },
-    "OFF002": {
-        "id": "OFF002",
+    "MOH002": {
+        "id": "MOH002",
+        "title": "Bare Shell Office",
+        "type": "Office",
+        "status": "For Rent",
+        "area": "800 Sq.Ft",
+        "location": {
+            "sector": "Sector 82",
+            "city": "Mohali"
+        },
+        "price": "Contact Agent",
+        "features": [
+            "Flexible Fit-out",
+            "IT Ready",
+            "Power Backup"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+        ]
+    },
+    "MOH003": {
+        "id": "MOH003",
+        "title": "IT City Office",
+        "type": "IT Office",
+        "status": "For Rent",
+        "area": "1,000 Sq.Ft",
+        "location": {
+            "sector": "Sector 66",
+            "city": "Mohali"
+        },
+        "price": "₹40/Sq.Ft",
+        "features": [
+            "High Speed Internet",
+            "AC",
+            "Conference Room"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+        ]
+    },
+    "MOH004": {
+        "id": "MOH004",
+        "title": "Co-Working Desk",
+        "type": "Co-Working",
+        "status": "For Rent",
+        "area": "50 Sq.Ft",
+        "location": {
+            "sector": "Phase 8B",
+            "city": "Mohali"
+        },
+        "price": "₹6,500",
+        "features": [
+            "High Speed WiFi",
+            "AC",
+            "Tea/Coffee"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80"
+        ]
+    },
+    "KHA001": {
+        "id": "KHA001",
+        "title": "Main Road Showroom",
+        "type": "Showroom",
+        "status": "For Rent",
+        "area": "500 Sq.Yd",
+        "location": {
+            "sector": "Landran Road",
+            "city": "Kharar"
+        },
+        "price": "₹50/Sq.Ft",
+        "features": [
+            "Ground Floor",
+            "High Footfall",
+            "Parking"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
+        ]
+    },
+    "KHA002": {
+        "id": "KHA002",
+        "title": "Office Suite Kharar",
+        "type": "Office",
+        "status": "For Rent",
+        "area": "200 Sq.Ft",
+        "location": {
+            "sector": "NH-5 Area",
+            "city": "Kharar"
+        },
+        "price": "₹20,000",
+        "features": [
+            "Semi-Furnished",
+            "Power Backup",
+            "Near Highway"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
+        ]
+    },
+    "KHA003": {
+        "id": "KHA003",
+        "title": "Retail Shop Kharar",
+        "type": "Shop",
+        "status": "For Sale",
+        "area": "150 Sq.Yd",
+        "location": {
+            "sector": "Kharar Market",
+            "city": "Kharar"
+        },
+        "price": "₹60 Lac",
+        "features": [
+            "Glass Facade",
+            "Prime Location",
+            "High Visibility"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
+        ]
+    },
+    "KHA004": {
+        "id": "KHA004",
+        "title": "Flexi IT Space",
+        "type": "IT Office",
+        "status": "For Rent",
+        "area": "400 Sq.Ft",
+        "location": {
+            "sector": "New Complex",
+            "city": "Kharar"
+        },
+        "price": "₹12,000",
+        "features": [
+            "AC",
+            "Conference Access",
+            "24x7 Security"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
+        ]
+    },
+    "PKL001": {
+        "id": "PKL001",
+        "title": "Tech Park Office",
+        "type": "IT Park",
+        "status": "For Rent",
+        "area": "750 Sq.Ft",
+        "location": {
+            "sector": "Sector 20",
+            "city": "Panchkula"
+        },
+        "price": "₹40/Sq.Ft",
+        "features": [
+            "Furnished",
+            "High Speed WiFi",
+            "Power Backup"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+        ]
+    },
+    "PKL002": {
+        "id": "PKL002",
+        "title": "Sector 27 Showroom",
+        "type": "Showroom",
+        "status": "For Lease",
+        "area": "200 Sq.Yd",
+        "location": {
+            "sector": "Sector 27",
+            "city": "Panchkula"
+        },
+        "price": "₹50,000",
+        "features": [
+            "Ground Floor",
+            "Prime Visibility",
+            "Parking"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
+        ]
+    },
+    "PKL003": {
+        "id": "PKL003",
+        "title": "Co-Working Hub",
+        "type": "Co-Working",
+        "status": "For Rent",
+        "area": "1 Desk",
+        "location": {
+            "sector": "Phase 5",
+            "city": "Panchkula"
+        },
+        "price": "₹7,000",
+        "features": [
+            "Meeting Rooms",
+            "24x7 Access",
+            "Refreshments"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80"
+        ]
+    },
+    "PKL004": {
+        "id": "PKL004",
+        "title": "Corporate Suite",
+        "type": "Office",
+        "status": "For Rent",
+        "area": "800 Sq.Ft",
+        "location": {
+            "sector": "Phase 5",
+            "city": "Panchkula"
+        },
+        "price": "₹40,000",
+        "features": [
+            "Pantry",
+            "Cabins",
+            "Lift"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+        ]
+    },
+    "ZIR001": {
+        "id": "ZIR001",
         "title": "Main Road Showroom",
         "type": "Showroom",
         "status": "For Sale",
@@ -39,44 +339,64 @@
             "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
         ]
     },
-    "OFF003": {
-        "id": "OFF003",
-        "title": "Corporate Office Suite",
-        "type": "Office",
-        "status": "For Rent",
-        "area": "1,200 Sq.Ft",
+    "ZIR002": {
+        "id": "ZIR002",
+        "title": "Double Height Showroom",
+        "type": "Showroom",
+        "status": "For Sale",
+        "area": "1,125 Sq.Ft",
         "location": {
-            "sector": "Sector 34",
-            "city": "Chandigarh"
+            "sector": "Sushma Pristine",
+            "city": "Zirakpur"
         },
-        "price": "₹65,000",
+        "price": "Contact Agent",
         "features": [
-            "Cabin",
-            "Conference Room",
-            "Pantry"
+            "Double Height",
+            "Premium Location",
+            "Wide Frontage"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
+            "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
         ]
     },
-    "OFF004": {
-        "id": "OFF004",
-        "title": "Co-Working Desk",
-        "type": "Co-Working",
-        "status": "For Rent",
-        "area": "50 Sq.Ft",
+    "ZIR003": {
+        "id": "ZIR003",
+        "title": "VIP Road Showroom",
+        "type": "Showroom",
+        "status": "For Sale",
+        "area": "400 Sq.Yd",
         "location": {
-            "sector": "Phase 8B",
-            "city": "Mohali"
+            "sector": "VIP Road",
+            "city": "Zirakpur"
         },
-        "price": "₹6,500",
+        "price": "₹1.5 Cr",
         "features": [
-            "High Speed WiFi",
-            "AC",
-            "Tea/Coffee"
+            "High Exposure",
+            "Ground Floor",
+            "Ample Parking"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80"
+            "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
+        ]
+    },
+    "ZIR004": {
+        "id": "ZIR004",
+        "title": "Sector 66 Office",
+        "type": "Office",
+        "status": "For Rent",
+        "area": "500 Sq.Ft",
+        "location": {
+            "sector": "Sector 66",
+            "city": "Zirakpur"
+        },
+        "price": "₹30,000",
+        "features": [
+            "Furnished",
+            "Modern Amenities",
+            "Lift Access"
+        ],
+        "images": [
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
         ]
     }
 }

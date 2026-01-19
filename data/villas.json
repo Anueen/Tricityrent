@@ -64,7 +64,7 @@
         "title": "Designer Villa with Pool",
         "type": "Villa",
         "status": "Ready to Move",
-        "price": 0,
+        "price": 95000000,
         "plot_area": "1 Kanal",
         "location": {
             "sector": "Sector 9",
@@ -78,5 +78,225 @@
             "Italian Marble"
         ],
         "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=80"
+    },
+    "VIL005": {
+        "id": "VIL005",
+        "title": "Luxury 4BHK Villa Kharar",
+        "type": "Villa",
+        "status": "Under Construction",
+        "price": 32000000,
+        "plot_area": "300 Sq.Yards",
+        "location": {
+            "sector": "Landran Road",
+            "city": "Kharar"
+        },
+        "beds": 4,
+        "baths": 5,
+        "features": [
+            "Modular Kitchen",
+            "Private Terrace",
+            "Power Backup"
+        ],
+        "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+    },
+    "VIL006": {
+        "id": "VIL006",
+        "title": "Gated Community Duplex",
+        "type": "Duplex",
+        "status": "Ready to Move",
+        "price": 28000000,
+        "plot_area": "250 Sq.Yards",
+        "location": {
+            "sector": "Sector 70",
+            "city": "Mohali"
+        },
+        "beds": 4,
+        "baths": 4,
+        "features": [
+            "Club House Access",
+            "VRV AC",
+            "Car Parking"
+        ],
+        "image": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
+    },
+    "VIL007": {
+        "id": "VIL007",
+        "title": "Independent Floor Zirakpur",
+        "type": "Independent",
+        "status": "Resale",
+        "price": 16500000,
+        "plot_area": "180 Sq.Yards",
+        "location": {
+            "sector": "Ambala Chandigarh Road",
+            "city": "Zirakpur"
+        },
+        "beds": 3,
+        "baths": 3,
+        "features": [
+            "Corner Unit",
+            "Lifts",
+            "24x7 Security"
+        ],
+        "image": "https://images.unsplash.com/photo-1600596542815-e32871138298?auto=format&fit=crop&w=800&q=80"
+    },
+    "VIL008": {
+        "id": "VIL008",
+        "title": "Premium 5BHK Kothi",
+        "type": "Villa",
+        "status": "Ready to Move",
+        "price": 52000000,
+        "plot_area": "450 Sq.Yards",
+        "location": {
+            "sector": "Sector 34",
+            "city": "Chandigarh"
+        },
+        "beds": 5,
+        "baths": 6,
+        "features": [
+            "Lawns",
+            "Baroque Design",
+            "Powder Room"
+        ],
+        "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=80"
+    },
+    "VIL009": {
+        "id": "VIL009",
+        "title": "Contemporary Villa Pkl",
+        "type": "Villa",
+        "status": "New Launch",
+        "price": 38000000,
+        "plot_area": "400 Sq.Yards",
+        "location": {
+            "sector": "Sector 20",
+            "city": "Panchkula"
+        },
+        "beds": 5,
+        "baths": 5,
+        "features": [
+            "Smart Home",
+            "Rooftop",
+            "3 Car Garage"
+        ],
+        "image": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
+    },
+    "VIL010": {
+        "id": "VIL010",
+        "title": "Luxury Triplex Kharar",
+        "type": "Triplex",
+        "status": "Possession Soon",
+        "price": 24500000,
+        "plot_area": "275 Sq.Yards",
+        "location": {
+            "sector": "Mullanpur Road",
+            "city": "Kharar"
+        },
+        "beds": 4,
+        "baths": 4,
+        "features": [
+            "Penthouse Floor",
+            "Party Lawn",
+            "Gym Access"
+        ],
+        "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+    },
+    "VIL011": {
+        "id": "VIL011",
+        "title": "Grand 6BHK Residence",
+        "type": "Villa",
+        "status": "Ready to Move",
+        "price": 68000000,
+        "plot_area": "600 Sq.Yards",
+        "location": {
+            "sector": "Sector 8",
+            "city": "Chandigarh"
+        },
+        "beds": 6,
+        "baths": 7,
+        "features": [
+            "Double Height Living",
+            "Wine Cellar",
+            "Guest House"
+        ],
+        "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=80"
+    },
+    "VIL012": {
+        "id": "VIL012",
+        "title": "Elite Duplex Mohali",
+        "type": "Duplex",
+        "status": "Under Construction",
+        "price": 34000000,
+        "plot_area": "325 Sq.Yards",
+        "location": {
+            "sector": "Sector 115",
+            "city": "Mohali"
+        },
+        "beds": 4,
+        "baths": 5,
+        "features": [
+            "Golf Course View",
+            "Home Automation",
+            "Private Lift"
+        ],
+        "image": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
+    },
+    "VIL013": {
+        "id": "VIL013",
+        "title": "Spacious Independent Floor",
+        "type": "Independent",
+        "status": "Resale",
+        "price": 19500000,
+        "plot_area": "220 Sq.Yards",
+        "location": {
+            "sector": "Patiala Road",
+            "city": "Zirakpur"
+        },
+        "beds": 3,
+        "baths": 3,
+        "features": [
+            "South Facing",
+            "Store Room",
+            "Balconies"
+        ],
+        "image": "https://images.unsplash.com/photo-1600596542815-e32871138298?auto=format&fit=crop&w=800&q=80"
+    },
+    "VIL014": {
+        "id": "VIL014",
+        "title": "Signature Villa Kharar",
+        "type": "Villa",
+        "status": "Ready to Move",
+        "price": 29500000,
+        "plot_area": "350 Sq.Yards",
+        "location": {
+            "sector": "Sector 127",
+            "city": "Kharar"
+        },
+        "beds": 5,
+        "baths": 6,
+        "features": [
+            "Temple View",
+            "Sauna",
+            "Double Parking"
+        ],
+        "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+    },
+    "VIL015": {
+        "id": "VIL015",
+        "title": "Prestige Floors Pkl",
+        "type": "Independent",
+        "status": "New Launch",
+        "price": 26500000,
+        "plot_area": "280 Sq.Yards",
+        "location": {
+            "sector": "Sector 25",
+            "city": "Panchkula"
+        },
+        "beds": 4,
+        "baths": 4,
+        "features": [
+            "Club Access",
+            "VRV System",
+            "Rooftop Lounge"
+        ],
+        "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
     }
 }
