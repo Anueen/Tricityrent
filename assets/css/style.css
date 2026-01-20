@@ -1357,12 +1357,7 @@ body {
     z-index: 1000;
 }
 
-/* Fix for content being hidden under mobile bar */
-@media (max-width: 991px) {
-    body {
-        padding-bottom: 80px;
-    }
-}
+
 
 /* 5. Clean Link Styling */
 .hover-lift {

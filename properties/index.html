@@ -255,12 +255,13 @@
                     </div>
 
                     <!-- Glass Search Bar -->
+                    <!-- Glass Search Bar -->
                     <div class="glass-panel">
                         <form class="row g-3">
-                            <!-- Inside your glass-panel form -->
                             <div class="col-md-4">
                                 <label class="text-white small mb-1 ms-2 fw-bold">Location</label>
-                                <!-- Added id="citySelect" -->
+
+                                <!-- ADDED ID HERE -->
                                 <select id="citySelect" class="form-select form-select-lg rounded-pill border-0">
                                     <option value="all">All Locations</option>
                                     <option value="Chandigarh">Chandigarh</option>
@@ -272,25 +273,23 @@
                                 </select>
                             </div>
 
-
                             <div class="col-md-3">
                                 <label class="text-white small mb-1 ms-2 fw-bold">Property Type</label>
-                                <select id="propertyType" class="form-select form-select-lg rounded-pill border-0">
+
+                                <!-- ADD id="typeSelect" HERE -->
+                                <select id="typeSelect" class="form-select form-select-lg rounded-pill border-0">
                                     <option value="all">All Types</option>
-                                    <option value="plot">Plot</option>
-                                    <option value="apartment">Apartment</option>
-                                    <option value="villa">Villa</option>
-                                    <option value="office">Office</option>
-                                    <option value="pg">PG / Hostel</option>
+                                    <option value="plot">Residential Plot</option>
+                                    <option value="villa">Villa / Kothi</option>
+                                    <option value="commercial">Commercial</option>
+                                    <option value="apartment">Apartment / Flat</option> <!-- Added this option -->
+                                    <option value="pg">PG</option> <!-- Added this option -->
                                 </select>
-
                             </div>
-                            <div class="col-md-3">
-                                <label class="text-white small mb-1 ms-2 fw-bold">Budget (₹)</label>
 
-                            </div>
                             <div class="col-md-2 d-flex align-items-end">
-                                <button type="button"
+                                <!-- ADDED ID HERE -->
+                                <button type="button" id="btnSearch"
                                     class="btn btn-success btn-lg w-100 rounded-pill fw-bold shadow-lg">
                                     Search
                                 </button>
@@ -344,7 +343,7 @@
 
                 <!-- 3. COMMERCIAL -->
                 <div class="col-md-4">
-                    <a href="/Apartments/">
+                    <a href="/Offices/">
                         <div class="category-3d-card shadow">
                             <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80"
                                 alt="Commercial">
@@ -431,19 +430,85 @@
     <div id="mobileBottomNav" class="fixed-bottom d-block d-lg-none z-3 pb-3 px-3 transition-nav">
         <div class="mobile-nav-container shadow-lg border">
             <div class="d-flex justify-content-between align-items-center">
-                <a href="../index.html" class="mobile-nav-item"><i class="bi bi-house"></i><span>Home</span></a>
+                <a href="/" class="mobile-nav-item"><i class="bi bi-house"></i><span>Home</span></a>
                 <a href="#" class="mobile-nav-item active"><i class="bi bi-building"></i><span>Buy</span></a>
-                <a href="../Apartment/index.html" class="mobile-nav-item"><i class="bi bi-key"></i><span>Rent</span></a>
-                <a href="../contact-us/index.html" class="mobile-nav-item"><i
-                        class="bi bi-geo-alt"></i><span>Contact</span></a>
+                <a href="/Apartment/" class="mobile-nav-item"><i class="bi bi-key"></i><span>Rent</span></a>
+                <a href="/contact-us/" class="mobile-nav-item"><i class="bi bi-geo-alt"></i><span>Contact</span></a>
             </div>
         </div>
     </div>
+    <footer class="footer-section">
+        <div class="container">
 
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="footer-section bg-dark text-white pt-5 pb-4 border-top border-secondary">
-        <div class="container text-center">
-            <p class="text-white-50 small">&copy; 2025 TricityRent. All rights reserved.</p>
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-2">
+                    <h6 class="footer-heading">About Us</h6>
+                    <p class="text-white-50 small leading-loose mb-1">
+                        We are India's most trusted platform for renting homes, flats, and commercial spaces. Our
+                        mission is to make moving hassle-free and secure.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="https://www.youtube.com/@TricityRents" class="social-icon"
+                            aria-label="Tricity Rents on YouTube">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/tricityrents/" class="social-icon"
+                            aria-label="Tricity Rents on Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-2 col-md-3">
+                    <h6 class="footer-heading">Company</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/" class="footer-link">Home</a></li>
+                        <li><a href="/about-us" class="footer-link">About Us</a></li>
+                        <li><a href="/properties" class="footer-link">Properties</a></li>
+                        <li><a href="/contact-us" class="footer-link">Contact</a></li>
+                </div>
+
+                <div class="col-6 col-lg-2 col-md-3">
+                    <h6 class="footer-heading">Rentals</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/Apartments" class="footer-link">Apartments</a></li>
+                        <li><a href="/Villas" class="footer-link">Villas</a></li>
+                        <li><a href="/Offices" class="footer-link">Offices</a></li>
+                        <li><a href="/pg-house" class="footer-link">PG / Hostel</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-12">
+                    <h6 class="footer-heading">Contact</h6>
+                    <ul class="list-unstyled text-white-50 small">
+                        <li class="mb-3 d-flex gap-3">
+                            <i class="bi bi-envelope-fill text-success"></i>
+                            <a href="mailto:tricity0rent@gmail.com"
+                                class="text-white-50 text-decoration-none">tricity0rent@gmail.com</a>
+                        </li>
+                        <li class="mb-3 d-flex gap-3">
+                            <i class="bi bi-telephone-fill text-success"></i>
+                            <a href="tel:+918360769451" class="text-decoration-none text-white-50">+91 8360769451</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="row mt-5 pt-3 border-top border-secondary border-opacity-10">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="small text-white-50 mb-0">&copy; 2025 Tricityrent. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                    <a href="/legal/privacy"
+                        class="text-white-50 text-decoration-none small me-3 footer-bottom-link">Privacy
+                        Policy</a>
+                    <a href="/legal/terms" class="text-white-50 text-decoration-none small footer-bottom-link">Terms of
+                        Service</a>
+                </div>
+            </div>
         </div>
     </footer>
 

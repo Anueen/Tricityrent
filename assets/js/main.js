@@ -1,4 +1,3 @@
-// assets/js/main.js
 
 
 window.addEventListener('scroll', function () {
@@ -27,124 +26,128 @@ document.addEventListener("scroll", function () {
         bottomNav.classList.remove("nav-hidden");
     }
 });
-
-/* =========================================
-   UPDATED ASSETS/JS/MAIN.JS
-   ========================================= */
 document.addEventListener('DOMContentLoaded', () => {
 
-    // 1. DEFINITION: List all your JSON file paths here
-    // Note: Use forward slashes (/) for web paths, not backslashes (\)
     const dataSources = [
         '/data/apartments.json',
         '/data/offices.json',
         '/data/pgdata.json',
         '/data/plots.json',
-        '/data/properties.json', // Assuming this is general properties
-        '/data/villas.json'
+        '/data/villas.json',
+        '/data/properties.json'
     ];
 
-    // Master array to hold ALL data combined
     let masterPropertyList = [];
 
-    // DOM Elements
     const container = document.getElementById('property-list-container');
     const citySelect = document.getElementById('citySelect');
     const searchBtn = document.getElementById('btnSearch');
 
-    // =========================================================
-    // 2. FETCH & MERGE: Load all files simultaneously
-    // =========================================================
     async function loadAllProperties() {
         try {
-            // Create an array of fetch promises
             const fetchPromises = dataSources.map(url =>
                 fetch(url)
-                    .then(response => {
-                        if (!response.ok) throw new Error(`Failed to load ${url}`);
-                        return response.json();
+                    .then(res => {
+                        if (!res.ok) throw new Error(`Status ${res.status}`);
+                        return res.json();
                     })
                     .catch(err => {
-                        console.error("Error loading file:", err);
-                        return []; // Return empty array if a file fails so others still load
+                        console.error(`Error loading ${url}:`, err);
+                        return null;
                     })
             );
 
-            // Wait for all to finish
             const results = await Promise.all(fetchPromises);
 
-            // Merge array of arrays into one single flat array
-            // We also add a 'sourceType' tag just in case we need it later
-            masterPropertyList = results.flat().map(item => ({
-                ...item,
-                // Ensure city is normalized (trim spaces, proper case)
-                city: item.city ? item.city.trim() : "Unknown"
-            }));
+            masterPropertyList = [];
 
-            console.log(`Loaded ${masterPropertyList.length} total properties.`);
+            results.forEach(fileData => {
+                if (!fileData) return;
 
-            // Initial Render (Show All)
+                const dataArray = Array.isArray(fileData) ? fileData : Object.values(fileData);
+
+                const cleanItems = dataArray.map(item => {
+
+                    let finalCity = "Unknown";
+                    if (item.location && item.location.city) {
+                        finalCity = item.location.city;
+                    } else if (item.city) {
+                        finalCity = item.city;
+                    }
+
+                    let finalImage = "https://via.placeholder.com/400x300?text=No+Image";
+                    if (Array.isArray(item.images) && item.images.length > 0) {
+                        finalImage = item.images[0];
+                    } else if (item.image) {
+                        finalImage = item.image;
+                    }
+
+                    let finalPrice = "On Request";
+                    if (typeof item.price === 'number') {
+                        finalPrice = "₹" + item.price.toLocaleString('en-IN');
+                    } else if (item.price) {
+                        finalPrice = item.price;
+                    }
+
+                    let finalSpecs = "";
+                    if (item.type) finalSpecs = item.type;
+                    if (item.beds) finalSpecs = item.beds + " BHK";
+
+                    let finalArea = item.area || item.plot_area || "N/A";
+
+                    return {
+                        title: item.title,
+                        city: finalCity.trim(),
+                        type: item.type || item.category || "Property",
+                        price: finalPrice,
+                        image: finalImage,
+                        specs: finalSpecs,
+                        area: finalArea,
+                        id: item.id
+                    };
+                });
+
+                masterPropertyList = masterPropertyList.concat(cleanItems);
+            });
+
+            console.log(`Successfully loaded ${masterPropertyList.length} items.`);
             renderProperties(masterPropertyList);
 
         } catch (error) {
             console.error("Critical Error:", error);
-            container.innerHTML = `<p class="text-center text-danger">Failed to load property data.</p>`;
         }
     }
 
-    // =========================================================
-    // 3. RENDER: Generate HTML for the cards
-    // =========================================================
     function renderProperties(properties) {
-        container.innerHTML = ''; // Clear existing content
+        container.innerHTML = '';
 
         if (properties.length === 0) {
-            container.innerHTML = `
-                <div class="col-12 text-center py-5">
-                    <h3>No properties found.</h3>
-                    <p class="text-muted">Try changing your search filters.</p>
-                </div>`;
+            container.innerHTML = `<h3 class="text-center w-100 mt-5">No properties found.</h3>`;
             return;
         }
 
         properties.forEach(prop => {
-            // Handle different image fields (some JSONs might use 'image', others 'img')
-            const imageSrc = prop.image || prop.img || prop.thumbnail || 'https://via.placeholder.com/400x300?text=No+Image';
-
-            // Handle Price Formatting
-            const priceDisplay = prop.price ? `₹${prop.price}` : 'Price on Request';
-
-            // Create Card HTML
             const cardHTML = `
-                <div class="col-md-6 col-lg-4 fade-in">
+                <div class="col-md-6 col-lg-4">
                     <div class="card h-100 shadow-sm border-0 overflow-hidden">
                         <div class="position-relative">
-                            <img src="${imageSrc}" class="card-img-top" alt="${prop.title || 'Property'}" style="height: 250px; object-fit: cover;">
-                            <span class="badge bg-success position-absolute top-0 start-0 m-3">
-                                ${prop.type || 'Property'}
-                            </span>
+                            <img src="${prop.image}" class="card-img-top" alt="${prop.title}" style="height: 250px; object-fit: cover;">
+                            <span class="badge bg-success position-absolute top-0 start-0 m-3">${prop.type}</span>
                             <span class="badge bg-dark position-absolute bottom-0 start-0 m-3">
                                 <i class="bi bi-geo-alt-fill"></i> ${prop.city}
                             </span>
                         </div>
                         <div class="card-body">
-                            <h5 class="card-title fw-bold text-dark text-truncate">${prop.title || 'Untitled Property'}</h5>
-                            <p class="card-text text-muted small text-truncate">
-                                ${prop.location || prop.address || prop.city}
-                            </p>
+                            <h5 class="card-title fw-bold text-dark text-truncate">${prop.title}</h5>
                             <div class="d-flex justify-content-between align-items-center mt-3">
-                                <h5 class="text-success mb-0 fw-bold">${priceDisplay}</h5>
-                                <a href="#" class="btn btn-outline-success btn-sm rounded-pill">Details</a>
+                                <h5 class="text-success mb-0 fw-bold">${prop.price}</h5>
+                                <button class="btn btn-outline-success btn-sm rounded-pill">Details</button>
                             </div>
                         </div>
                         <div class="card-footer bg-white border-top-0 py-3">
                             <div class="row text-center small text-secondary">
-                                <div class="col">
-                                    <i class="bi bi-arrows-fullscreen"></i> ${prop.area || 'N/A'}
-                                </div>
-                                <div class="col">
-                                    <i class="bi bi-house"></i> ${prop.bhk ? prop.bhk + ' BHK' : 'N/A'}
-                                </div>
+                                <div class="col"><i class="bi bi-arrows-fullscreen"></i> ${prop.area}</div>
+                                <div class="col"><i class="bi bi-house"></i> ${prop.specs}</div>
                             </div>
                         </div>
                     </div>
@@ -154,46 +157,59 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =========================================================
-    // 4. FILTER: The Logic to handle "Mohali"
-    // =========================================================
-    function filterData() {
-        const selectedCity = citySelect.value; // e.g., "Mohali", "all"
 
-        console.log("Filtering for:", selectedCity);
+    function filterData() {
+        const selectedCity = citySelect ? citySelect.value : 'all';
+        const typeSelect = document.getElementById('typeSelect');
+        const selectedType = typeSelect ? typeSelect.value : 'all';
+
+        console.log(`Filtering: City=${selectedCity} | Type=${selectedType}`);
 
         const filteredList = masterPropertyList.filter(item => {
-            // 1. If "all" is selected, return everything
-            if (selectedCity === 'all') return true;
 
-            // 2. Normalize data for comparison (case-insensitive)
-            const dataCity = (item.city || '').toLowerCase();
-            const filterCity = selectedCity.toLowerCase();
+            let matchesCity = true;
+            if (selectedCity !== 'all') {
+                matchesCity = item.city.toLowerCase() === selectedCity.toLowerCase();
+            }
 
-            // 3. Strict check
-            return dataCity === filterCity;
+            let matchesType = true;
+            if (selectedType !== 'all') {
+                const itemType = (item.type || '').toLowerCase();
+
+                if (selectedType === 'plot') {
+                    matchesType = itemType.includes('plot') || itemType.includes('residential');
+                }
+                else if (selectedType === 'villa') {
+                    matchesType = itemType.includes('villa') || itemType.includes('kothi');
+                }
+                else if (selectedType === 'commercial') {
+                    matchesType = itemType.includes('office') || itemType.includes('commercial') || itemType.includes('shop');
+                }
+                else if (selectedType === 'apartment') {
+                    matchesType = itemType.includes('bhk') || itemType.includes('flat') || itemType.includes('apartment');
+                }
+                else if (selectedType === 'pg') {
+                    matchesType = itemType.includes('pg') || itemType.includes('paying guest');
+                }
+            }
+
+            return matchesCity && matchesType;
         });
 
         renderProperties(filteredList);
     }
 
-    // =========================================================
-    // 5. EVENTS: Trigger filters
-    // =========================================================
-
-    // Filter when the "Search" button is clicked
     if (searchBtn) {
         searchBtn.addEventListener('click', (e) => {
-            e.preventDefault(); // Stop form submission refresh
+            e.preventDefault();
             filterData();
         });
     }
 
-    // Optional: Filter immediately when dropdown changes
-    if (citySelect) {
-        citySelect.addEventListener('change', filterData);
-    }
+    if (citySelect) citySelect.addEventListener('change', filterData);
 
-    // Initialize
+    const typeSelect = document.getElementById('typeSelect');
+    if (typeSelect) typeSelect.addEventListener('change', filterData);
+
     loadAllProperties();
 });

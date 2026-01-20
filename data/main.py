@@ -14,69 +14,89 @@ except ImportError:
 
 # --- CONFIGURATION ---
 SAVE_DIR = "data/images"
-
-properties_data = {
-  "PG004": {
-    "title": "Comfortable PG for Boys - Sector 17",
-    "location": { "sector": "Sector 17", "city": "Chandigarh" }
+commercial_data = {
+  "CHD001": {
+    "title": "Furnished Office Sector 34",
+    "location": { "sector": "Sector 34", "city": "Chandigarh" }
   },
-  "PG005": {
-    "title": "Exclusive PG for Girls - Sector 9",
-    "location": { "sector": "Sector 9", "city": "Chandigarh" }
+  "CHD002": {
+    "title": "Ready Office Space",
+    "location": { "sector": "Sector 34", "city": "Chandigarh" }
   },
-  "FL002": {
-    "title": "Spacious 2 BHK Apartment",
-    "location": { "sector": "Sector 35", "city": "Chandigarh" }
+  "CHD003": {
+    "title": "Semi-Furnished Suite",
+    "location": { "sector": "Sector 34", "city": "Chandigarh" }
   },
-  "PG006": {
-    "title": "Affordable PG for Boys - Sector 11",
-    "location": { "sector": "Sector 11", "city": "Chandigarh" }
+  "CHD004": {
+    "title": "Prime Office Space",
+    "location": { "sector": "Sector 34", "city": "Chandigarh" }
   },
-  "PG007": {
-    "title": "Shared PG in 10 BHK Independent Villa - Mohali",
-    "location": { "sector": "Mohali", "city": "Chandigarh" }
+  "MOH001": {
+    "title": "Premium IT Office Space",
+    "location": { "sector": "Sector 82", "city": "Mohali" }
   },
-  "FL003": {
-    "title": "Modern 1 BHK Flat in Mohali",
-    "location": { "sector": "Phase 3B2", "city": "Mohali" }
+  "MOH002": {
+    "title": "Bare Shell Office",
+    "location": { "sector": "Sector 82", "city": "Mohali" }
   },
-  "PG008": {
-    "title": "Budget PG for Boys - Sector 8",
-    "location": { "sector": "Sector 8", "city": "Chandigarh" }
+  "MOH003": {
+    "title": "IT City Office",
+    "location": { "sector": "Sector 66", "city": "Mohali" }
   },
-  "PG009": {
-    "title": "Premium PG for Girls in Mohali",
-    "location": { "sector": "Phase 7", "city": "Mohali" }
+  "MOH004": {
+    "title": "Co-Working Desk",
+    "location": { "sector": "Phase 8B", "city": "Mohali" }
   },
-  "FL004": {
-    "title": "Cozy 3 BHK Villa",
-    "location": { "sector": "Sector 44", "city": "Chandigarh" }
+  "KHA001": {
+    "title": "Main Road Showroom",
+    "location": { "sector": "Landran Road", "city": "Kharar" }
   },
-  "PG010": {
-    "title": "Standard PG for Boys - Sector 19",
-    "location": { "sector": "Sector 19", "city": "Chandigarh" }
+  "KHA002": {
+    "title": "Office Suite Kharar",
+    "location": { "sector": "NH-5 Area", "city": "Kharar" }
   },
-  "PG011": {
-    "title": "Elegant PG for Girls - Sector 23",
-    "location": { "sector": "Sector 23", "city": "Chandigarh" }
+  "KHA003": {
+    "title": "Retail Shop Kharar",
+    "location": { "sector": "Kharar Market", "city": "Kharar" }
   },
-  "FL005": {
-    "title": "Budget 1 BHK in Mohali",
-    "location": { "sector": "Phase 5", "city": "Mohali" }
+  "KHA004": {
+    "title": "Flexi IT Space",
+    "location": { "sector": "New Complex", "city": "Kharar" }
   },
-  "PG012": {
-    "title": "Value PG for Boys - Sector 7",
-    "location": { "sector": "Sector 7", "city": "Chandigarh" }
+  "PKL001": {
+    "title": "Tech Park Office",
+    "location": { "sector": "Sector 20", "city": "Panchkula" }
   },
-  "PG013": {
-    "title": "High-End PG for Girls in Mohali",
-    "location": { "sector": "Phase 10", "city": "Mohali" }
+  "PKL002": {
+    "title": "Sector 27 Showroom",
+    "location": { "sector": "Sector 27", "city": "Panchkula" }
   },
-  "FL006": {
-    "title": "Luxurious 2 BHK Penthouse",
-    "location": { "sector": "Sector 38", "city": "Chandigarh" }
+  "PKL003": {
+    "title": "Co-Working Hub",
+    "location": { "sector": "Phase 5", "city": "Panchkula" }
+  },
+  "PKL004": {
+    "title": "Corporate Suite",
+    "location": { "sector": "Phase 5", "city": "Panchkula" }
+  },
+  "ZIR001": {
+    "title": "Main Road Showroom",
+    "location": { "sector": "Airport Road", "city": "Zirakpur" }
+  },
+  "ZIR002": {
+    "title": "Double Height Showroom",
+    "location": { "sector": "Sushma Pristine", "city": "Zirakpur" }
+  },
+  "ZIR003": {
+    "title": "VIP Road Showroom",
+    "location": { "sector": "VIP Road", "city": "Zirakpur" }
+  },
+  "ZIR004": {
+    "title": "Sector 66 Office",
+    "location": { "sector": "Sector 66", "city": "Zirakpur" }
   }
-}
+};
+
 
 class PlotImageManager:
     def __init__(self, root):
@@ -133,7 +153,6 @@ class PlotImageManager:
         self.lbl_image_preview = tk.Label(self.preview_frame, text="No Image\n(Ctrl+V to Paste)", bg="#dddddd")
         self.lbl_image_preview.pack(fill=tk.BOTH, expand=True)
 
-        # Buttons
         btn_frame = tk.Frame(right_frame)
         btn_frame.pack(pady=10)
 
@@ -143,11 +162,10 @@ class PlotImageManager:
         self.btn_paste = tk.Button(btn_frame, text="Paste from Clipboard (Ctrl+V)", command=self.paste_image_from_clipboard, state=tk.DISABLED, bg="#4CAF50", fg="white", padx=10)
         self.btn_paste.pack(side=tk.LEFT, padx=5)
 
-        # Populate List
         self.load_data()
 
     def load_data(self):
-        for plot_id in properties_data.keys():
+        for plot_id in commercial_data.keys():
             self.listbox.insert(tk.END, plot_id)
 
     def on_select(self, event):
@@ -155,7 +173,7 @@ class PlotImageManager:
         if selection:
             index = selection[0]
             plot_id = self.listbox.get(index)
-            data = properties_data[plot_id]
+            data = commercial_data[plot_id]
             self.selected_id = plot_id
             
             # Update Info

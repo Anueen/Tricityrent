@@ -118,8 +118,7 @@ function renderVillas(data) {
         <div class="col-md-6 col-lg-4">
             <div class="card h-100 border-0 rounded-4 shadow-sm overflow-hidden property-card">
                 <div class="position-relative">
-                    <img src="${item.image}" class="card-img-top object-fit-cover" height="250" alt="${item.title}">
-                    <div class="position-absolute top-0 start-0 m-3 badge bg-dark text-white shadow-sm px-3 py-2">
+<img src="${item.image}" class="card-img-top" style="height: 250px; object-fit: cover; width: 100%;" alt="${item.title}">                    <div class="position-absolute top-0 start-0 m-3 badge bg-dark text-white shadow-sm px-3 py-2">
                         ${item.type}
                     </div>
                     <div class="position-absolute bottom-0 end-0 m-3 badge bg-white text-dark shadow-sm">
@@ -154,7 +153,7 @@ function renderVillas(data) {
                         </div>
                         <div class="d-flex gap-2">
                              <a href="https://wa.me/918360769451?text=Hi, I am interested in ${item.title}" class="btn btn-success rounded-circle" target="_blank"><i class="bi bi-whatsapp"></i></a>
-                             <a href="../contact-us/index.html?prop=${item.id}" class="btn btn-outline-dark rounded-pill px-3">View</a>
+                             <a href="/contact-us/?prop=${item.id}" class="btn btn-outline-dark rounded-pill px-3">View</a>
                         </div>
                     </div>
                 </div>

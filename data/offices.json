@@ -16,7 +16,7 @@
             "RO System"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
+            "/data/images/CHD001.webp"
         ]
     },
     "CHD002": {
@@ -36,7 +36,7 @@
             "8-10 Seats"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
+            "/data/images/CHD002.webp"
         ]
     },
     "CHD003": {
@@ -56,7 +56,7 @@
             "Parking"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
+            "/data/images/CHD003.webp"
         ]
     },
     "CHD004": {
@@ -76,7 +76,7 @@
             "Lift Access"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
+            "/data/images/CHD004.webp"
         ]
     },
     "MOH001": {
@@ -96,7 +96,7 @@
             "Cafeteria"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+            "/data/images/MOH001.webp"
         ]
     },
     "MOH002": {
@@ -116,7 +116,7 @@
             "Power Backup"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+            "/data/images/MOH002.webp"
         ]
     },
     "MOH003": {
@@ -136,7 +136,7 @@
             "Conference Room"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+            "/data/images/MOH003.webp"
         ]
     },
     "MOH004": {
@@ -156,7 +156,7 @@
             "Tea/Coffee"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80"
+            "/data/images/MOH004.webp"
         ]
     },
     "KHA001": {
@@ -176,7 +176,7 @@
             "Parking"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
+            "/data/images/KHA001.webp"
         ]
     },
     "KHA002": {
@@ -196,7 +196,7 @@
             "Near Highway"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
+            "/data/images/KHA002.webp"
         ]
     },
     "KHA003": {
@@ -216,7 +216,7 @@
             "High Visibility"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
+            "/data/images/KHA003.webp"
         ]
     },
     "KHA004": {
@@ -236,7 +236,7 @@
             "24x7 Security"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
+            "/data/images/KHA004.webp"
         ]
     },
     "PKL001": {
@@ -256,7 +256,7 @@
             "Power Backup"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+            "/data/images/PKL001.webp"
         ]
     },
     "PKL002": {
@@ -276,7 +276,7 @@
             "Parking"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
+            "/data/images/PKL002.webp"
         ]
     },
     "PKL003": {
@@ -296,7 +296,7 @@
             "Refreshments"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80"
+            "/data/images/PKL003.webp"
         ]
     },
     "PKL004": {
@@ -316,7 +316,7 @@
             "Lift"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+            "/data/images/PKL004.webp"
         ]
     },
     "ZIR001": {
@@ -336,7 +336,7 @@
             "Parking"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
+            "/data/images/ZIR001.webp"
         ]
     },
     "ZIR002": {
@@ -356,7 +356,7 @@
             "Wide Frontage"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
+            "/data/images/ZIR002.webp"
         ]
     },
     "ZIR003": {
@@ -376,7 +376,7 @@
             "Ample Parking"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80"
+            "/data/images/ZIR003.webp"
         ]
     },
     "ZIR004": {
@@ -396,7 +396,7 @@
             "Lift Access"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+            "/data/images/ZIR004.webp"
         ]
     }
 }

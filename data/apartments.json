@@ -19,8 +19,7 @@
             "Power Backup"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
+            "/data/images/MOH_001.webp"
         ],
         "description": "Premium 3 BHK apartment in a high-rise society on Airport Road. Features wide balconies, branded fittings, and is walking distance from Quark City and Bestech Mall."
     },
@@ -44,8 +43,7 @@
             "Balcony"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80"
+            "/data/images/MOH_002.webp"
         ],
         "description": "Perfect for IT professionals. This 1 BHK unit comes with a double bed, wardrobe, and working kitchen. Located in a secure gated community with 24/7 security."
     },
@@ -69,7 +67,7 @@
             "Near Market"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80"
+            "/data/images/MOH_003.webp"
         ],
         "description": "Corner property with excellent ventilation. 2nd floor with roof rights. Quiet neighborhood close to Gillco Valley and North Country Mall."
     },
@@ -93,7 +91,7 @@
             "Car Parking"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1502005229766-31e7ad666011?auto=format&fit=crop&w=800&q=80"
+            "/data/images/CHD_001.webp"
         ],
         "description": "Recently renovated floor in the heart of Chandigarh. Close to Burail market and easy access to public transport. Ideal for small families."
     },
@@ -117,7 +115,7 @@
             "Shopping Complex Inside"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1600596542815-2a4d9f10131e?auto=format&fit=crop&w=800&q=80"
+            "/data/images/CHD_002.webp"
         ],
         "description": "Rare duplex flat in MHC Manimajra. Peaceful society with parks, schools, and daily needs shops within the complex."
     },
@@ -141,7 +139,7 @@
             "Near Coaching Centers"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=800&q=80"
+            "/data/images/CHD_003.webp"
         ],
         "description": "Clean and safe 1 room set with kitchenette and attached bath. Preferred for students or working bachelors."
     },
@@ -165,7 +163,7 @@
             "False Ceiling"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1484154218962-a1c002085d2f?auto=format&fit=crop&w=800&q=80"
+            "/data/images/KHA_001.webp"
         ],
         "description": "Brand new construction on Kharar-Landran road. High-quality construction with Kajaria tiles and Jaquar fittings. Loan available from all major banks."
     },
@@ -189,7 +187,7 @@
             "Fans & Lights Installed"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80"
+            "/data/images/KHA_002.webp"
         ],
         "description": "Best value for money. 2 bedrooms with wardrobes and modular kitchen. Direct connectivity to Chandigarh University."
     },
@@ -213,7 +211,7 @@
             "Low Maintenance"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80"
+            "/data/images/KHA_003.webp"
         ],
         "description": "Excellent investment property already generating rental income. Fully furnished unit in a populated society."
     },
@@ -237,7 +235,7 @@
             "Shopping Arcade"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80"
+            "/data/images/ZIR_001.webp"
         ],
         "description": "Live the high life on VIP Road. A premium society offering resort-style living with 70% open green area."
     },
@@ -261,7 +259,7 @@
             "2 Covered Parkings"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+            "/data/images/ZIR_002.webp"
         ],
         "description": "Penthouse living at its finest. Huge private terrace for parties, separate servant entry, and Italian marble flooring."
     },
@@ -285,7 +283,7 @@
             "Gas Pipeline"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=800&q=80"
+            "/data/images/ZIR_003.webp"
         ],
         "description": "Located in a well-maintained society (Maya Garden / similar). Safe environment for families with dedicated kids play area."
     },
@@ -309,7 +307,7 @@
             "Reserved Parking"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1567684014761-b65e2de2ef80?auto=format&fit=crop&w=800&q=80"
+            "/data/images/MOH_001.webp"
         ],
         "description": "Ideally located in the most sought-after society of Sector 20. Sun-facing unit with woodwork completed in all rooms."
     },
@@ -333,7 +331,7 @@
             "Near Bus Stand"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1593696140826-c58b5e636894?auto=format&fit=crop&w=800&q=80"
+            "/data/images/MOH_002.webp"
         ],
         "description": "Ground floor of an independent kothi. Includes access to front garden. Very peaceful residential area near amenities."
     },
@@ -357,7 +355,7 @@
             "3 Tier Security"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=800&q=80"
+            "/data/images/MOH_003.webp"
         ],
         "description": "Wake up to the view of Shivalik Hills. A prestigious address in MDC Sector 5 with top-class construction and neighbors."
     }

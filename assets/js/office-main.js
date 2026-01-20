@@ -156,8 +156,7 @@ function renderOffices(properties) {
                     <div id="${carouselId}" class="carousel slide" data-bs-ride="false">
                         <div class="carousel-inner">
                             <div class="carousel-item active">
-                                <img src="${imgList[0]}" class="d-block w-100 object-fit-cover" height="220" alt="${prop.title}">
-                            </div>
+                            <img src="${imgList[0]}" class="d-block w-100" style="height: 220px; object-fit: cover;" alt="${prop.title}">                            </div>
                         </div>
                     </div>
                     <div class="position-absolute top-0 start-0 m-3 badge bg-white text-dark shadow-sm border">
@@ -192,7 +191,7 @@ function renderOffices(properties) {
                         <div class="${priceClass}">
                             Request on Price
                         </div>
-                        <a href="../contact-us/index.html?prop=${prop.id}" class="btn btn-outline-dark rounded-pill px-3 btn-sm fw-bold">
+                        <a href="/contact-us/?prop=${prop.id}" class="btn btn-outline-dark rounded-pill px-3 btn-sm fw-bold">
                             View Details
                         </a>
                     </div>
