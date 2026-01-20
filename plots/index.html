@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plots for Sale | TricityRent</title>
+    <meta name="description" content="Explore residential and commercial plots in Chandigarh, Mohali, and Panchkula.">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1SYDLQN3G2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-1SYDLQN3G2');
+    </script>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Internal CSS (Move this to /assets/css/style.css in production) -->
+    <!-- Inside <style> (replace previous plot-card styles) -->
+    <style>
+        body {
+            background-color: #f4f5f7;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Navbar tweaks */
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #0d6efd !important;
+        }
+
+        /* Premium Plot Card Styling */
+        .plot-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .plot-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .plot-img-container {
+            position: relative;
+            height: 260px;
+            overflow: hidden;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .plot-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .plot-card:hover .plot-img-container img {
+            transform: scale(1.1);
+        }
+
+        /* Premium Type Badge */
+        .type-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, #0d6efd, #6610f2);
+            color: #fff;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Plot Info */
+        .plot-info {
+            padding: 1.75rem 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .plot-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #212529;
+        }
+
+        .price-tag {
+            font-size: 1.3rem;
+            color: #0d6efd;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        /* Feature badges */
+        .plot-info .badge {
+            background-color: #f1f3f5;
+            color: #495057;
+            font-weight: 500;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+
+        /* Button styling */
+        .plot-info .btn {
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            background: #0d6efd;
+            border: none;
+            transition: background 0.3s ease;
+        }
+
+        .plot-info .btn:hover {
+            background: #6610f2;
+        }
+    </style>
+
+</head>
+
+<body>
+    <header class="navbar navbar-expand-lg fixed-top bg-white border-bottom transition-all" id="mainNavbar">
+        <div class="container-xl">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <div class="position-relative">
+                    <img src="/assets/images/Logo1.png" alt="TriCityRent - Real Estate in Chandigarh Mohali"
+                        class="navbar-logo object-fit-contain">
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 p-2" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarContent">
+                <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
+                    stroke-linejoin="round" class="text-secondary" height="28" width="28">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <div class="navbar-nav mx-auto d-none d-lg-flex align-items-center gap-1 xl-gap-3">
+                    <a class="nav-link custom-link" href="/properties">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="me-2">
+                            <rect width="16" height="20" x="4" y="2" rx="2" ry="2"></rect>
+                            <path d="M9 22v-4h6v4"></path>
+                            <path d="M8 6h.01"></path>
+                            <path d="M16 6h.01"></path>
+                            <path d="M12 6h.01"></path>
+                            <path d="M12 10h.01"></path>
+                            <path d="M12 14h.01"></path>
+                            <path d="M16 10h.01"></path>
+                            <path d="M16 14h.01"></path>
+                            <path d="M8 10h.01"></path>
+                            <path d="M8 14h.01"></path>
+                        </svg>
+                        Properties
+                    </a>
+                    <a class="nav-link custom-link" href="/services">
+                        <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24"
+                            stroke-linecap="round" stroke-linejoin="round" class="me-2" height="20" width="20">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                        Services
+                    </a>
+                    <a class="nav-link custom-link" href="/about-us">About Us</a>
+                    <a class="nav-link custom-link" href="/contact-us">Contact</a>
+                </div>
+                <div class="d-none d-lg-flex align-items-center gap-3">
+                    <a href="/contact-us/" class="btn btn-success rounded-pill px-4">Contact Us</a>
+                </div>
+                <div class="d-lg-none mt-3 pb-3 border-top pt-3">
+                    <div class="d-flex flex-column gap-2">
+                        <a class="mobile-link" href="/properties">Properties</a>
+                        <div class="border-top my-1"></div>
+                        <a class="mobile-link" href="/services">Services</a>
+                        <div class="border-top my-1"></div>
+                        <a class="mobile-link-icon" href="/about-us">About Us</a>
+                        <a class="mobile-link-icon" href="/contact-us">Contact Us</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+
+    <!-- 3. Loading Screen -->
+    <div id="loading" class="min-vh-100 d-flex flex-column align-items-center justify-content-center bg-white"
+        style="z-index: 2000; position: fixed; width: 100%; top: 0;">
+        <div class="spinner-grow text-success mb-3" role="status" style="width: 3rem; height: 3rem;"></div>
+        <p class="text-muted">Finding the best plots for you...</p>
+    </div>
+
+    <!-- 4. Main Content Area -->
+    <main id="main-content" class="d-none" style="padding-top: 100px; padding-bottom: 60px;">
+        <div class="container-xl">
+            <div class="row mb-4 align-items-center">
+                <div class="col-md-8">
+                    <h1 class="display-5 fw-bold text-dark">Available Plots</h1>
+                    <p class="text-muted">Prime residential and commercial land in the Tricity area.</p>
+                </div>
+            </div>
+
+            <!-- The Grid where JS will inject cards -->
+            <div class="row g-4" id="plots-grid">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 6. JavaScript Logic -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const plotsGrid = document.getElementById('plots-grid');
+            const loadingScreen = document.getElementById('loading');
+            const mainContent = document.getElementById('main-content');
+
+            fetch('/data/plots.json')
+                .then(response => {
+                    if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+                    return response.json();
+                })
+                .then(data => {
+                    // CRITICAL CHANGE: Convert Object ({"PLT001":...}) to Array ([{...}])
+                    const plotsArray = Object.values(data);
+                    renderPlots(plotsArray);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    plotsGrid.innerHTML = `<div class="col-12 text-center text-danger">Failed to load data. Ensure you are running a local server.</div>`;
+                    toggleLoading();
+                });
+
+            function renderPlots(plots) {
+                if (!plots || plots.length === 0) {
+                    plotsGrid.innerHTML = '<div class="col-12 text-center"><p>No plots listed.</p></div>';
+                    toggleLoading();
+                    return;
+                }
+
+                const plotsHTML = plots.map(plot => {
+                    // Currency Formatting
+                    const formattedPrice = new Intl.NumberFormat('en-IN', {
+                        style: 'currency', currency: 'INR', minimumFractionDigits: 0
+                    }).format(plot.price);
+
+
+                    // Feature Badges
+                    const featuresHTML = plot.features.map(f =>
+                        `<span class="badge"><i class="bi bi-check-circle-fill me-1"></i>${f}</span>`
+                    ).join('');
+
+
+                    return `
+                        <div class="col-md-4">
+                            <div class="plot-card">
+                                <div class="plot-img-container">
+                                    <span class="type-badge">${plot.type}</span>
+                                    <img src="${plot.image}" alt="${plot.title}">
+                                </div>
+                                <div class="plot-info">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h5 class="fw-bold mb-0">${plot.title}</h5>
+                                    </div>
+                                    
+                                    <p class="text-muted small mb-3">
+                                        <i class="bi bi-geo-alt-fill text-success"></i> ${plot.location.sector}, ${plot.location.city}
+                                    </p>
+                                    
+                                    <div class="row mb-3 g-2">
+                                        <div class="col-6">
+                                            <div class="p-2 bg-light rounded text-center">
+                                                <small class="text-muted d-block" style="font-size:0.75rem">AREA</small>
+                                                <span class="fw-bold text-dark">${plot.plot_area}</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="p-2 bg-light rounded text-center">
+                                                <small class="text-muted d-block" style="font-size:0.75rem">PRICE</small>
+                                                <span class="fw-bold text-success">Request on Price</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">${featuresHTML}</div>
+
+                                    <div class="mt-auto">
+                                        <a href="/plots/details.html?id=${plot.id}" class="btn btn-success w-100">View Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                plotsGrid.innerHTML = plotsHTML;
+                toggleLoading();
+            }
+
+            function toggleLoading() {
+                loadingScreen.classList.add('d-none');
+                loadingScreen.classList.remove('d-flex');
+                mainContent.classList.remove('d-none');
+            }
+        });
+    </script>
+
+</body>
+
+</html>

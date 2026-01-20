@@ -17,7 +17,7 @@
             "Home Theater",
             "Servant Quarter"
         ],
-        "image": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
+        "image": "../data/images/VIL001.webp"
     },
     "VIL002": {
         "id": "VIL002",
@@ -37,7 +37,7 @@
             "Modular Kitchen",
             "Park View"
         ],
-        "image": "https://images.unsplash.com/photo-1600596542815-e32871138298?auto=format&fit=crop&w=800&q=80"
+        "image": "../data/images/VIL002.webp"
     },
     "VIL003": {
         "id": "VIL003",
@@ -57,7 +57,7 @@
             "Wide Road",
             "Near Market"
         ],
-        "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+        "image": "../data/images/VIL003.webp"
     },
     "VIL004": {
         "id": "VIL004",
@@ -77,7 +77,7 @@
             "Gym",
             "Italian Marble"
         ],
-        "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=80"
+        "image": "../data/images/VIL004.webp"
     },
     "VIL005": {
         "id": "VIL005",
@@ -97,7 +97,7 @@
             "Private Terrace",
             "Power Backup"
         ],
-        "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+        "image": "../data/images/VIL005.webp"
     },
     "VIL006": {
         "id": "VIL006",
@@ -117,7 +117,7 @@
             "VRV AC",
             "Car Parking"
         ],
-        "image": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
+        "image": "../data/images/VIL006.webp"
     },
     "VIL007": {
         "id": "VIL007",
@@ -137,7 +137,7 @@
             "Lifts",
             "24x7 Security"
         ],
-        "image": "https://images.unsplash.com/photo-1600596542815-e32871138298?auto=format&fit=crop&w=800&q=80"
+        "image": "../data/images/VIL007.webp"
     },
     "VIL008": {
         "id": "VIL008",
@@ -157,7 +157,7 @@
             "Baroque Design",
             "Powder Room"
         ],
-        "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=80"
+        "image": "../data/images/VIL008.webp"
     },
     "VIL009": {
         "id": "VIL009",
@@ -177,7 +177,7 @@
             "Rooftop",
             "3 Car Garage"
         ],
-        "image": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
+        "image": "../data/images/VIL009.webp"
     },
     "VIL010": {
         "id": "VIL010",
@@ -197,7 +197,7 @@
             "Party Lawn",
             "Gym Access"
         ],
-        "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+        "image": "../data/images/VIL010.webp"
     },
     "VIL011": {
         "id": "VIL011",
@@ -217,7 +217,7 @@
             "Wine Cellar",
             "Guest House"
         ],
-        "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=80"
+        "image": "../data/images/VIL011.webp"
     },
     "VIL012": {
         "id": "VIL012",
@@ -237,7 +237,7 @@
             "Home Automation",
             "Private Lift"
         ],
-        "image": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
+        "image": "../data/images/VIL012.webp"
     },
     "VIL013": {
         "id": "VIL013",
@@ -257,7 +257,7 @@
             "Store Room",
             "Balconies"
         ],
-        "image": "https://images.unsplash.com/photo-1600596542815-e32871138298?auto=format&fit=crop&w=800&q=80"
+        "image": "../data/images/VIL013.webp"
     },
     "VIL014": {
         "id": "VIL014",
@@ -277,7 +277,7 @@
             "Sauna",
             "Double Parking"
         ],
-        "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+        "image": "../data/images/VIL014.webp"
     },
     "VIL015": {
         "id": "VIL015",
@@ -297,6 +297,6 @@
             "VRV System",
             "Rooftop Lounge"
         ],
-        "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+        "image": "../data/images/VIL015.webp"
     }
 }

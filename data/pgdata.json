@@ -18,7 +18,7 @@
             "Gym"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80"
+            "/data/images/PG004.webp"
         ]
     },
     "PG005": {
@@ -40,7 +40,7 @@
             "Laundry"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80"
+            "/data/images/PG005.webp"
         ]
     },
     "FL002": {
@@ -62,7 +62,7 @@
             "Power Backup"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80"
+            "/data/images/FL002.webp"
         ]
     },
     "PG006": {
@@ -84,7 +84,7 @@
             "Common TV"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80"
+            "/data/images/PG006.webp"
         ]
     },
     "PG007": {
@@ -148,10 +148,10 @@
         "propertyCode": "S87758490",
         "website": "www.99acres.com/S87758490",
         "images": [
-            "assets/images/Data/S0001.jpg",
-            "assets/images/Data/S0002.jpg",
-            "assets/images/Data/S0003.jpg",
-            "assets/images/Data/S0004.jpg"
+            "/assets/images/Data/S0001.jpg",
+            "/assets/images/Data/S0002.jpg",
+            "/assets/images/Data/S0003.jpg",
+            "/assets/images/Data/S0004.jpg"
         ],
         "description": "Independent furnished kothi located in Mohali near market, hospital, and school. Suitable for students with shared accommodation for girls and boys."
     },
@@ -174,7 +174,7 @@
             "Security"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1522771753035-0a1539503ed5?auto=format&fit=crop&w=800&q=80"
+            "/data/images/FL003.webp"
         ]
     },
     "PG008": {
@@ -195,7 +195,7 @@
             "Cooler"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80"
+            "/data/images/PG008.webp"
         ]
     },
     "PG009": {
@@ -218,7 +218,7 @@
             "Laundry"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80"
+            "/data/images/PG009.webp"
         ]
     },
     "FL004": {
@@ -240,7 +240,7 @@
             "Power Backup"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80"
+            "/data/images/FL004.webp"
         ]
     },
     "PG010": {
@@ -261,7 +261,7 @@
             "AC"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80"
+            "/data/images/PG010.webp"
         ]
     },
     "PG011": {
@@ -284,7 +284,7 @@
             "Laundry"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=800&q=80"
+            "/data/images/PG004.webp"
         ]
     },
     "FL005": {
@@ -305,7 +305,7 @@
             "Balcony"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1522771753035-0a1539503ed5?auto=format&fit=crop&w=800&q=80"
+            "/data/images/FL005.webp"
         ]
     },
     "PG012": {
@@ -327,7 +327,7 @@
             "Common Area"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80"
+            "/data/images/PG012.webp"
         ]
     },
     "PG013": {
@@ -350,7 +350,7 @@
             "Gym"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80"
+            "/data/images/PG013.webp"
         ]
     },
     "FL006": {
@@ -373,7 +373,7 @@
             "Power Backup"
         ],
         "images": [
-            "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80"
+            "/data/images/FL006.webp"
         ]
     }
 }

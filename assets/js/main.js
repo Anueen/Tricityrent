@@ -31,117 +31,169 @@ document.addEventListener("scroll", function () {
 /* =========================================
    UPDATED ASSETS/JS/MAIN.JS
    ========================================= */
+document.addEventListener('DOMContentLoaded', () => {
 
-document.addEventListener("DOMContentLoaded", function () {
-    const container = document.getElementById("property-list-container");
+    // 1. DEFINITION: List all your JSON file paths here
+    // Note: Use forward slashes (/) for web paths, not backslashes (\)
+    const dataSources = [
+        '/data/apartments.json',
+        '/data/offices.json',
+        '/data/pgdata.json',
+        '/data/plots.json',
+        '/data/properties.json', // Assuming this is general properties
+        '/data/villas.json'
+    ];
 
-    if (container) {
-        loadProperties();
-    }
+    // Master array to hold ALL data combined
+    let masterPropertyList = [];
 
-    async function loadProperties() {
+    // DOM Elements
+    const container = document.getElementById('property-list-container');
+    const citySelect = document.getElementById('citySelect');
+    const searchBtn = document.getElementById('btnSearch');
+
+    // =========================================================
+    // 2. FETCH & MERGE: Load all files simultaneously
+    // =========================================================
+    async function loadAllProperties() {
         try {
-            // Fetch your properties.json
-            const response = await fetch('../data/properties.json');
-            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+            // Create an array of fetch promises
+            const fetchPromises = dataSources.map(url =>
+                fetch(url)
+                    .then(response => {
+                        if (!response.ok) throw new Error(`Failed to load ${url}`);
+                        return response.json();
+                    })
+                    .catch(err => {
+                        console.error("Error loading file:", err);
+                        return []; // Return empty array if a file fails so others still load
+                    })
+            );
 
-            const propertiesData = await response.json();
-            renderProperties(propertiesData);
+            // Wait for all to finish
+            const results = await Promise.all(fetchPromises);
+
+            // Merge array of arrays into one single flat array
+            // We also add a 'sourceType' tag just in case we need it later
+            masterPropertyList = results.flat().map(item => ({
+                ...item,
+                // Ensure city is normalized (trim spaces, proper case)
+                city: item.city ? item.city.trim() : "Unknown"
+            }));
+
+            console.log(`Loaded ${masterPropertyList.length} total properties.`);
+
+            // Initial Render (Show All)
+            renderProperties(masterPropertyList);
 
         } catch (error) {
-            console.error(error);
-            container.innerHTML = `<p class="text-center text-danger py-5">Error loading data.</p>`;
+            console.error("Critical Error:", error);
+            container.innerHTML = `<p class="text-center text-danger">Failed to load property data.</p>`;
         }
     }
 
-    function renderProperties(data) {
-        let htmlContent = "";
+    // =========================================================
+    // 3. RENDER: Generate HTML for the cards
+    // =========================================================
+    function renderProperties(properties) {
+        container.innerHTML = ''; // Clear existing content
 
-        Object.values(data).forEach((prop, index) => {
+        if (properties.length === 0) {
+            container.innerHTML = `
+                <div class="col-12 text-center py-5">
+                    <h3>No properties found.</h3>
+                    <p class="text-muted">Try changing your search filters.</p>
+                </div>`;
+            return;
+        }
 
-            // 1. CREATE THE CONNECTION LINK
-            // We use '../property-details.html' to go up from 'properties/' folder to root
-            // We pass ?id=PIDxxx AND &type=properties so the detail page knows which JSON to read
-            const detailsLink = `../property-details.html?id=${prop.id}&type=properties`;
+        properties.forEach(prop => {
+            // Handle different image fields (some JSONs might use 'image', others 'img')
+            const imageSrc = prop.image || prop.img || prop.thumbnail || 'https://via.placeholder.com/400x300?text=No+Image';
 
-            // ... (Your existing badge/image logic here) ...
-            let badgeClass = 'bg-success';
-            if (prop.status && prop.status.toLowerCase().includes('rent')) badgeClass = 'bg-primary';
+            // Handle Price Formatting
+            const priceDisplay = prop.price ? `₹${prop.price}` : 'Price on Request';
 
-            const imageList = prop.images || [];
-            const carouselId = `carouselProp${index}`;
-            const priceDisplay = prop.price || "On Request";
-
-            // Location String
-            let locString = prop.location ? `${prop.location.sector || ''}, ${prop.location.city}` : '';
-
-            // Feature Tags
-            let featuresHtml = '';
-            if (prop.amenities) {
-                featuresHtml = prop.amenities.slice(0, 3).map(f =>
-                    `<span class="feature-badge"><i class="bi bi-check-circle-fill me-1"></i> ${f}</span>`
-                ).join('');
-            }
-
-            // ... HTML GENERATION ...
-            htmlContent += `
-            <div class="col-md-6 col-lg-4">
-                <div class="card h-100 border-0 rounded-4 shadow-sm overflow-hidden hover-lift property-list-card">
-                    
-                    <!-- Image Area (Carousel) -->
-                    <div class="position-relative">
-                        <div id="${carouselId}" class="carousel slide h-100" data-bs-ride="false">
-                            <div class="carousel-inner h-100">
-                                ${imageList.map((img, i) => `
-                                    <div class="carousel-item ${i === 0 ? 'active' : ''} h-100">
-                                        <img src="${img}" class="d-block w-100 h-100 object-fit-cover" alt="Prop">
-                                    </div>
-                                `).join('')}
+            // Create Card HTML
+            const cardHTML = `
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                        <div class="position-relative">
+                            <img src="${imageSrc}" class="card-img-top" alt="${prop.title || 'Property'}" style="height: 250px; object-fit: cover;">
+                            <span class="badge bg-success position-absolute top-0 start-0 m-3">
+                                ${prop.type || 'Property'}
+                            </span>
+                            <span class="badge bg-dark position-absolute bottom-0 start-0 m-3">
+                                <i class="bi bi-geo-alt-fill"></i> ${prop.city}
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-dark text-truncate">${prop.title || 'Untitled Property'}</h5>
+                            <p class="card-text text-muted small text-truncate">
+                                ${prop.location || prop.address || prop.city}
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <h5 class="text-success mb-0 fw-bold">${priceDisplay}</h5>
+                                <a href="#" class="btn btn-outline-success btn-sm rounded-pill">Details</a>
                             </div>
-                            <!-- Controls logic omitted for brevity, keep yours -->
                         </div>
-                        <div class="position-absolute top-0 start-0 m-3 badge ${badgeClass} shadow-sm">
-                            ${prop.status}
-                        </div>
-                    </div>
-
-                    <!-- Content -->
-                    <div class="card-body p-4 d-flex flex-column h-100">
-                        <div class="mb-2">
-                            <h4 class="text-primary fw-bold mb-0">
-                                <i class="bi bi-info-circle me-1"></i> ${priceDisplay}
-                            </h4>
-                        </div>
-                        <h5 class="card-title fw-bold mb-2">${prop.title}</h5>
-                        <p class="text-secondary small mb-3">
-                            <i class="bi bi-geo-alt-fill text-success me-1"></i> ${locString}
-                        </p>
-
-                        <div class="d-flex flex-wrap gap-2 mb-4">
-                            ${featuresHtml}
-                        </div>
-
-                        <div class="mt-auto pt-3 border-top d-flex gap-3">
-                            
-                            <!-- THIS IS THE CONNECTED BUTTON -->
-                            <a href="${detailsLink}" class="btn btn-outline-dark w-100 fw-bold rounded-pill">
-                                View Details
-                            </a>
-
-                            <a href="tel:+919876543210" class="btn btn-success w-100 fw-bold rounded-pill">
-                                Call for Info
-                            </a>
+                        <div class="card-footer bg-white border-top-0 py-3">
+                            <div class="row text-center small text-secondary">
+                                <div class="col">
+                                    <i class="bi bi-arrows-fullscreen"></i> ${prop.area || 'N/A'}
+                                </div>
+                                <div class="col">
+                                    <i class="bi bi-house"></i> ${prop.bhk ? prop.bhk + ' BHK' : 'N/A'}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
             `;
+            container.innerHTML += cardHTML;
+        });
+    }
+
+    // =========================================================
+    // 4. FILTER: The Logic to handle "Mohali"
+    // =========================================================
+    function filterData() {
+        const selectedCity = citySelect.value; // e.g., "Mohali", "all"
+
+        console.log("Filtering for:", selectedCity);
+
+        const filteredList = masterPropertyList.filter(item => {
+            // 1. If "all" is selected, return everything
+            if (selectedCity === 'all') return true;
+
+            // 2. Normalize data for comparison (case-insensitive)
+            const dataCity = (item.city || '').toLowerCase();
+            const filterCity = selectedCity.toLowerCase();
+
+            // 3. Strict check
+            return dataCity === filterCity;
         });
 
-        container.innerHTML = htmlContent;
-
-        // Init Carousels
-        const carousels = document.querySelectorAll('.carousel');
-        carousels.forEach(c => new bootstrap.Carousel(c, { interval: false }));
+        renderProperties(filteredList);
     }
+
+    // =========================================================
+    // 5. EVENTS: Trigger filters
+    // =========================================================
+
+    // Filter when the "Search" button is clicked
+    if (searchBtn) {
+        searchBtn.addEventListener('click', (e) => {
+            e.preventDefault(); // Stop form submission refresh
+            filterData();
+        });
+    }
+
+    // Optional: Filter immediately when dropdown changes
+    if (citySelect) {
+        citySelect.addEventListener('change', filterData);
+    }
+
+    // Initialize
+    loadAllProperties();
 });

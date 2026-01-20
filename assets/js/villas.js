@@ -150,7 +150,7 @@ function renderVillas(data) {
 
                     <div class="d-flex justify-content-between align-items-center pt-3 border-top">
                         <div class="price-text-lg">
-                            ${formatPrice(item.price)}
+                            Request on Price
                         </div>
                         <div class="d-flex gap-2">
                              <a href="https://wa.me/918360769451?text=Hi, I am interested in ${item.title}" class="btn btn-success rounded-circle" target="_blank"><i class="bi bi-whatsapp"></i></a>

@@ -190,7 +190,7 @@ function renderOffices(properties) {
                     <!-- Price & CTA -->
                     <div class="mt-auto d-flex justify-content-between align-items-center">
                         <div class="${priceClass}">
-                            ${prop.price}
+                            Request on Price
                         </div>
                         <a href="../contact-us/index.html?prop=${prop.id}" class="btn btn-outline-dark rounded-pill px-3 btn-sm fw-bold">
                             View Details

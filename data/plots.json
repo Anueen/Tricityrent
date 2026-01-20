@@ -1,0 +1,272 @@
+{
+    "PLT001": {
+        "id": "PLT001",
+        "title": "Prime Residential Plot",
+        "type": "Residential",
+        "status": "Available",
+        "price": 12500000,
+        "plot_area": "250 Sq.Yards",
+        "location": {
+            "sector": "Sector 82",
+            "city": "Mohali"
+        },
+        "features": [
+            "40 Ft Road",
+            "Gated Society",
+            "PUDA Approved"
+        ],
+        "image": "/data/images/PLT001.jpg"
+    },
+    "PLT002": {
+        "id": "PLT002",
+        "title": "Airport Road Corner Plot",
+        "type": "Residential",
+        "status": "Available",
+        "price": 8500000,
+        "plot_area": "200 Sq.Yards",
+        "location": {
+            "sector": "PR-7 Zirakpur",
+            "city": "Zirakpur"
+        },
+        "features": [
+            "Corner Position",
+            "Near Airport",
+            "Clear Title"
+        ],
+        "image": "/data/images/PLT002.jpg"
+    },
+    "PLT003": {
+        "id": "PLT003",
+        "title": "Eco City II Premium Plot",
+        "type": "Residential",
+        "status": "Available",
+        "price": 18000000,
+        "plot_area": "350 Sq.Yards",
+        "location": {
+            "sector": "Eco City II",
+            "city": "New Chandigarh"
+        },
+        "features": [
+            "GMADA Allotted",
+            "60 Ft Road",
+            "Green Belt View"
+        ],
+        "image": "/data/images/PLT003.jpg"
+    },
+    "PLT004": {
+        "id": "PLT004",
+        "title": "Shivalik Foothills Plot",
+        "type": "Residential",
+        "status": "Available",
+        "price": 22000000,
+        "plot_area": "400 Sq.Yards",
+        "location": {
+            "sector": "Pinjore",
+            "city": "Panchkula"
+        },
+        "features": [
+            "Mountain View",
+            "Integrated Township",
+            "Club Access"
+        ],
+        "image": "/data/images/PLT004.jpg"
+    },
+    "PLT005": {
+        "id": "PLT005",
+        "title": "Highway Facing Plot",
+        "type": "Residential",
+        "status": "Available",
+        "price": 6500000,
+        "plot_area": "180 Sq.Yards",
+        "location": {
+            "sector": "Kharar-Kurali Road",
+            "city": "Kharar"
+        },
+        "features": [
+            "NH Connectivity",
+            "Gated Community",
+            "Schools Nearby"
+        ],
+        "image": "/data/images/PLT005.jpg"
+    },
+    "PLT006": {
+        "id": "PLT006",
+        "title": "Aerocity Premium Plot",
+        "type": "Residential",
+        "status": "Available",
+        "price": 15500000,
+        "plot_area": "300 Sq.Yards",
+        "location": {
+            "sector": "Aerocity",
+            "city": "Mohali"
+        },
+        "features": [
+            "1700 IT Park Near",
+            "Airport 5 Min",
+            "Wide Roads"
+        ],
+        "image": "/data/images/PLT006.jpg"
+    },
+    "PLT007": {
+        "id": "PLT007",
+        "title": "VIP Road Commercial Plot",
+        "type": "Commercial",
+        "status": "Available",
+        "price": 9500000,
+        "plot_area": "150 Sq.Yards",
+        "location": {
+            "sector": "VIP Road",
+            "city": "Zirakpur"
+        },
+        "features": [
+            "High Visibility",
+            "Ground Level",
+            "Showroom Ready"
+        ],
+        "image": "/data/images/PLT007.jpg"
+    },
+    "PLT008": {
+        "id": "PLT008",
+        "title": "Sector 70 Mohali Plot",
+        "type": "Residential",
+        "status": "Available",
+        "price": 13500000,
+        "plot_area": "275 Sq.Yards",
+        "location": {
+            "sector": "Sector 70",
+            "city": "Mohali"
+        },
+        "features": [
+            "Park Facing",
+            "Ready Possession",
+            "All Approvals"
+        ],
+        "image": "/data/images/PLT008.jpg"
+    },
+    "PLT009": {
+        "id": "PLT009",
+        "title": "Derabassi Growth Corridor",
+        "type": "Residential",
+        "status": "Available",
+        "price": 4800000,
+        "plot_area": "125 Sq.Yards",
+        "location": {
+            "sector": "Sec 15 Derabassi",
+            "city": "Chandigarh"
+        },
+        "features": [
+            "Investment Grade",
+            "Gated Society",
+            "High Appreciation"
+        ],
+        "image": "/data/images/PLT009.jpg"
+    },
+    "PLT010": {
+        "id": "PLT010",
+        "title": "Sector 127 Kharar Plot",
+        "type": "Residential",
+        "status": "Available",
+        "price": 7200000,
+        "plot_area": "200 Sq.Yards",
+        "location": {
+            "sector": "Sector 127",
+            "city": "Kharar"
+        },
+        "features": [
+            "New Development",
+            "Water Connection",
+            "Boundary Wall"
+        ],
+        "image": "/data/images/PLT010.jpg"
+    },
+    "PLT011": {
+        "id": "PLT011",
+        "title": "Tricity Low-Density Plot",
+        "type": "Residential",
+        "status": "Available",
+        "price": 28500000,
+        "plot_area": "500 Sq.Yards",
+        "location": {
+            "sector": "Sector 4 PKUC",
+            "city": "Panchkula"
+        },
+        "features": [
+            "Low Rise Only",
+            "Shivalik View",
+            "Premium Location"
+        ],
+        "image": "/data/images/PLT011.jpg"
+    },
+    "PLT012": {
+        "id": "PLT012",
+        "title": "Yamuna Enclave Plot",
+        "type": "Residential",
+        "status": "Available",
+        "price": 4200000,
+        "plot_area": "300 Sq.Yards",
+        "location": {
+            "sector": "Yamuna Enclave",
+            "city": "Zirakpur"
+        },
+        "features": [
+            "Affordable Pricing",
+            "Ready Infrastructure",
+            "Near Schools"
+        ],
+        "image": "/data/images/PLT012.jpg"
+    },
+    "PLT013": {
+        "id": "PLT013",
+        "title": "New Chandigarh Premium",
+        "type": "Residential",
+        "status": "Available",
+        "price": 24500000,
+        "plot_area": "450 Sq.Yards",
+        "location": {
+            "sector": "Mullanpur",
+            "city": "New Chandigarh"
+        },
+        "features": [
+            "Master Plan Area",
+            "Wide Roads",
+            "Future Growth"
+        ],
+        "image": "/data/images/PLT013.jpg"
+    },
+    "PLT014": {
+        "id": "PLT014",
+        "title": "Landran Road Investment",
+        "type": "Residential",
+        "status": "Available",
+        "price": 5800000,
+        "plot_area": "160 Sq.Yards",
+        "location": {
+            "sector": "Landran Road",
+            "city": "Mohali"
+        },
+        "features": [
+            "High ROI Potential",
+            "Approved Layout",
+            "Near IT Parks"
+        ],
+        "image": "/data/images/PLT014.jpg"
+    },
+    "PLT015": {
+        "id": "PLT015",
+        "title": "Sector 115 Mohali Plot",
+        "type": "Residential",
+        "status": "Available",
+        "price": 19500000,
+        "plot_area": "375 Sq.Yards",
+        "location": {
+            "sector": "Sector 115",
+            "city": "Mohali"
+        },
+        "features": [
+            "Golf Course Road",
+            "Prime Location",
+            "All Clearances"
+        ],
+        "image": "/data/images/PLT015.jpg"
+    }
+}
