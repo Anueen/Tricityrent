@@ -192,7 +192,7 @@ function renderOffices(properties) {
                             Request on Price
                         </div>
                         <a href="/contact-us/?prop=${prop.id}" class="btn btn-outline-dark rounded-pill px-3 btn-sm fw-bold">
-                            View Details
+                            Call to Enquire
                         </a>
                     </div>
                 </div>

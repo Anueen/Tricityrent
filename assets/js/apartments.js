@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         </div>
 
                         <!-- THE LINK -->
-                        <a href="${detailsLink}" class="btn btn-outline-success w-100 rounded-pill fw-bold">View Details</a>
+                        <a href="${detailsLink}" class="btn btn-outline-success w-100 rounded-pill fw-bold">Call to Enquire</a>
                     </div>
                 </div>
             </div>
