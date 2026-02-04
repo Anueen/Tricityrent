@@ -33,8 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '/data/offices.json',
         '/data/pgdata.json',
         '/data/plots.json',
-        '/data/villas.json',
-        '/data/properties.json'
+        '/data/villas.json'
     ];
 
     let masterPropertyList = [];
@@ -127,6 +126,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         properties.forEach(prop => {
+            // FIX: Ensure ID is valid, fallback if missing
+            const propertyId = prop.id || 'unknown';
+
+            const safeId = String(prop.id).trim(); 
+
             const cardHTML = `
                 <div class="col-md-6 col-lg-4">
                     <div class="card h-100 shadow-sm border-0 overflow-hidden">
@@ -141,7 +145,10 @@ document.addEventListener('DOMContentLoaded', () => {
                             <h5 class="card-title fw-bold text-dark text-truncate">${prop.title}</h5>
                             <div class="d-flex justify-content-between align-items-center mt-3">
                                 <h5 class="text-success mb-0 fw-bold">${prop.price}</h5>
-                                <button class="btn btn-outline-success btn-sm rounded-pill">Details</button>
+                                
+                                <!-- !!! CHANGE IS HERE: Clean URL Format !!! -->
+                                <a href="/property-details/${safeId}" class="btn btn-outline-success btn-sm rounded-pill">Details</a>
+                                
                             </div>
                         </div>
                         <div class="card-footer bg-white border-top-0 py-3">
