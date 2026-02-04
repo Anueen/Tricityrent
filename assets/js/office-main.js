@@ -1,5 +1,3 @@
-// assets/js/office-main.js
-
 /* assets/js/office-main.js */
 
 let allOfficeData = []; // Store raw data
@@ -33,7 +31,7 @@ async function loadOffices() {
     }
 }
 
-// 2. FILTER LOGIC (Connected to HTML Buttons)
+// 2. FILTER LOGIC
 function filterOffice(category, value) {
     // A. Update UI Active States
     if (category === 'type') {
@@ -53,18 +51,21 @@ function filterOffice(category, value) {
     // B. Filter Data
     currentData = allOfficeData.filter(item => {
         // 1. City Match
-        const cityMatch = (currentCity === 'All') || (item.location.city === currentCity);
+        const itemCity = item.location?.city || item.city || "";
+        const cityMatch = (currentCity === 'All') || (itemCity === currentCity);
 
-        // 2. Type Match (Handle Mismatches like "Corporate" vs "IT Park")
+        // 2. Type Match
         let typeMatch = false;
+        const itemType = (item.type || "").toLowerCase();
+        
         if (currentType === 'All') {
             typeMatch = true;
         } else if (currentType === 'Corporate') {
-            // "Corporate" filter matches 'Office' or 'IT Park'
-            typeMatch = (item.type === 'Office' || item.type === 'IT Park');
+            // "Corporate" matches Office, IT Park, etc.
+            typeMatch = (itemType.includes('office') || itemType.includes('it park'));
         } else {
-            // Direct match for Showroom, Co-Working
-            typeMatch = (item.type === currentType);
+            // Direct match
+            typeMatch = itemType.includes(currentType.toLowerCase());
         }
 
         return cityMatch && typeMatch;
@@ -81,38 +82,51 @@ function filterOffice(category, value) {
 function sortOffices(criteria) {
     let sorted = [...currentData];
 
-    // Helper to get Number from Price String (e.g. "₹65,000" -> 65000)
-    const getPrice = (str) => {
-        if (!str || str.includes("Request") || str.includes("Call")) return 0; // "Price on Request" = 0
-        return parseInt(str.replace(/[^0-9]/g, '')) || 0;
+    // Helper: Safely get price as number
+    const getPriceVal = (p) => {
+        if (!p) return 0;
+        if (typeof p === 'number') return p;
+        if (typeof p === 'string') {
+            if (p.toLowerCase().includes("request")) return 0;
+            return parseInt(p.replace(/[^0-9]/g, '')) || 0;
+        }
+        return 0;
     };
 
-    // Helper to get Number from Area String (e.g. "2,500 Sq.Ft" -> 2500)
-    const getArea = (str) => {
-        return parseInt(str.replace(/[^0-9]/g, '')) || 0;
+    // Helper: Safely get area as number
+    const getAreaVal = (a) => {
+        if (!a) return 0;
+        return parseInt(String(a).replace(/[^0-9]/g, '')) || 0;
     };
 
     if (criteria === 'price-asc') {
-        // Low to High (Put "Price on Request"/0 at bottom)
-        sorted.sort((a, b) => {
-            const pA = getPrice(a.price);
-            const pB = getPrice(b.price);
-            if (pA === 0) return 1;
-            if (pB === 0) return -1;
-            return pA - pB;
-        });
+        // Low to High
+        sorted.sort((a, b) => getPriceVal(a.price) - getPriceVal(b.price));
     } else if (criteria === 'price-desc') {
         // High to Low
-        sorted.sort((a, b) => getPrice(b.price) - getPrice(a.price));
+        sorted.sort((a, b) => getPriceVal(b.price) - getPriceVal(a.price));
     } else if (criteria === 'area-desc') {
         // Large Area to Small
-        sorted.sort((a, b) => getArea(b.area) - getArea(a.area));
+        sorted.sort((a, b) => getAreaVal(b.area) - getAreaVal(a.area));
     }
 
     renderOffices(sorted);
 }
 
-// 4. RENDER LOGIC
+// 4. HELPER: PRICE FORMATTER
+function formatOfficePrice(price) {
+    if (!price) return '<span class="text-secondary small">On Request</span>';
+    
+    // If Admin saved "On Request" (String)
+    if (typeof price === 'string' && isNaN(price.replace(/,/g, ''))) {
+        return `<span class="text-secondary small fw-bold">${price}</span>`;
+    }
+    
+    // If Admin saved Number (e.g. 65000)
+    return `<span class="text-success fw-bold fs-5">₹ ${Number(price).toLocaleString('en-IN')}</span>`;
+}
+
+// 5. RENDER LOGIC
 function renderOffices(properties) {
     const container = document.getElementById("office-list-container");
     const countLabel = document.getElementById("count-label");
@@ -137,15 +151,23 @@ function renderOffices(properties) {
 
     properties.forEach((prop, index) => {
         const carouselId = `officeSlide${index}`;
-        const imgList = prop.images || ['https://via.placeholder.com/400x300?text=No+Image'];
+        
+        // Handle Image: Check array 'images' first, then string 'image'
+        let displayImg = 'https://via.placeholder.com/400x300?text=No+Image';
+        if (prop.images && prop.images.length > 0) displayImg = prop.images[0];
+        else if (prop.image) displayImg = prop.image;
 
-        // Features (Max 2)
+        // Features (Max 3)
         const featuresHtml = (prop.features || []).slice(0, 3).map(f =>
             `<span class="badge bg-light text-secondary border fw-normal me-1 mb-1">${f}</span>`
         ).join('');
 
-        // Price Logic (Coloring)
-        let priceClass = prop.price.includes("Request") || prop.price.includes("Call") ? "text-secondary small" : "text-success fw-bold fs-5";
+        // Formatted Price
+        const priceHtml = formatOfficePrice(prop.price);
+        
+        // Location
+        const city = prop.location?.city || prop.city || "Unknown";
+        const sector = prop.location?.sector || "";
 
         html += `
         <div class="col-md-6 col-lg-4">
@@ -153,31 +175,27 @@ function renderOffices(properties) {
                 
                 <!-- Image Area -->
                 <div class="position-relative">
-                    <div id="${carouselId}" class="carousel slide" data-bs-ride="false">
-                        <div class="carousel-inner">
-                            <div class="carousel-item active">
-                            <img src="${imgList[0]}" class="d-block w-100" style="height: 220px; object-fit: cover;" alt="${prop.title}">                            </div>
-                        </div>
-                    </div>
+                    <img src="${displayImg}" class="d-block w-100" style="height: 220px; object-fit: cover;" alt="${prop.title}">
+                    
                     <div class="position-absolute top-0 start-0 m-3 badge bg-white text-dark shadow-sm border">
                         ${prop.type}
                     </div>
                     <div class="position-absolute top-0 end-0 m-3 badge bg-success shadow-sm">
-                        ${prop.status}
+                        ${prop.status || 'Available'}
                     </div>
                 </div>
 
                 <!-- Content Area -->
                 <div class="card-body p-4 d-flex flex-column">
                     
-                    <h5 class="card-title fw-bold mb-1 text-dark">${prop.title}</h5>
+                    <h5 class="card-title fw-bold mb-1 text-dark text-truncate" title="${prop.title}">${prop.title}</h5>
                     <p class="text-secondary small mb-3">
-                        <i class="bi bi-geo-alt-fill text-danger"></i> ${prop.location.sector}, ${prop.location.city}
+                        <i class="bi bi-geo-alt-fill text-danger"></i> ${sector ? sector + ', ' : ''}${city}
                     </p>
 
                     <!-- Specs Row -->
                     <div class="d-flex justify-content-between border-top border-bottom py-2 mb-3 small text-secondary">
-                        <span><i class="bi bi-arrows-fullscreen"></i> ${prop.area}</span>
+                        <span><i class="bi bi-arrows-fullscreen"></i> ${prop.area || 'N/A'}</span>
                         <span><i class="bi bi-check-circle"></i> Verified</span>
                     </div>
 
@@ -188,11 +206,12 @@ function renderOffices(properties) {
 
                     <!-- Price & CTA -->
                     <div class="mt-auto d-flex justify-content-between align-items-center">
-                        <div class="${priceClass}">
-                            Request on Price
+                        <div>
+                            ${priceHtml}
                         </div>
-                        <a href="/contact-us/?prop=${prop.id}" class="btn btn-outline-dark rounded-pill px-3 btn-sm fw-bold">
-                            Call to Enquire
+                        <!-- LINK FIXED: Goes to Details Page -->
+                        <a href="/property-details.html?id=${prop.id}" class="btn btn-outline-dark rounded-pill px-3 btn-sm fw-bold">
+                            View Details
                         </a>
                     </div>
                 </div>

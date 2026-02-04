@@ -26,197 +26,210 @@ document.addEventListener("scroll", function () {
         bottomNav.classList.remove("nav-hidden");
     }
 });
+/* assets/js/main.js */
+
 document.addEventListener('DOMContentLoaded', () => {
 
+    // 1. DEFINE ALL DATA SOURCES
     const dataSources = [
         '/data/apartments.json',
-        '/data/offices.json',
-        '/data/pgdata.json',
+        '/data/villas.json',
         '/data/plots.json',
-        '/data/villas.json'
+        '/data/offices.json', // Commercial
+        '/data/pgdata.json',  // PG
+        '/data/properties.json' // Extra/Mixed
     ];
 
-    let masterPropertyList = [];
-
+    let masterList = []; // This will hold EVERYTHING
     const container = document.getElementById('property-list-container');
-    const citySelect = document.getElementById('citySelect');
-    const searchBtn = document.getElementById('btnSearch');
+    
+    // Filter Buttons (Chips)
+    const filterChips = document.querySelectorAll('.filter-chip');
 
-    async function loadAllProperties() {
+    // 2. LOAD & COMBINE DATA
+    async function init() {
         try {
-            const fetchPromises = dataSources.map(url =>
-                fetch(url)
-                    .then(res => {
-                        if (!res.ok) throw new Error(`Status ${res.status}`);
-                        return res.json();
-                    })
-                    .catch(err => {
-                        console.error(`Error loading ${url}:`, err);
-                        return null;
-                    })
+            // Fetch all files in parallel
+            const promises = dataSources.map(url => 
+                fetch(url).then(res => res.ok ? res.json() : null).catch(e => null)
             );
+            
+            const results = await Promise.all(promises);
 
-            const results = await Promise.all(fetchPromises);
-
-            masterPropertyList = [];
-
+            // Combine into one array
             results.forEach(fileData => {
                 if (!fileData) return;
-
-                const dataArray = Array.isArray(fileData) ? fileData : Object.values(fileData);
-
-                const cleanItems = dataArray.map(item => {
-
-                    let finalCity = "Unknown";
-                    if (item.location && item.location.city) {
-                        finalCity = item.location.city;
-                    } else if (item.city) {
-                        finalCity = item.city;
-                    }
-
-                    let finalImage = "https://via.placeholder.com/400x300?text=No+Image";
-                    if (Array.isArray(item.images) && item.images.length > 0) {
-                        finalImage = item.images[0];
-                    } else if (item.image) {
-                        finalImage = item.image;
-                    }
-
-                    let finalPrice = "On Request";
-                    if (typeof item.price === 'number') {
-                        finalPrice = "₹" + item.price.toLocaleString('en-IN');
-                    } else if (item.price) {
-                        finalPrice = item.price;
-                    }
-
-                    let finalSpecs = "";
-                    if (item.type) finalSpecs = item.type;
-                    if (item.beds) finalSpecs = item.beds + " BHK";
-
-                    let finalArea = item.area || item.plot_area || "N/A";
-
-                    return {
-                        title: item.title,
-                        city: finalCity.trim(),
-                        type: item.type || item.category || "Property",
-                        price: finalPrice,
-                        image: finalImage,
-                        specs: finalSpecs,
-                        area: finalArea,
-                        id: item.id
-                    };
-                });
-
-                masterPropertyList = masterPropertyList.concat(cleanItems);
+                const items = Array.isArray(fileData) ? fileData : Object.values(fileData);
+                masterList = masterList.concat(items);
             });
 
-            console.log(`Successfully loaded ${masterPropertyList.length} items.`);
-            renderProperties(masterPropertyList);
+            // SHUFFLE: Randomize the "All" view so it looks professional (mixed property types)
+            masterList.sort(() => Math.random() - 0.5);
+
+            // Initial Render
+            renderProperties(masterList);
 
         } catch (error) {
-            console.error("Critical Error:", error);
+            console.error("Data Load Error:", error);
+            container.innerHTML = `<div class="col-12 text-center text-danger">Failed to load properties.</div>`;
         }
     }
 
-    function renderProperties(properties) {
-        container.innerHTML = '';
+    // 3. FILTER LOGIC (Clicking Chips)
+    if (filterChips) {
+        filterChips.forEach(chip => {
+            chip.addEventListener('click', function() {
+                // UI: Update Active State
+                filterChips.forEach(c => c.classList.remove('active', 'bg-dark', 'text-white'));
+                filterChips.forEach(c => c.classList.add('bg-white', 'text-secondary'));
+                this.classList.remove('bg-white', 'text-secondary');
+                this.classList.add('active', 'bg-dark', 'text-white');
 
-        if (properties.length === 0) {
-            container.innerHTML = `<h3 class="text-center w-100 mt-5">No properties found.</h3>`;
+                const filterValue = this.innerText.trim(); // "All", "Plots", "Villas", etc.
+                filterData(filterValue);
+            });
+        });
+    }
+
+    function filterData(category) {
+        if (category === 'All' || category === 'Fresh on Market') {
+            renderProperties(masterList);
             return;
         }
 
-        properties.forEach(prop => {
-            // FIX: Ensure ID is valid, fallback if missing
-            const propertyId = prop.id || 'unknown';
+        const filtered = masterList.filter(item => {
+            // Normalize Type Strings
+            const type = (item.type || "").toLowerCase();
+            const title = (item.title || "").toLowerCase();
+            const catLower = category.toLowerCase();
 
-            const safeId = String(prop.id).trim(); 
+            // ADVANCED MATCHING LOGIC
+            if (catLower === 'plots') {
+                return type.includes('plot') || type.includes('land') || type.includes('residential');
+            }
+            if (catLower === 'villas') {
+                return type.includes('villa') || type.includes('house') || type.includes('kothi') || type.includes('duplex');
+            }
+            if (catLower === 'apartments' || catLower === 'flats') {
+                return type.includes('bhk') || type.includes('flat') || type.includes('apartment') || type.includes('floor');
+            }
+            if (catLower === 'commercial') {
+                return type.includes('office') || type.includes('shop') || type.includes('showroom') || type.includes('booth');
+            }
+            if (catLower === 'pg') {
+                return type.includes('pg') || type.includes('paying guest');
+            }
+            if (catLower === 'new launch') {
+                return (item.status || "").toLowerCase().includes('new') || (item.status || "").toLowerCase().includes('launch');
+            }
 
-            const cardHTML = `
-                <div class="col-md-6 col-lg-4">
-                    <div class="card h-100 shadow-sm border-0 overflow-hidden">
+            return type.includes(catLower);
+        });
+
+        renderProperties(filtered);
+    }
+
+    // 4. HELPER: PRICE FORMATTER
+    function formatPrice(price) {
+        if (!price) return '<span class="text-muted small">On Request</span>';
+        
+        // Check if string contains numbers (e.g. "₹65,00,000" or "1.25 Cr")
+        if (String(price).match(/\d/)) {
+            // If it's just a raw number, format it
+            if (typeof price === 'number') return "₹ " + price.toLocaleString('en-IN');
+            return price; // Return formatted string as is (e.g. "₹1.25 Cr")
+        }
+        
+        // Fallback for "Call for Price"
+        return `<span class="text-primary small fw-bold">${price}</span>`;
+    }
+
+    // 5. HELPER: BADGE COLOR
+    function getBadgeClass(status) {
+        const s = (status || "").toLowerCase();
+        if (s.includes('new') || s.includes('launch')) return 'bg-primary'; // Blue
+        if (s.includes('sold')) return 'bg-secondary'; // Gray
+        if (s.includes('soon') || s.includes('under')) return 'bg-warning text-dark'; // Yellow
+        if (s.includes('rent')) return 'bg-info text-dark'; // Cyan
+        return 'bg-success'; // Green (Available)
+    }
+
+    // 6. RENDER CARDS
+    function renderProperties(list) {
+        container.innerHTML = '';
+
+        if (list.length === 0) {
+            container.innerHTML = `<div class="col-12 text-center py-5"><h3>No properties found.</h3></div>`;
+            return;
+        }
+
+        // Limit to 9 items for "Latest Properties" to keep it fast (Optional)
+        // const displayList = list.slice(0, 9); 
+        const displayList = list; 
+
+        displayList.forEach(prop => {
+            const id = prop.id || "unknown";
+            
+            // Image Fallback
+            let image = "https://via.placeholder.com/400x300?text=Tricity+Rent";
+            if (prop.images && prop.images.length > 0) image = prop.images[0];
+            else if (prop.image) image = prop.image;
+
+            const priceHtml = formatPrice(prop.price);
+            const badgeClass = getBadgeClass(prop.status);
+            const city = prop.location?.city || prop.city || "Tricity";
+            
+            // Specs Logic (Show Area if Plot, BHK if House)
+            let specsIcon = "bi-house";
+            let specsText = prop.type;
+            if (prop.beds) { specsText = `${prop.beds} BHK`; }
+            else if (prop.plot_area) { specsIcon = "bi-aspect-ratio"; specsText = prop.plot_area; }
+            else if (prop.area) { specsIcon = "bi-arrows-fullscreen"; specsText = prop.area; }
+
+            const html = `
+                <div class="col-md-6 col-lg-4 animate-up">
+                    <div class="card h-100 shadow-sm border-0 overflow-hidden hover-card">
+                        
                         <div class="position-relative">
-                            <img src="${prop.image}" class="card-img-top" alt="${prop.title}" style="height: 250px; object-fit: cover;">
-                            <span class="badge bg-success position-absolute top-0 start-0 m-3">${prop.type}</span>
-                            <span class="badge bg-dark position-absolute bottom-0 start-0 m-3">
-                                <i class="bi bi-geo-alt-fill"></i> ${prop.city}
+                            <img src="${image}" class="card-img-top" alt="${prop.title}" style="height: 240px; object-fit: cover;">
+                            <span class="badge ${badgeClass} position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill shadow-sm">
+                                ${prop.status || 'Available'}
+                            </span>
+                            <span class="badge bg-dark bg-opacity-75 position-absolute bottom-0 end-0 m-3">
+                                <i class="bi bi-geo-alt-fill"></i> ${city}
                             </span>
                         </div>
+
                         <div class="card-body">
-                            <h5 class="card-title fw-bold text-dark text-truncate">${prop.title}</h5>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <h5 class="text-success mb-0 fw-bold">${prop.price}</h5>
-                                
-                                <!-- !!! CHANGE IS HERE: Clean URL Format !!! -->
-                                <a href="/property-details/${safeId}" class="btn btn-outline-success btn-sm rounded-pill">Details</a>
-                                
+                            <h5 class="card-title fw-bold text-dark text-truncate mb-1" title="${prop.title}">${prop.title}</h5>
+                            <small class="text-secondary d-block mb-3">${prop.location?.sector || ""}</small>
+                            
+                            <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                                <div>
+                                    <h5 class="text-success fw-bold mb-0">${priceHtml}</h5>
+                                </div>
+                                <a href="/property-details.html?id=${id}" class="btn btn-outline-dark btn-sm rounded-pill px-4 fw-bold">View</a>
                             </div>
                         </div>
-                        <div class="card-footer bg-white border-top-0 py-3">
-                            <div class="row text-center small text-secondary">
-                                <div class="col"><i class="bi bi-arrows-fullscreen"></i> ${prop.area}</div>
-                                <div class="col"><i class="bi bi-house"></i> ${prop.specs}</div>
+
+                        <div class="card-footer bg-light border-0 py-2">
+                            <div class="row text-center text-muted small">
+                                <div class="col">
+                                    <i class="bi ${specsIcon} me-1"></i> ${specsText}
+                                </div>
+                                <div class="col border-start">
+                                    <i class="bi bi-tag me-1"></i> ${prop.type}
+                                </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
             `;
-            container.innerHTML += cardHTML;
+            container.innerHTML += html;
         });
     }
 
-
-    function filterData() {
-        const selectedCity = citySelect ? citySelect.value : 'all';
-        const typeSelect = document.getElementById('typeSelect');
-        const selectedType = typeSelect ? typeSelect.value : 'all';
-
-        console.log(`Filtering: City=${selectedCity} | Type=${selectedType}`);
-
-        const filteredList = masterPropertyList.filter(item => {
-
-            let matchesCity = true;
-            if (selectedCity !== 'all') {
-                matchesCity = item.city.toLowerCase() === selectedCity.toLowerCase();
-            }
-
-            let matchesType = true;
-            if (selectedType !== 'all') {
-                const itemType = (item.type || '').toLowerCase();
-
-                if (selectedType === 'plot') {
-                    matchesType = itemType.includes('plot') || itemType.includes('residential');
-                }
-                else if (selectedType === 'villa') {
-                    matchesType = itemType.includes('villa') || itemType.includes('kothi');
-                }
-                else if (selectedType === 'commercial') {
-                    matchesType = itemType.includes('office') || itemType.includes('commercial') || itemType.includes('shop');
-                }
-                else if (selectedType === 'apartment') {
-                    matchesType = itemType.includes('bhk') || itemType.includes('flat') || itemType.includes('apartment');
-                }
-                else if (selectedType === 'pg') {
-                    matchesType = itemType.includes('pg') || itemType.includes('paying guest');
-                }
-            }
-
-            return matchesCity && matchesType;
-        });
-
-        renderProperties(filteredList);
-    }
-
-    if (searchBtn) {
-        searchBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            filterData();
-        });
-    }
-
-    if (citySelect) citySelect.addEventListener('change', filterData);
-
-    const typeSelect = document.getElementById('typeSelect');
-    if (typeSelect) typeSelect.addEventListener('change', filterData);
-
-    loadAllProperties();
+    // Start
+    init();
 });

@@ -1,0 +1,134 @@
+/* assets/css/details-pro.css */
+
+:root {
+    --primary: #10b981; /* Premium Emerald Green */
+    --dark: #111827;
+    --gray: #6b7280;
+    --light: #f9fafb;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--dark);
+    background-color: #ffffff;
+}
+
+/* 1. GALLERY GRID (Airbnb Style) */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 200px 200px;
+    gap: 10px;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 410px;
+}
+
+/* Main large image */
+.gallery-grid img:first-child {
+    grid-row: 1 / 3; /* Spans 2 rows */
+    grid-column: 1 / 2;
+    height: 100%;
+}
+
+/* Common img styles */
+.gallery-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.gallery-grid img:hover {
+    filter: brightness(0.9);
+}
+
+/* Mobile: Hide Grid, Show Carousel */
+@media (max-width: 768px) {
+    .gallery-grid { display: none; }
+}
+
+/* 2. TYPOGRAPHY & SPACING */
+.display-6 {
+    letter-spacing: -0.02em;
+}
+
+.leading-relaxed {
+    line-height: 1.8;
+}
+
+.tracking-wide {
+    letter-spacing: 0.1em;
+}
+
+/* 3. STICKY SIDEBAR */
+.sticky-sidebar {
+    position: sticky;
+    top: 100px; /* Stays fixed when scrolling */
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.08) !important;
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1) !important;
+}
+
+/* 4. STAT ICONS */
+.icon-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* 5. ANIMATIONS */
+.hover-scale {
+    transition: transform 0.2s;
+}
+.hover-scale:hover {
+    transform: translateY(-2px);
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 6. AMENITY PILLS */
+.amenity-pill {
+    background: var(--light);
+    border: 1px solid #e5e7eb;
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gray);
+}
+/* --- FIX FOR SINGLE IMAGE --- */
+
+/* When JS adds this class, make the grid 1 column only */
+.gallery-grid.single-image {
+    grid-template-columns: 1fr; /* Full width */
+    grid-template-rows: 450px;  /* Taller height for Hero feel */
+}
+
+/* Make the image fill the whole box */
+.gallery-grid.single-image img:first-child {
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    border-radius: 16px;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .gallery-grid.single-image {
+        grid-template-rows: 250px;
+    }
+}

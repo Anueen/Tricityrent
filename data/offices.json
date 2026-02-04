@@ -9,7 +9,7 @@
             "sector": "Sector 34",
             "city": "Chandigarh"
         },
-        "price": "₹28,000",
+        "price": "\u20b928,000",
         "features": [
             "AC",
             "Power Backup",
@@ -29,7 +29,7 @@
             "sector": "Sector 34",
             "city": "Chandigarh"
         },
-        "price": "₹30,000",
+        "price": "\u20b930,000",
         "features": [
             "CCTV",
             "Fire Safety",
@@ -49,7 +49,7 @@
             "sector": "Sector 34",
             "city": "Chandigarh"
         },
-        "price": "₹25,000",
+        "price": "\u20b925,000",
         "features": [
             "Wet Pantry",
             "Washroom",
@@ -69,7 +69,7 @@
             "sector": "Sector 34",
             "city": "Chandigarh"
         },
-        "price": "₹85,000",
+        "price": "\u20b985,000",
         "features": [
             "Modern Amenities",
             "Prime Location",
@@ -129,7 +129,7 @@
             "sector": "Sector 66",
             "city": "Mohali"
         },
-        "price": "₹40/Sq.Ft",
+        "price": "\u20b940/Sq.Ft",
         "features": [
             "High Speed Internet",
             "AC",
@@ -149,7 +149,7 @@
             "sector": "Phase 8B",
             "city": "Mohali"
         },
-        "price": "₹6,500",
+        "price": "\u20b96,500",
         "features": [
             "High Speed WiFi",
             "AC",
@@ -169,7 +169,7 @@
             "sector": "Landran Road",
             "city": "Kharar"
         },
-        "price": "₹50/Sq.Ft",
+        "price": "\u20b950/Sq.Ft",
         "features": [
             "Ground Floor",
             "High Footfall",
@@ -189,7 +189,7 @@
             "sector": "NH-5 Area",
             "city": "Kharar"
         },
-        "price": "₹20,000",
+        "price": "\u20b920,000",
         "features": [
             "Semi-Furnished",
             "Power Backup",
@@ -209,7 +209,7 @@
             "sector": "Kharar Market",
             "city": "Kharar"
         },
-        "price": "₹60 Lac",
+        "price": "\u20b960 Lac",
         "features": [
             "Glass Facade",
             "Prime Location",
@@ -229,7 +229,7 @@
             "sector": "New Complex",
             "city": "Kharar"
         },
-        "price": "₹12,000",
+        "price": "\u20b912,000",
         "features": [
             "AC",
             "Conference Access",
@@ -249,7 +249,7 @@
             "sector": "Sector 20",
             "city": "Panchkula"
         },
-        "price": "₹40/Sq.Ft",
+        "price": "\u20b940/Sq.Ft",
         "features": [
             "Furnished",
             "High Speed WiFi",
@@ -269,7 +269,7 @@
             "sector": "Sector 27",
             "city": "Panchkula"
         },
-        "price": "₹50,000",
+        "price": "\u20b950,000",
         "features": [
             "Ground Floor",
             "Prime Visibility",
@@ -289,7 +289,7 @@
             "sector": "Phase 5",
             "city": "Panchkula"
         },
-        "price": "₹7,000",
+        "price": "\u20b97,000",
         "features": [
             "Meeting Rooms",
             "24x7 Access",
@@ -309,7 +309,7 @@
             "sector": "Phase 5",
             "city": "Panchkula"
         },
-        "price": "₹40,000",
+        "price": "\u20b940,000",
         "features": [
             "Pantry",
             "Cabins",
@@ -369,7 +369,7 @@
             "sector": "VIP Road",
             "city": "Zirakpur"
         },
-        "price": "₹1.5 Cr",
+        "price": "\u20b91.5 Cr",
         "features": [
             "High Exposure",
             "Ground Floor",
@@ -389,7 +389,7 @@
             "sector": "Sector 66",
             "city": "Zirakpur"
         },
-        "price": "₹30,000",
+        "price": "\u20b930,000",
         "features": [
             "Furnished",
             "Modern Amenities",
@@ -398,5 +398,25 @@
         "images": [
             "/data/images/ZIR004.webp"
         ]
+    },
+    "OF002": {
+        "id": "OF002",
+        "title": "",
+        "status": "New Launch",
+        "owner_name": "Satwinder singh",
+        "owner_phone": "9703060001",
+        "available_date": "01/02/2026",
+        "location": {
+            "city": "",
+            "sector": ""
+        },
+        "images": [
+            "/data/Images/IMG-20260203-WA0010 - Inderjeet Singh.jpg"
+        ],
+        "image": "/data/Images/IMG-20260203-WA0010 - Inderjeet Singh.jpg",
+        "price": 9000,
+        "type": "Shop",
+        "condition": "Raw",
+        "area": ""
     }
 }
