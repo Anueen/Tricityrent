@@ -1,227 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Property Details | TricityRent</title>
-    
-    <!-- Google Fonts: Plus Jakarta Sans (Premium Look) -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Icons & Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-        <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- Custom CSS -->
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Fonts: Plus Jakarta Sans (Matches the clean look) -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/assets/css/details-pro.css">
 </head>
-<body class="bg-gray-50">
 
-    <header class="navbar navbar-expand-lg fixed-top bg-white border-bottom transition-all" id="mainNavbar">
+<body class="bg-white">
+
+    <!-- Navbar (Placeholder) -->
+    <header class="navbar navbar-expand-lg fixed-top bg-white border-bottom">
         <div class="container-xl">
-            <a class="navbar-brand d-flex align-items-center" href="/">
-                <div class="position-relative">
-                    <img src="/assets/images/Logo1.png" alt="TriCityRent - Real Estate in Chandigarh Mohali"
-                        class="navbar-logo object-fit-contain">
-                </div>
-            </a>
-            <button class="navbar-toggler border-0 p-2" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarContent">
-                <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
-                    stroke-linejoin="round" class="text-secondary" height="28" width="28">
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarContent">
-                <div class="navbar-nav mx-auto d-none d-lg-flex align-items-center gap-1 xl-gap-3">
-                    <a class="nav-link custom-link" href="/properties">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            class="me-2">
-                            <rect width="16" height="20" x="4" y="2" rx="2" ry="2"></rect>
-                            <path d="M9 22v-4h6v4"></path>
-                            <path d="M8 6h.01"></path>
-                            <path d="M16 6h.01"></path>
-                            <path d="M12 6h.01"></path>
-                            <path d="M12 10h.01"></path>
-                            <path d="M12 14h.01"></path>
-                            <path d="M16 10h.01"></path>
-                            <path d="M16 14h.01"></path>
-                            <path d="M8 10h.01"></path>
-                            <path d="M8 14h.01"></path>
-                        </svg>
-                        Properties
-                    </a>
-                    <a class="nav-link custom-link" href="/services">
-                        <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24"
-                            stroke-linecap="round" stroke-linejoin="round" class="me-2" height="20" width="20">
-                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                        </svg>
-                        Services
-                    </a>
-                    <a class="nav-link custom-link" href="/about-us">About Us</a>
-                    <a class="nav-link custom-link" href="/contact-us">Contact</a>
-                </div>
-                <div class="d-none d-lg-flex align-items-center gap-3">
-                    <a href="/contact-us/" class="btn btn-success rounded-pill px-4">Contact Us</a>
-                </div>
-                <div class="d-lg-none mt-3 pb-3 border-top pt-3">
-                    <div class="d-flex flex-column gap-2">
-                        <a class="mobile-link" href="/properties">Properties</a>
-                        <div class="border-top my-1"></div>
-                        <a class="mobile-link" href="/services">Services</a>
-                        <div class="border-top my-1"></div>
-                        <a class="mobile-link-icon" href="/about-us">About Us</a>
-                        <a class="mobile-link-icon" href="/contact-us">Contact Us</a>
-                    </div>
-                </div>
-
-            </div>
+            <a class="navbar-brand fw-bold text-success" href="/">TricityRent</a>
+            <a href="/contact-us" class="btn btn-outline-dark rounded-pill ms-auto">Contact</a>
         </div>
     </header>
 
     <!-- LOADING SPINNER -->
-    <div id="loading-spinner" class="d-flex justify-content-center align-items-center vh-100 bg-white z-index-fixed">
-        <div class="spinner-border text-success" role="status"></div>
+    <div id="loading-spinner"
+        class="d-flex justify-content-center align-items-center vh-100 bg-white position-fixed w-100"
+        style="z-index: 2000;">
+        <div class="spinner-border text-primary" role="status"></div>
     </div>
 
     <!-- MAIN CONTENT -->
-    <div id="property-content" class="d-none animate-fade-in">
-        
-        <!-- 1. IMAGE GALLERY (Airbnb Style) -->
-        <section class="container mt-4">
-            <div class="gallery-grid" id="gallery-container">
-                <!-- Images will be injected here by JS -->
-            </div>
-            <!-- Mobile Image Slider (Visible only on mobile) -->
-            <div id="mobile-carousel" class="carousel slide d-md-none rounded-4 overflow-hidden mt-3" data-bs-ride="carousel">
-                <div class="carousel-inner" id="mobile-carousel-inner"></div>
-                <button class="carousel-control-prev" type="button" data-bs-target="#mobile-carousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
-                <button class="carousel-control-next" type="button" data-bs-target="#mobile-carousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
-            </div>
-        </section>
+    <div id="property-content" class="container-xl pt-5 mt-5 d-none animate-fade-in">
 
-        <!-- 2. DETAILS CONTAINER -->
-        <section class="container py-5">
-            <div class="row g-5">
-                
-                <!-- LEFT COLUMN: INFO -->
-                <div class="col-lg-8">
-                    
-                    <!-- Header -->
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <div>
-                            <span id="detail-badge" class="badge rounded-pill px-3 py-2 mb-2 text-uppercase tracking-wide small">Available</span>
-                            <h1 id="detail-title" class="display-6 fw-bold text-dark mb-1"></h1>
-                            <p class="text-secondary"><i class="bi bi-geo-alt text-success me-1"></i> <span id="detail-address"></span></p>
-                        </div>
-                    </div>
-
-                    <!-- Key Stats Bar -->
-                    <div class="stats-bar d-flex align-items-center gap-4 py-4 border-top border-bottom my-4 overflow-x-auto">
-                        <div class="stat-item d-flex align-items-center gap-2">
-                            <div class="icon-circle bg-light text-dark"><i class="bi bi-house-door"></i></div>
-                            <div>
-                                <small class="text-secondary d-block lh-1" style="font-size: 10px;">TYPE</small>
-                                <span class="fw-bold text-dark" id="detail-type"></span>
-                            </div>
-                        </div>
-                        <div class="stat-item d-flex align-items-center gap-2">
-                            <div class="icon-circle bg-light text-dark"><i class="bi bi-arrows-fullscreen"></i></div>
-                            <div>
-                                <small class="text-secondary d-block lh-1" style="font-size: 10px;">AREA</small>
-                                <span class="fw-bold text-dark" id="detail-area"></span>
-                            </div>
-                        </div>
-                        <div class="stat-item d-flex align-items-center gap-2" id="bed-stat">
-                            <div class="icon-circle bg-light text-dark"><i class="bi bi-lamp"></i></div>
-                            <div>
-                                <small class="text-secondary d-block lh-1" style="font-size: 10px;">BEDS</small>
-                                <span class="fw-bold text-dark" id="detail-beds"></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Description -->
-                    <div class="mb-5">
-                        <h4 class="fw-bold mb-3">About this property</h4>
-                        <p id="detail-desc" class="text-secondary leading-relaxed fs-6">
-                            <!-- Desc injected here -->
-                        </p>
-                    </div>
-
-                    <!-- Amenities -->
-                    <div class="mb-5">
-                        <h4 class="fw-bold mb-3">What this place offers</h4>
-                        <div class="row g-3" id="amenities-container">
-                            <!-- Amenities injected here -->
-                        </div>
-                    </div>
-
+        <!-- 1. HEADER SECTION -->
+        <div class="row mb-3">
+            <div class="col-12">
+                <!-- Title & Favorite -->
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <h1 id="detail-title" class="display-6 fw-bold text-dark mb-0">Loading...</h1>
+                    <button class="btn btn-light rounded-circle border shadow-sm p-2">
+                        <i class="bi bi-heart text-danger"></i>
+                    </button>
                 </div>
+                <!-- Address -->
+                <div class="d-flex align-items-center gap-2 text-secondary fs-6">
+                    <span id="detail-address">Loading address...</span>
+                    <a href="#map" class="text-primary text-decoration-none fw-medium small">
+                        <i class="bi bi-geo-alt-fill"></i> View in map
+                    </a>
+                </div>
+            </div>
+        </div>
 
-                <!-- RIGHT COLUMN: STICKY SIDEBAR -->
-                <div class="col-lg-4">
-                    <div class="sticky-sidebar card border-0 shadow-lg rounded-4 p-4">
-                        
-                        <div class="mb-4">
-                            <p class="text-secondary small fw-bold mb-1">RENT / PRICE</p>
-                            <h2 id="detail-price" class="text-success fw-bold mb-0 display-6"></h2>
-                        </div>
+        <!-- 2. IMAGE GALLERY (Hero Style) -->
+        <div class="position-relative rounded-4 overflow-hidden mb-5 shadow-sm"
+            style="height: 400px; background: #f0f0f0;">
+            <!-- Category Tag (Trapezium imitation) -->
+            <div class="category-tag">
+                <span id="detail-category">Unisex</span>
+            </div>
 
-                        <hr class="text-secondary opacity-10 my-4">
+            <div id="media-container" class="w-100 h-100"></div>
+            <!-- Gallery Button -->
+            <button
+                class="btn btn-light position-absolute bottom-0 end-0 m-3 px-3 py-2 rounded-pill shadow-sm fw-bold small"
+                onclick="openGallery()">
+                <i class="bi bi-grid-3x3-gap me-1"></i> View Photos
+            </button>
+        </div>
 
-                        <form>
-                            <div class="form-floating mb-3">
-                                <input type="text" class="form-control bg-light border-0" id="userName" placeholder="Name">
-                                <label for="userName">Full Name</label>
-                            </div>
-                            <div class="form-floating mb-3">
-                                <input type="tel" class="form-control bg-light border-0" id="userPhone" placeholder="Phone">
-                                <label for="userPhone">Phone Number</label>
-                            </div>
-                            <div class="form-floating mb-3">
-                                <textarea class="form-control bg-light border-0" placeholder="Message" id="userMsg" style="height: 100px"></textarea>
-                                <label for="userMsg">I'm interested in...</label>
-                            </div>
-                            
-                            <button class="btn btn-dark w-100 py-3 rounded-pill fw-bold mb-3 hover-scale">Check Availability</button>
-                            
-                            <div class="d-flex gap-2">
-                                <a href="tel:+918360769451" class="btn btn-outline-dark w-50 rounded-pill py-2 fw-bold">
-                                    <i class="bi bi-telephone me-1"></i> Call
-                                </a>
-                                <a href="https://wa.me/918360769451" class="btn btn-success w-50 rounded-pill py-2 fw-bold">
-                                    <i class="bi bi-whatsapp me-1"></i> Chat
-                                </a>
-                            </div>
-                        </form>
+        <!-- 3. SPLIT LAYOUT -->
+        <div class="row g-5">
+
+            <!-- LEFT COLUMN (Details) -->
+            <div class="col-lg-8">
+
+                <!-- About Section -->
+                <div class="mb-5 border-bottom pb-4">
+                    <h3 class="section-title">About the Property</h3>
+                    <div class="text-secondary lh-lg" id="detail-desc">
+                        <!-- Description injected here -->
                     </div>
                 </div>
 
-            </div>
-        </section>
+                <!-- Room Types (Visual Cards) -->
+                <div class="mb-5 border-bottom pb-4">
+                    <h3 class="section-title">Room Options</h3>
+                    <p class="text-muted small mb-3">Variants available at this property</p>
 
+                    <div class="row g-3">
+                        <!-- Card 1 -->
+                        <div class="col-md-6">
+                            <div class="room-card p-3 rounded-3 border bg-light h-100">
+                                <h5 class="fw-bold mb-1">Standard</h5>
+                                <p class="text-muted small mb-2">Great for students</p>
+                                <div class="d-flex align-items-end gap-1">
+                                    <span class="text-dark fw-bold fs-5" id="price-card-1">₹...</span>
+                                    <span class="small text-muted">/ month</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="col-md-6">
+                            <div
+                                class="room-card p-3 rounded-3 border bg-white shadow-sm h-100 position-relative overflow-hidden">
+                                <div class="badge bg-success position-absolute top-0 end-0 m-2"
+                                    style="font-size: 10px;">POPULAR</div>
+                                <h5 class="fw-bold mb-1">Premium</h5>
+                                <p class="text-muted small mb-2">More space & views</p>
+                                <div class="d-flex align-items-end gap-1">
+                                    <span class="text-dark fw-bold fs-5" id="price-card-2">₹...</span>
+                                    <span class="small text-muted">/ month</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Amenities -->
+                <div class="mb-5 border-bottom pb-4">
+                    <h3 class="section-title">Amazing Amenities</h3>
+                    <div class="row row-cols-2 row-cols-md-3 g-4 mt-1" id="amenities-grid">
+                        <!-- Icons injected here -->
+                    </div>
+                </div>
+
+                <!-- Rent Breakdown -->
+                <div class="mb-5">
+                    <h3 class="section-title">Pay For What You Use</h3>
+                    <div class="bg-light p-4 rounded-3 border mt-3">
+                        <div class="d-flex mb-3">
+                            <i class="bi bi-lightning-charge text-warning fs-4 me-3"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Electricity Charges</h6>
+                                <p class="small text-secondary mb-0">Based on actual meter usage.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex">
+                            <i class="bi bi-tools text-primary fs-4 me-3"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Maintenance</h6>
+                                <p class="small text-secondary mb-0">Included in monthly rent. No extra charges.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN (Sticky Booking Box) -->
+            <div class="col-lg-4">
+                <div class="sticky-sidebar card border-0 shadow-lg rounded-4 p-4">
+
+                    <div class="mb-4">
+                        <p class="text-secondary small fw-bold mb-1 text-uppercase">Monthly Rent</p>
+                        <div class="d-flex align-items-center gap-2">
+                            <h2 id="sidebar-price" class="text-dark fw-bold mb-0 display-6"></h2>
+                        </div>
+                        <p class="text-success small mt-1"><i class="bi bi-tag-fill"></i> No Brokerage</p>
+                    </div>
+
+                    <hr class="text-secondary opacity-10 my-4">
+
+                    <!-- Simple Form -->
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-secondary">YOUR DETAILS</label>
+                            <input type="text" class="form-control bg-light border-0 py-2 mb-2" placeholder="Full Name">
+                            <input type="tel" class="form-control bg-light border-0 py-2" placeholder="Phone Number">
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button class="btn btn-dark py-3 rounded-pill fw-bold">
+                                Schedule a Visit
+                            </button>
+                            <button class="btn btn-outline-primary py-3 rounded-pill fw-bold">
+                                Request Callback
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="mt-4 pt-3 border-top text-center">
+                        <small class="text-muted d-block mb-2">Have questions?</small>
+                        <a href="tel:+919779317714" class="fw-bold text-decoration-none text-dark me-3">
+                            <i class="bi bi-telephone"></i> Call Us
+                        </a>
+                        <a href="https://wa.me/919779317714" class="fw-bold text-decoration-none text-success">
+                            <i class="bi bi-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </div>
+    <!-- GALLERY MODAL -->
+    <div class="modal fade" id="galleryModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content bg-dark border-0">
 
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-white">Property Gallery</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body text-center position-relative">
+
+                    <div id="gallery-media-container"></div>
+
+                    <!-- Navigation -->
+                    <button id="prevMedia"
+                        class="btn btn-light position-absolute top-50 start-0 translate-middle-y ms-3">
+                        ‹
+                    </button>
+
+                    <button id="nextMedia" class="btn btn-light position-absolute top-50 end-0 translate-middle-y me-3">
+                        ›
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Use the new JS Logic -->
     <script src="/assets/js/details-pro.js"></script>
 </body>
+
 </html>

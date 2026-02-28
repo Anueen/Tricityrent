@@ -5,7 +5,7 @@
         "type": "3 BHK",
         "category": "Sale",
         "status": "Ready to Move",
-        "price": "₹65,00,000",
+        "price": "\u20b965,00,000",
         "location": {
             "sector": "Sector 82, IT City",
             "city": "Mohali"
@@ -29,7 +29,7 @@
         "type": "1 BHK",
         "category": "Rent",
         "status": "Available",
-        "price": "₹14,500 / mo",
+        "price": "\u20b914,500 / mo",
         "location": {
             "sector": "Sector 127",
             "city": "Mohali"
@@ -53,7 +53,7 @@
         "type": "2 BHK",
         "category": "Sale",
         "status": "Resale",
-        "price": "₹38,00,000",
+        "price": "\u20b938,00,000",
         "location": {
             "sector": "Sunny Enclave",
             "city": "Mohali"
@@ -77,7 +77,7 @@
         "type": "2 BHK",
         "category": "Rent",
         "status": "Available",
-        "price": "₹22,000 / mo",
+        "price": "\u20b922,000 / mo",
         "location": {
             "sector": "Sector 44-D",
             "city": "Chandigarh"
@@ -101,7 +101,7 @@
         "type": "3 BHK",
         "category": "Sale",
         "status": "Ready to Move",
-        "price": "₹1.25 Cr",
+        "price": "\u20b91.25 Cr",
         "location": {
             "sector": "Manimajra (MHC)",
             "city": "Chandigarh"
@@ -125,7 +125,7 @@
         "type": "1 RK",
         "category": "Rent",
         "status": "Available",
-        "price": "₹10,000 / mo",
+        "price": "\u20b910,000 / mo",
         "location": {
             "sector": "Sector 37",
             "city": "Chandigarh"
@@ -149,7 +149,7 @@
         "type": "3 BHK",
         "category": "Sale",
         "status": "Brand New",
-        "price": "₹42,90,000",
+        "price": "\u20b942,90,000",
         "location": {
             "sector": "Sector 115",
             "city": "Kharar"
@@ -173,7 +173,7 @@
         "type": "2 BHK",
         "category": "Rent",
         "status": "Available",
-        "price": "₹11,000 / mo",
+        "price": "\u20b911,000 / mo",
         "location": {
             "sector": "Gulmohar City",
             "city": "Kharar"
@@ -197,7 +197,7 @@
         "type": "1 BHK",
         "category": "Sale",
         "status": "Resale",
-        "price": "₹21,00,000",
+        "price": "\u20b921,00,000",
         "location": {
             "sector": "Omega City",
             "city": "Kharar"
@@ -221,7 +221,7 @@
         "type": "3 BHK",
         "category": "Sale",
         "status": "Under Construction",
-        "price": "₹62,00,000",
+        "price": "\u20b962,00,000",
         "location": {
             "sector": "VIP Road",
             "city": "Zirakpur"
@@ -245,7 +245,7 @@
         "type": "4 BHK",
         "category": "Sale",
         "status": "Ready to Move",
-        "price": "₹1.10 Cr",
+        "price": "\u20b91.10 Cr",
         "location": {
             "sector": "Highland Marg",
             "city": "Zirakpur"
@@ -269,7 +269,7 @@
         "type": "2 BHK",
         "category": "Rent",
         "status": "Available",
-        "price": "₹15,000 / mo",
+        "price": "\u20b915,000 / mo",
         "location": {
             "sector": "Ambala Highway",
             "city": "Zirakpur"
@@ -293,7 +293,7 @@
         "type": "3 BHK",
         "category": "Sale",
         "status": "Resale",
-        "price": "₹95,00,000",
+        "price": "\u20b995,00,000",
         "location": {
             "sector": "Sector 20",
             "city": "Panchkula"
@@ -317,7 +317,7 @@
         "type": "2 BHK",
         "category": "Rent",
         "status": "Available",
-        "price": "₹18,000 / mo",
+        "price": "\u20b918,000 / mo",
         "location": {
             "sector": "Sector 12",
             "city": "Panchkula"
@@ -341,7 +341,7 @@
         "type": "4 BHK",
         "category": "Sale",
         "status": "Ready to Move",
-        "price": "₹2.10 Cr",
+        "price": "\u20b92.10 Cr",
         "location": {
             "sector": "Mansa Devi Complex (MDC)",
             "city": "Panchkula"
@@ -358,5 +358,60 @@
             "/data/images/MOH_003.webp"
         ],
         "description": "Wake up to the view of Shivalik Hills. A prestigious address in MDC Sector 5 with top-class construction and neighbors."
+    },
+    "A01212": {
+        "id": "A01212",
+        "title": "White city Sec 114",
+        "status": "New Launch",
+        "owner_name": "Sucha singh",
+        "owner_phone": "9878666899",
+        "available_date": "11/02/2026",
+        "location": {
+            "city": "Mohali ",
+            "sector": "Mohali sector 116"
+        },
+        "images": [
+            "/data/images/IMG-20260211-WA0037 - Inderjeet Singh.jpg",
+            "/data/images/IMG-20260211-WA0041 - Inderjeet Singh.jpg",
+            "/data/images/IMG-20260211-WA0043 - Inderjeet Singh.jpg",
+            "/data/images/IMG-20260211-WA0051 - Inderjeet Singh.jpg",
+            "/data/images/IMG-20260211-WA0053 - Inderjeet Singh.jpg"
+        ],
+        "price": 24000,
+        "type": "2 BHK",
+        "furnishing": "Fully",
+        "society": "White city ",
+        "category": "Sale",
+        "features": [
+            "Parking",
+            "Security"
+        ]
+    },
+    "APT-1452": {
+        "id": "APT-1452",
+        "title": "White city near Rai farm\n",
+        "status": "New Launch",
+        "owner_name": "Bachanpal singh",
+        "owner_phone": "94192 48652",
+        "available_date": "03/02/2026",
+        "location": {
+            "city": "Mohali",
+            "sector": ""
+        },
+        "images": [
+            "/data/images/IMG-20260211-WA0015 - Inderjeet Singh.jpg",
+            "/data/images/IMG-20260211-WA0017 - Inderjeet Singh.jpg",
+            "/data/images/IMG-20260211-WA0023 - Inderjeet Singh.jpg",
+            "/data/images/IMG-20260211-WA0053 - Inderjeet Singh (1).jpg",
+            "/data/images/IMG-20260211-WA0021 - Inderjeet Singh.jpg"
+        ],
+        "price": "14k",
+        "type": "1 BHK",
+        "furnishing": "Fully",
+        "society": "White city",
+        "category": "Sale",
+        "features": [
+            "Parking"
+        ]
     }
 }

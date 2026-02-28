@@ -125,7 +125,7 @@ function renderPGList(properties) {
 
                         <div class="mt-auto pt-3 border-top d-flex gap-3">
                             <button class="btn btn-outline-success w-100 fw-medium">Call to Enquire</button>
-                            <a href="tel:+919876543210" class="btn btn-success w-100 fw-medium">
+                            <a href="tel:+9197793177140" class="btn btn-success w-100 fw-medium">
                                 <i class="bi bi-telephone-fill"></i> Call Owner
                             </a>
                         </div>

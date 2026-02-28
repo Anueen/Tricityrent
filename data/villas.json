@@ -298,5 +298,94 @@
             "Rooftop Lounge"
         ],
         "image": "../data/images/VIL015.webp"
+    },
+    "HSE-6052": {
+        "id": "HSE-6052",
+        "title": "Ground Floor 2BHK Fully Furnished Flat \u2013 Near Toll Plaza, Kharar",
+        "status": "New Launch",
+        "owner_name": "",
+        "owner_phone": "9888336903",
+        "available_date": "",
+        "location": {
+            "city": "Kharar",
+            "sector": "Ambika Nagar, Near Toll Plaza, Bhago Majra, Kharar"
+        },
+        "images": [
+            "/data/images/WhatsApp Image 2026-02-26 at 17.26.44 (5).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 17.26.45.jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 17.26.44 (3).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 17.26.44 (2).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 17.26.44 (1).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 17.26.44.jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 17.26.43 (1).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 17.26.43.jpeg"
+        ],
+        "image": "/data/images/WhatsApp Image 2026-02-26 at 17.26.44 (5).jpeg",
+        "price": "Request on price",
+        "type": "House",
+        "plot_area": "",
+        "beds": "2",
+        "facing": ""
+    },
+    "HSE-6556": {
+        "id": "HSE-6556",
+        "title": "2BHK Fully Furnished Ground Floor Flat in Gillco Ext. 5, Kharar",
+        "status": "Sale",
+        "owner_name": "",
+        "owner_phone": "",
+        "available_date": "",
+        "location": {
+            "city": "Kharar",
+            "sector": "House No. 2635-A, Gillco Ext. 5, Lane-2, Gate No. 1"
+        },
+        "images": [
+            "/data/images/WhatsApp Image 2026-02-26 at 18.02.36.jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.02.37 (1).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.02.37 (2).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.02.37.jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.02.38 (1).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.02.38.jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.02.39 (1).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.02.39 (2).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.02.39.jpeg"
+        ],
+        "image": "/data/images/WhatsApp Image 2026-02-26 at 18.02.36.jpeg",
+        "price": "Request of price",
+        "type": "House",
+        "plot_area": "",
+        "beds": "",
+        "facing": ""
+    },
+    "VIL0041": {
+        "id": "VIL0041",
+        "title": "3BHK Luxury Flat in Gold City Antilia",
+        "status": "Sale",
+        "owner_name": "Sunny Goyal",
+        "owner_phone": "97791-97771",
+        "available_date": "",
+        "location": {
+            "city": "Kharar",
+            "sector": "Gold City Antilia, Randhawa Road, Kharar"
+        },
+        "images": [
+            "/data/images/WhatsApp Image 2026-02-26 at 18.10.52 (1).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.10.52 (2).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.10.52.jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.10.53 (1).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.10.53 (2).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.10.53.jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.10.54 (1).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.10.54 (2).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.10.54.jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.10.55 (1).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.10.55 (2).jpeg",
+            "/data/images/WhatsApp Image 2026-02-26 at 18.10.55.jpeg"
+        ],
+        "image": "/data/images/WhatsApp Image 2026-02-26 at 18.10.52 (1).jpeg",
+        "price": "56.9L",
+        "type": "House",
+        "plot_area": "1175 sq yards",
+        "beds": "3",
+        "facing": ""
     }
 }

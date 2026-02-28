@@ -152,7 +152,7 @@ function renderVillas(data) {
                             Request on Price
                         </div>
                         <div class="d-flex gap-2">
-                             <a href="https://wa.me/918360769451?text=Hi, I am interested in ${item.title}" class="btn btn-success rounded-circle" target="_blank"><i class="bi bi-whatsapp"></i></a>
+                             <a href="https://wa.me/919779317714?text=Hi, I am interested in ${item.title}" class="btn btn-success rounded-circle" target="_blank"><i class="bi bi-whatsapp"></i></a>
                              <a href="/contact-us/?prop=${item.id}" class="btn btn-outline-dark rounded-pill px-3">View</a>
                         </div>
                     </div>

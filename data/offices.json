@@ -22,22 +22,22 @@
     "CHD002": {
         "id": "CHD002",
         "title": "Ready Office Space",
-        "type": "Office",
         "status": "For Rent",
-        "area": "900 Sq.Ft",
+        "owner_name": "",
+        "owner_phone": "",
+        "available_date": "",
         "location": {
-            "sector": "Sector 34",
-            "city": "Chandigarh"
+            "city": "Chandigarh",
+            "sector": "Sector 34"
         },
-        "price": "\u20b930,000",
-        "features": [
-            "CCTV",
-            "Fire Safety",
-            "8-10 Seats"
-        ],
         "images": [
             "/data/images/CHD002.webp"
-        ]
+        ],
+        "image": "/data/images/CHD002.webp",
+        "price": "\u20b930,000",
+        "type": "Office",
+        "condition": "Raw",
+        "area": "900 Sq.Ft"
     },
     "CHD003": {
         "id": "CHD003",
@@ -413,9 +413,28 @@
         "images": [
             "/data/Images/IMG-20260203-WA0010 - Inderjeet Singh.jpg"
         ],
-        "image": "/data/Images/IMG-20260203-WA0010 - Inderjeet Singh.jpg",
         "price": 9000,
         "type": "Shop",
+        "condition": "Raw",
+        "area": ""
+    },
+    "COM-3925": {
+        "id": "COM-3925",
+        "title": "Commercial Office Space for Sale in Phase 8B, Mohali",
+        "status": "Available",
+        "owner_name": "",
+        "owner_phone": "",
+        "available_date": "",
+        "location": {
+            "city": "Mohali",
+            "sector": "Commercial Office Space for Sale in Phase 8B, Mohali"
+        },
+        "images": [
+            "/data/Images/Office123.mp4",
+            "/data/Images/Office124.mp4"
+        ],
+        "price": "",
+        "type": "Office",
         "condition": "Raw",
         "area": ""
     }

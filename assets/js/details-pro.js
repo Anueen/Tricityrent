@@ -1,38 +1,31 @@
 /* assets/js/details-pro.js */
-
+let currentGalleryIndex = 0;
+let currentGalleryMedia = [];
 document.addEventListener('DOMContentLoaded', async () => {
-    
-    // 1. GET ID
+
+    // 1. Get ID from URL
     const urlParams = new URLSearchParams(window.location.search);
     let propertyId = urlParams.get('id');
 
-    // Fallback for clean URL (/property-details/MH001)
+    // Fallback for friendly URLs
     if (!propertyId) {
         const path = window.location.pathname.split('/');
-        propertyId = path.pop() || path.pop(); 
+        propertyId = path.pop() || path.pop();
     }
 
-    if (!propertyId || propertyId.includes('html')) {
-        // If still no ID (local testing), handle gracefully
-        console.warn("No ID found in URL");
-    }
-
-    // 2. DATA SOURCES
+    // 2. Fetch Data
     const dataSources = [
-        '/data/apartments.json', '/data/offices.json', 
+        '/data/apartments.json', '/data/offices.json',
         '/data/pgdata.json', '/data/plots.json', '/data/villas.json'
     ];
 
     try {
-        // Fetch all files
         const promises = dataSources.map(url => fetch(url).then(r => r.ok ? r.json() : null));
         const results = await Promise.all(promises);
 
-        // Find Property
         let foundProperty = null;
         for (const fileData of results) {
             if (!fileData) continue;
-            // Handle both Array [...] and Object {"ID":{...}} formats
             const list = Array.isArray(fileData) ? fileData : Object.values(fileData);
             foundProperty = list.find(p => String(p.id) === String(propertyId));
             if (foundProperty) break;
@@ -41,117 +34,185 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (foundProperty) {
             renderPage(foundProperty);
         } else {
-            document.getElementById('loading-spinner').innerHTML = '<h3 class="text-danger">Property Not Found</h3>';
+            document.getElementById('loading-spinner').innerHTML = '<div class="text-danger">Property Not Found</div>';
         }
 
     } catch (e) {
-        console.error(e);
+        console.error("Error loading data:", e);
     }
 });
 
 function renderPage(prop) {
-    // A. HELPERS
-    const city = prop.location?.city || prop.city || "Tricity";
+
+    // A. Basic Info
+    const city = prop.location?.city || prop.city || "";
     const sector = prop.location?.sector || "";
-    const address = `${sector}, ${city}`;
-    const price = formatPrice(prop.price);
-    
-    // B. TEXT CONTENT
     document.getElementById('detail-title').textContent = prop.title;
-    document.getElementById('detail-address').textContent = address;
-    document.getElementById('detail-price').innerHTML = price;
-    document.getElementById('detail-desc').textContent = prop.description || "No description provided.";
-    document.getElementById('detail-type').textContent = prop.type || "Property";
-    document.getElementById('detail-area').textContent = prop.area || prop.plot_area || "N/A";
-    
-    // Badge Color
-    const badge = document.getElementById('detail-badge');
-    badge.textContent = prop.status || 'Available';
-    if(prop.status?.includes('Sale')) badge.classList.add('bg-success');
-    else if(prop.status?.includes('Rent')) badge.classList.add('bg-primary');
-    else badge.classList.add('bg-dark');
+    document.getElementById('detail-address').textContent = `${sector}, ${city}`;
 
-    // Beds Logic (Hide if Plot/Commercial)
-    if(prop.beds) {
-        document.getElementById('detail-beds').textContent = prop.beds;
+    // B. Price Formatting
+    const formattedPrice = formatPrice(prop.price);
+    document.getElementById('sidebar-price').innerHTML = formattedPrice;
+
+    // Populate fake "Room Cards" with price logic for visuals
+    if (typeof prop.price === 'number') {
+        document.getElementById('price-card-1').textContent = "₹" + (prop.price * 0.9).toLocaleString('en-IN'); // Slightly cheaper
+        document.getElementById('price-card-2').textContent = "₹" + prop.price.toLocaleString('en-IN'); // Actual Price
     } else {
-        document.getElementById('bed-stat').style.display = 'none';
+        document.getElementById('price-card-1').textContent = "On Request";
+        document.getElementById('price-card-2').textContent = "On Request";
     }
 
-    // C. IMAGES (PRO GALLERY)
-    const gallery = document.getElementById('gallery-container');
-    const mobileCarousel = document.getElementById('mobile-carousel-inner');
+    // C. Description
+    document.getElementById('detail-desc').innerHTML = prop.description
+        ? `<p>${prop.description}</p>`
+        : "<p>Contact us for more details about this property.</p>";
 
-    
-    // Normalize images (handle array or single string)
-    let images = [];
-    if(prop.images && prop.images.length > 0) images = prop.images;
-    else if(prop.image) images = [prop.image];
-    else images = ['https://via.placeholder.com/800x500?text=No+Image'];
+    // D. Tag/Category
+    const type = prop.type || "Property";
+    const status = prop.status || "Available";
+    document.getElementById('detail-category').textContent = `${status} - ${type}`;
 
-    // 1. Build Desktop Grid (Max 3 images shown for layout)
-  // 1. CLEAR & RESET CSS
-    gallery.innerHTML = '';
-    gallery.className = 'gallery-grid'; // Reset class
-    if (images.length === 1) {
-        // --- FIX: Add specific class for single image ---
-        gallery.classList.add('single-image');
-        
-        const img = document.createElement('img');
-        img.src = images[0];
-        img.alt = prop.title;
-        img.onclick = () => window.open(images[0], '_blank'); // Click to zoom
-        gallery.appendChild(img);
+    // E. Image Handling
+    // E. Image / Video Handling
+    const mediaContainer = document.getElementById('media-container');
+    mediaContainer.innerHTML = "";
 
-    } else {
-        // --- Standard Airbnb 3-Grid Layout ---
-        images.slice(0, 3).forEach((imgSrc) => {
-            const img = document.createElement('img');
-            img.src = imgSrc;
-            img.alt = prop.title;
-            gallery.appendChild(img);
-        });
+    let mediaSrc = null;
+
+    if (prop.images && prop.images.length > 0) {
+        mediaSrc = prop.images[0];
+    } else if (prop.image) {
+        mediaSrc = prop.image;
     }
 
-    // 2. Build Mobile Carousel
-    mobileCarousel.innerHTML = '';
-    images.forEach((imgSrc, index) => {
-        const div = document.createElement('div');
-        div.className = `carousel-item ${index === 0 ? 'active' : ''}`;
-        div.innerHTML = `<img src="${imgSrc}" class="d-block w-100" style="height: 300px; object-fit: cover;">`;
-        mobileCarousel.appendChild(div);
-    });
-    const bedStat = document.getElementById('bed-stat');
-    if (prop.beds && prop.beds !== '0' && prop.beds !== 0) {
-        document.getElementById('detail-beds').textContent = prop.beds;
-        bedStat.style.display = 'flex';
+    if (mediaSrc) {
+
+        const extension = mediaSrc.split('.').pop().toLowerCase();
+
+        // If video
+        if (['mp4', 'webm', 'ogg'].includes(extension)) {
+            mediaContainer.innerHTML = `
+            <video 
+                src="${mediaSrc}" 
+                class="w-100 h-100 object-fit-cover"
+                controls>
+            </video>
+        `;
+        }
+        // If image
+        else {
+            mediaContainer.innerHTML = `
+            <img 
+                src="${mediaSrc}" 
+                class="w-100 h-100 object-fit-cover" 
+                alt="Property Image">
+        `;
+        }
+
     } else {
-        bedStat.style.display = 'none'; // Completely hide the Beds circle
+        mediaContainer.innerHTML = `
+        <img 
+            src="https://via.placeholder.com/800x400?text=No+Media" 
+            class="w-100 h-100 object-fit-cover">
+    `;
     }
-    // D. AMENITIES / FEATURES
-    const amenContainer = document.getElementById('amenities-container');
+    // F. Amenities Grid Generator
+    const amenGrid = document.getElementById('amenities-grid');
     const features = prop.features || prop.amenities || [];
-    
-    if(features.length > 0) {
-        amenContainer.innerHTML = features.map(f => `
-            <div class="col-6 col-md-4">
-                <div class="amenity-pill">
-                    <i class="bi bi-check-circle-fill text-success"></i> ${f}
-                </div>
-            </div>
-        `).join('');
-    } else {
-        amenContainer.innerHTML = '<p class="text-muted">Contact for details.</p>';
-    }
 
-    // Reveal
+    if (features.length > 0) {
+        amenGrid.innerHTML = features.map(f => {
+            // Simple logic to map text to icons (optional refinement)
+            let icon = 'bi-check-circle';
+            if (f.toLowerCase().includes('wifi')) icon = 'bi-wifi';
+            if (f.toLowerCase().includes('ac') || f.toLowerCase().includes('condition')) icon = 'bi-snow';
+            if (f.toLowerCase().includes('food')) icon = 'bi-egg-fried';
+            if (f.toLowerCase().includes('clean')) icon = 'bi-stars';
+            if (f.toLowerCase().includes('park')) icon = 'bi-car-front';
+
+            return `
+            <div class="col">
+                <div class="amenity-item">
+                    <div class="amenity-icon-box">
+                        <i class="bi ${icon}"></i>
+                    </div>
+                    <span class="small fw-medium text-dark">${f}</span>
+                </div>
+            </div>`;
+        }).join('');
+    } else {
+        amenGrid.innerHTML = '<p class="text-muted small">Amenities info available on request.</p>';
+    }
+    currentGalleryMedia = prop.images || [];
+    // Hide Spinner, Show Content
     document.getElementById('loading-spinner').classList.add('d-none');
     document.getElementById('property-content').classList.remove('d-none');
+    document.getElementById('loading-spinner').classList.add('d-none');
 }
 
 function formatPrice(p) {
-    if (!p) return '<small>Price on Request</small>';
+    if (!p) return '<span class="fs-4">Ask for Price</span>';
     if (typeof p === 'number') return "₹" + p.toLocaleString('en-IN');
-    if (String(p).match(/\d/)) return p; // Return as is if string contains numbers
-    return `<small>${p}</small>`;
+    return p;
 }
+
+function openGallery() {
+
+    if (!currentGalleryMedia || currentGalleryMedia.length === 0) {
+        alert("No media available");
+        return;
+    }
+
+    currentGalleryIndex = 0;
+    showGalleryMedia();
+
+    const modal = new bootstrap.Modal(document.getElementById('galleryModal'));
+    modal.show();
+}
+
+function showGalleryMedia() {
+
+    const container = document.getElementById('gallery-media-container');
+    container.innerHTML = "";
+
+    const mediaSrc = currentGalleryMedia[currentGalleryIndex];
+    const extension = mediaSrc.split('.').pop().toLowerCase();
+
+    if (['mp4', 'webm', 'ogg'].includes(extension)) {
+        container.innerHTML = `
+            <video 
+                src="${mediaSrc}" 
+                class="w-100 rounded"
+                controls
+                autoplay>
+            </video>
+        `;
+    } else {
+        container.innerHTML = `
+            <img 
+                src="${mediaSrc}" 
+                class="img-fluid rounded">
+        `;
+    }
+}
+
+// Next
+document.addEventListener("click", function (e) {
+    if (e.target && e.target.id === "nextMedia") {
+        if (currentGalleryIndex < currentGalleryMedia.length - 1) {
+            currentGalleryIndex++;
+            showGalleryMedia();
+        }
+    }
+});
+
+// Previous
+document.addEventListener("click", function (e) {
+    if (e.target && e.target.id === "prevMedia") {
+        if (currentGalleryIndex > 0) {
+            currentGalleryIndex--;
+            showGalleryMedia();
+        }
+    }
+});
