@@ -1,0 +1,7 @@
+/* .stylelintrc.json */
+
+{
+  "rules": {
+    "no-duplicate-selectors": true
+  }
+}

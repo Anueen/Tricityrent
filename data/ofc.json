@@ -1,0 +1,91 @@
+[
+  {
+    "id": "OFF_RENT_82_01",
+    "slug": "fully-furnished-it-office-sector-82-mohali",
+    "last_updated": "2023-11-01",
+    "status": "Available",
+    
+    "seo": {
+      "meta_title": "Rent 2500 SqFt Fully Furnished Office Sector 82 Mohali | TricityRent",
+      "meta_description": "Plug & Play IT Office for rent in JLPL Sector 82. 50 Workstations, 3 Cabins, Conference Room. Central AC & Power Backup. Zero Brokerage.",
+      "keywords": ["IT Office Mohali", "Furnished Office Sector 82", "Coworking Space JLPL", "Office for rent with 50 seats"],
+      "schema_type": "OfficeSpace"
+    },
+
+    "basic_info": {
+      "title": "Premium Plug & Play IT Office Space",
+      "listing_type": "Rent", 
+      "property_category": "Commercial Office",
+      "furnishing_status": "Fully Furnished", 
+      "possession": "Immediate"
+    },
+
+    "location": {
+      "city": "Mohali",
+      "sector": "Sector 82, JLPL Industrial Area",
+      "landmark": "Near Falcon View",
+      "address_display": "Plot 45, Industrial Area, Sector 82",
+      "coordinates": {
+        "lat": 30.6890,
+        "lng": 76.7324
+      }
+    },
+
+    "pricing": {
+      "display_price": "₹ 1.25 Lac / month",
+      "value": 125000,
+      "currency": "INR",
+      "is_price_on_request": false,
+      "maintenance_charges": "₹ 5 per Sq.Ft",
+      "security_deposit": "3 Months Rent",
+      "lock_in_period": "1 Year"
+    },
+
+    "specs": {
+      "super_area": "2500 Sq.Ft",
+      "carpet_area": "1900 Sq.Ft",
+      "floor_level": "3rd Floor",
+      "total_floors": 5,
+      "facing": "North-East (Main Road)"
+    },
+
+    "capacity": {
+      "workstations": 50,
+      "cabins": 3,
+      "conference_rooms": 1,
+      "reception_area": true,
+      "pantry": "Private Dry Pantry",
+      "washrooms": "2 Private + Common"
+    },
+
+    "amenities": [
+      { "name": "Central Air Conditioning", "icon": "bi-snow" },
+      { "name": "100% Power Backup (DG Set)", "icon": "bi-lightning-charge-fill" },
+      { "name": "High-Speed Lift", "icon": "bi-arrow-up-square" },
+      { "name": "Biometric Access", "icon": "bi-fingerprint" },
+      { "name": "Fire Safety Compliant", "icon": "bi-shield-check" },
+      { "name": "Reserved Parking (2 Slots)", "icon": "bi-car-front-fill" }
+    ],
+
+    "media": {
+      "cover_image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200",
+      "gallery": [
+        {
+          "url": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200",
+          "alt": "Open plan workstation area with 50 seats"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800",
+          "alt": "Manager Cabin with Glass Walls"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800",
+          "alt": "Conference Room with Projector"
+        }
+      ],
+      "video_tour": "https://youtube.com/embed/example"
+    },
+
+    "description": "<h3>Ready to Move IT Office in Mohali</h3><p>Located in the prime hub of <strong>JLPL Sector 82</strong>, this office is designed for IT/Tech companies. It comes with <strong>50 pre-installed workstations</strong>, ergonomic chairs, and a high-speed lease line connection.</p><p>The building features a glass facade, 24/7 security, and ample parking space for employees.</p>"
+  }
+]

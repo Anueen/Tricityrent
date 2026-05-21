@@ -4,9 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Properties - TricityRent</title>
-    <meta name="description" content="Browse verified properties for rent and sale in Chandigarh, Mohali & Panchkula. Flats, PGs, houses, and commercial spaces with zero brokerage.">
-    <meta name="keywords" content="Properties in Tricity, Flats for rent, Houses for rent, PGs, Commercial spaces, Apartments for sale">
+    <title>Properties in Chandigarh, Mohali & Panchkula | Flats, Plots, Villas for Rent/Sale
+    </title>
+    <meta name="description"
+        content="Browse verified properties for rent and sale in Chandigarh, Mohali & Panchkula. Flats, PGs, houses, and commercial spaces with zero brokerage.">
+    <meta name="keywords"
+        content="Properties in Tricity, Flats for rent, Houses for rent, PGs, Commercial spaces, Apartments for sale">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.tricityrent.com/properties/" />
     <link rel="icon" href="/assets/images/favicon.ico" type="image/x-icon">
@@ -14,7 +17,8 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Properties - TricityRent">
-    <meta property="og:description" content="Browse verified properties for rent and sale in Chandigarh, Mohali & Panchkula. Flats, PGs, houses, and commercial spaces.">
+    <meta property="og:description"
+        content="Browse verified properties for rent and sale in Chandigarh, Mohali & Panchkula. Flats, PGs, houses, and commercial spaces.">
     <meta property="og:url" content="https://www.tricityrent.com/properties/">
     <meta property="og:image" content="https://www.tricityrent.com/assets/images/Logo1.png">
     <meta property="og:site_name" content="TricityRent">
@@ -23,7 +27,8 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Properties - TricityRent">
-    <meta name="twitter:description" content="Browse verified properties for rent and sale in Chandigarh, Mohali & Panchkula. Flats, PGs, houses, and commercial spaces.">
+    <meta name="twitter:description"
+        content="Browse verified properties for rent and sale in Chandigarh, Mohali & Panchkula. Flats, PGs, houses, and commercial spaces.">
     <meta name="twitter:image" content="https://www.tricityrent.com/assets/images/Logo1.png">
     <meta name="twitter:site" content="@TricityRent">
 
@@ -49,118 +54,85 @@
 
     <!-- Structured Data -->
     <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "CollectionPage",
-            "name": "Properties - TricityRent",
-            "url": "https://www.tricityrent.com/properties/",
-            "description": "Browse verified properties for rent and sale in Chandigarh, Mohali & Panchkula. Flats, PGs, houses, and commercial spaces.",
-            "publisher": {
-                "@type": "Organization",
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Properties for Rent in Chandigarh, Mohali & Panchkula",
+      "url": "https://www.tricityrent.com/properties/",
+      "description": "Browse verified properties...",
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "RealEstateListing",
+              "name": "[Property Name]",
+              "url": "[Property URL]",
+              "image": "[Property Image]",
+              "price": "[Price]",
+              "priceCurrency": "INR",
+              "areaServed": "Chandigarh",
+              "agent": {
+                "@type": "RealEstateAgent",
                 "name": "TricityRent",
-                "logo": {
-                    "@type": "ImageObject",
-                    "url": "https://www.tricityrent.com/assets/images/Logo1.png"
-                }
+                "telephone": "+919779317714"
+              }
             }
-        }
+          }
+        ]
+      },
+{
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.tricityrent.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Properties",
+      "item": "https://www.tricityrent.com/properties"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Chandigarh",
+      "item": "https://www.tricityrent.com/properties?location=chandigarh"
+    }
+  ]
+},
+{
+  "@type": "RealEstateListing",
+  "name": "2 BHK Flat in Sector 47, Chandigarh",
+  "url": "https://www.tricityrent.com/properties/2bhk-sector-47-chandigarh",
+  "image": ["https://...jpg"],
+  "description": "Well-maintained 2 BHK apartment...",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Sector 47",
+    "addressLocality": "Chandigarh",
+    "postalCode": "160047",
+    "addressCountry": "IN"
+  },
+  "price": "15000",
+  "priceCurrency": "INR",
+  "priceType": "RentPerMonth",
+  "areaServed": "Chandigarh",
+  "agent": {
+    "@type": "RealEstateAgent",
+    "name": "TricityRent",
+    "telephone": "+919779317714"
+  },
+  "numberOfRooms": 2
+}
     </script>
 
-    <style>
-        /* --- BUY PROPERTY THEME --- */
-        /* 1. Hero Background (Villa/Luxury Theme) */
-        
-        .hero-buy {
-            position: relative;
-            height: 75vh;
-            min-height: 550px;
-            /* High-quality Villa Image */
-            background: url('https://images.unsplash.com/photo-1600596542815-2a4d9f10131e?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-        
-        .hero-overlay-dark {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 100%);
-        }
-        /* 2. Glass Dashboard */
-        
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            border-radius: 24px;
-            padding: 2.5rem;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-            animation: fadeUp 1s ease-out;
-        }
-        
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        /* 3. 3D Category Cards */
-        
-        .category-3d-card {
-            position: relative;
-            height: 280px;
-            border-radius: 20px;
-            overflow: hidden;
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
-            cursor: pointer;
-        }
-        
-        .category-3d-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s;
-        }
-        
-        .category-content {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 10%, transparent 80%);
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 25px;
-            color: white;
-        }
-        
-        .category-3d-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
-        }
-        
-        .category-3d-card:hover img {
-            transform: scale(1.1);
-        }
-        /* 4. Filter Tags */
-        
-        .filter-chip {
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        
-        .filter-chip:hover,
-        .filter-chip.active {
-            background-color: #16a34a;
-            color: white;
-            border-color: #16a34a;
-        }
-    </style>
+
 </head>
 
 <body>
@@ -169,10 +141,12 @@
         <div class="container-xl">
             <a class="navbar-brand d-flex align-items-center" href="/">
                 <div class="position-relative">
-                    <img src="/assets/images/Logo1.png" alt="TriCityRent - Real Estate in Chandigarh Mohali" class="navbar-logo object-fit-contain">
+                    <img src="/assets/images/Logo1.png" alt="TriCityRent - Real Estate in Chandigarh Mohali"
+                        class="navbar-logo object-fit-contain">
                 </div>
             </a>
-            <button class="navbar-toggler border-0 p-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <button class="navbar-toggler border-0 p-2" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarContent">
                 <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
                     stroke-linejoin="round" class="text-secondary" height="28" width="28">
                     <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -183,7 +157,9 @@
             <div class="collapse navbar-collapse" id="navbarContent">
                 <div class="navbar-nav mx-auto d-none d-lg-flex align-items-center gap-1 xl-gap-3">
                     <a class="nav-link custom-link" href="/properties">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="me-2">
                             <rect width="16" height="20" x="4" y="2" rx="2" ry="2"></rect>
                             <path d="M9 22v-4h6v4"></path>
                             <path d="M8 6h.01"></path>
@@ -198,7 +174,8 @@
                         </svg> Properties
                     </a>
                     <a class="nav-link custom-link" href="/services">
-                        <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="me-2" height="20" width="20">
+                        <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24"
+                            stroke-linecap="round" stroke-linejoin="round" class="me-2" height="20" width="20">
                             <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
                             <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
                         </svg> Services
@@ -224,64 +201,89 @@
         </div>
     </header>
 
-    <!-- ==================== 1. PREMIUM HERO ==================== -->
-    <section class="hero-buy">
+    <!-- ==================== COMPACT BUY HERO ==================== -->
+    <section class="hero-buy-compact d-flex align-items-center">
+        <!-- Dark Overlay for text readability -->
         <div class="hero-overlay-dark"></div>
 
         <div class="container position-relative z-2">
             <div class="row justify-content-center">
-                <div class="col-lg-10">
-                    <div class="text-center mb-5">
-                        <span class="badge bg-white text-success px-3 py-2 rounded-pill mb-3 fw-bold text-uppercase ls-1">
-                            <i class="bi bi-stars"></i> Exclusive Listings
+                <div class="col-xl-10 col-lg-12 text-center">
+
+                    <!-- SEO Badge -->
+                    <div class="mb-3 animate-fade-down">
+                        <span class="badge-glass">
+                            <i class="bi bi-patch-check-fill text-warning me-1"></i>
+                            Zero Brokerage on New Projects
                         </span>
-                        <h1 class="display-3 fw-bold text-white mb-3">
-                            Find Your <span class="text-success">Forever Home</span>
-                        </h1>
-                        <p class="lead text-white-50 mx-auto" style="max-width: 700px;">
-                            Discover verified Plots, Luxury Villas, and Kothis in Chandigarh, Mohali & Kharar. Zero hidden charges.
-                        </p>
                     </div>
 
-                    <!-- Glass Search Bar -->
-                    <!-- Glass Search Bar -->
-                    <div class="glass-panel">
-                        <form class="row g-3">
-                            <div class="col-md-4">
-                                <label class="text-white small mb-1 ms-2 fw-bold">Location</label>
+                    <!-- H1: Primary Keywords for SEO -->
+                    <h1 class="hero-title text-white mb-3 animate-fade-up">
+                        Browse Properties in Chandigarh, Mohali & Panchkula</h1>
 
-                                <!-- ADDED ID HERE -->
-                                <select id="citySelect" class="form-select form-select-lg rounded-pill border-0">
+
+                    <p class="hero-subtitle text-white-50 mx-auto mb-5 animate-fade-up delay-100">
+                        Explore verified residential & commercial properties for sale in the Tricity.
+                    </p>
+
+                    <!-- COMPACT SEARCH BAR (Beautiful UI) -->
+                    <div class="search-pill-container mx-auto animate-fade-up delay-200">
+                        <form class="search-form-flex">
+
+                            <!-- Location Input -->
+                            <div class="search-group">
+                                <label class="search-label"><i class="bi bi-geo-alt-fill text-success"></i>
+                                    Location</label>
+                                <select class="form-select search-select">
                                     <option value="all">All Locations</option>
-                                    <option value="Chandigarh">Chandigarh</option>
-                                    <option value="Mohali">Mohali</option>
-                                    <option value="Kharar">Kharar</option>
-                                    <option value="Zirakpur">Zirakpur</option>
-                                    <option value="Panchkula">Panchkula</option>
-                                    <option value="New Chandigarh">New Chandigarh</option>
+                                    <option value="mohali">Mohali (Sec 70-120)</option>
+                                    <option value="chandigarh">Chandigarh</option>
+                                    <option value="kharar">Kharar / Landran</option>
+                                    <option value="new-chandigarh">New Chandigarh</option>
+                                    <option value="zirakpur">Zirakpur</option>
                                 </select>
                             </div>
 
-                            <div class="col-md-3">
-                                <label class="text-white small mb-1 ms-2 fw-bold">Property Type</label>
+                            <!-- Divider Line -->
+                            <div class="search-divider d-none d-lg-block"></div>
 
-                                <!-- ADD id="typeSelect" HERE -->
-                                <select id="typeSelect" class="form-select form-select-lg rounded-pill border-0">
-                                    <option value="all">All Types</option>
+                            <!-- Type Input -->
+                            <div class="search-group">
+                                <label class="search-label"><i class="bi bi-houses-fill text-success"></i> Property
+                                    Type</label>
+                                <select class="form-select search-select">
+                                    <option value="all">Any Type</option>
                                     <option value="plot">Residential Plot</option>
-                                    <option value="villa">Villa / Kothi</option>
-                                    <option value="commercial">Commercial</option>
-                                    <option value="apartment">Apartment / Flat</option> <!-- Added this option -->
-                                    <option value="pg">PG</option> <!-- Added this option -->
+                                    <option value="kothi">Kothi / Villa</option>
+                                    <option value="flat">Flat (2/3 BHK)</option>
+                                    <option value="commercial">Showroom / Office</option>
                                 </select>
                             </div>
 
-                            <div class="col-md-2 d-flex align-items-end">
-                                <!-- ADDED ID HERE -->
-                                <button type="button" id="btnSearch" class="btn btn-success btn-lg w-100 rounded-pill fw-bold shadow-lg">
+                            <!-- Divider Line -->
+                            <div class="search-divider d-none d-lg-block"></div>
+
+                            <!-- Budget Input -->
+                            <div class="search-group">
+                                <label class="search-label"><i class="bi bi-wallet-fill text-success"></i>
+                                    Budget</label>
+                                <select class="form-select search-select">
+                                    <option value="any">Min - Max</option>
+                                    <option value="upto-50l">Under 50 Lacs</option>
+                                    <option value="50l-1cr">50 Lacs - 1 Cr</option>
+                                    <option value="1cr-plus">1 Cr - 5 Cr</option>
+                                    <option value="luxury">Luxury (5 Cr+)</option>
+                                </select>
+                            </div>
+
+                            <!-- Search Button -->
+                            <div class="search-btn-wrapper">
+                                <button type="button" class="btn btn-search-primary">
                                     Search
                                 </button>
                             </div>
+
                         </form>
                     </div>
 
@@ -289,56 +291,108 @@
             </div>
         </div>
     </section>
-
-    <!-- ==================== 2. EXPLORE CATEGORIES (3D) ==================== -->
-    <section class="py-5 bg-white">
+    <!-- ==================== EXPLORE CATEGORIES ==================== -->
+    <section class="py-5 bg-white position-relative">
         <div class="container py-lg-4">
-            <div class="d-flex justify-content-between align-items-end mb-5">
+
+            <!-- Header with "See All" Link -->
+            <div class="d-flex justify-content-between align-items-end mb-4 mb-lg-5">
                 <div>
-                    <h2 class="fw-bold text-dark display-6">Explore by Type</h2>
-                    <p class="text-secondary mb-0">What are you looking for?</p>
+                    <span class="text-success fw-bold text-uppercase small tracking-wider">
+                        <i class="bi bi-grid-fill me-1"></i> Categories
+                    </span>
+                    <h2 class="fw-bold text-dark display-6 mt-1 mb-0">Explore by Property Type</h2>
                 </div>
+                <a href="/properties"
+                    class="btn btn-outline-success rounded-pill d-none d-md-inline-block fw-bold px-4">
+                    View All <i class="bi bi-arrow-right ms-1"></i>
+                </a>
             </div>
 
-            <div class="row g-4">
-                <!-- 1. PLOTS -->
+            <div class="row g-3 g-lg-4">
+
+                <!-- 1. PLOTS CARD -->
                 <div class="col-md-4">
-                    <a href="/plots/">
-                        <div class="category-3d-card shadow">
-                            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80" alt="Plots">
+                    <a href="/plots/" class="category-card-link">
+                        <div class="category-card">
+                            <!-- Image -->
+                            <div class="img-zoom-wrapper">
+                                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"
+                                    alt="Residential Plots in Mohali and Chandigarh">
+                            </div>
+
+                            <!-- Glass Badge (Cute Element) -->
+                            <div class="category-badge">
+                                <span>45+ Listings</span>
+                            </div>
+
+                            <!-- Content Overlay -->
                             <div class="category-content">
-                                <h3 class="fw-bold mb-1">Residential Plots</h3>
-                                <p class="small text-white-50 mb-0">Build your dream home your way</p>
+                                <div class="icon-circle mb-2">
+                                    <i class="bi bi-map"></i>
+                                </div>
+                                <h3 class="h4 fw-bold text-white mb-1">Residential Plots</h3>
+                                <p class="text-white-50 mb-0 small">Build your dream home</p>
                             </div>
                         </div>
                     </a>
                 </div>
 
-                <!-- 2. VILLAS -->
+                <!-- 2. VILLAS CARD -->
                 <div class="col-md-4">
-                    <a href="/Villas/">
-                        <div class="category-3d-card shadow">
-                            <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=600&q=80" alt="Villas">
+                    <a href="/villas/" class="category-card-link">
+                        <div class="category-card">
+                            <div class="img-zoom-wrapper">
+                                <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80"
+                                    alt="Luxury Villas and Kothis for sale">
+                            </div>
+
+                            <div class="category-badge">
+                                <span>20+ Listings</span>
+                            </div>
+
                             <div class="category-content">
-                                <h3 class="fw-bold mb-1">Luxury Villas</h3>
-                                <p class="small text-white-50 mb-0">Ready-to-move Kothis & Duplexes</p>
+                                <div class="icon-circle mb-2">
+                                    <i class="bi bi-house-heart"></i>
+                                </div>
+                                <h3 class="h4 fw-bold text-white mb-1">Luxury Villas</h3>
+                                <p class="text-white-50 mb-0 small">Ready-to-move Kothis</p>
                             </div>
                         </div>
                     </a>
                 </div>
 
-                <!-- 3. COMMERCIAL -->
+                <!-- 3. COMMERCIAL CARD -->
                 <div class="col-md-4">
-                    <a href="/Offices/">
-                        <div class="category-3d-card shadow">
-                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Commercial">
+                    <a href="/commercial/" class="category-card-link">
+                        <div class="category-card">
+                            <div class="img-zoom-wrapper">
+                                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
+                                    alt="Commercial Office Spaces and Showrooms">
+                            </div>
+
+                            <div class="category-badge">
+                                <span>15+ Listings</span>
+                            </div>
+
                             <div class="category-content">
-                                <h3 class="fw-bold mb-1">Commercial</h3>
-                                <p class="small text-white-50 mb-0">Showrooms & Office Spaces</p>
+                                <div class="icon-circle mb-2">
+                                    <i class="bi bi-briefcase"></i>
+                                </div>
+                                <h3 class="h4 fw-bold text-white mb-1">Commercial</h3>
+                                <p class="text-white-50 mb-0 small">Offices & Showrooms</p>
                             </div>
                         </div>
                     </a>
                 </div>
+
+                <!-- Mobile Only 'View All' Button -->
+                <div class="col-12 text-center d-md-none mt-4">
+                    <a href="/properties" class="btn btn-outline-success rounded-pill w-100 py-3 fw-bold">
+                        View All Properties <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+
             </div>
         </div>
     </section>
@@ -350,15 +404,20 @@
                 <span class="text-success fw-bold text-uppercase small ls-1">Fresh on Market</span>
                 <h2 class="fw-bold text-dark mt-2">Latest Properties</h2>
 
-                <!-- Quick Filter Chips (Visual Only) -->
                 <!-- Quick Filter Chips -->
                 <div class="d-flex justify-content-center gap-2 mt-4 flex-wrap">
-                    <span class="badge bg-dark text-white border px-3 py-2 rounded-pill filter-chip active" style="cursor:pointer">All</span>
-                    <span class="badge bg-white text-secondary border px-3 py-2 rounded-pill filter-chip" style="cursor:pointer">Plots</span>
-                    <span class="badge bg-white text-secondary border px-3 py-2 rounded-pill filter-chip" style="cursor:pointer">Villas</span>
-                    <span class="badge bg-white text-secondary border px-3 py-2 rounded-pill filter-chip" style="cursor:pointer">Apartments</span>
-                    <span class="badge bg-white text-secondary border px-3 py-2 rounded-pill filter-chip" style="cursor:pointer">Commercial</span>
-                    <span class="badge bg-white text-secondary border px-3 py-2 rounded-pill filter-chip" style="cursor:pointer">New Launch</span>
+                    <span class="badge bg-dark text-white border px-3 py-2 rounded-pill filter-chip active"
+                        style="cursor:pointer">All</span>
+                    <span class="badge bg-white text-secondary border px-3 py-2 rounded-pill filter-chip"
+                        style="cursor:pointer">Plots</span>
+                    <span class="badge bg-white text-secondary border px-3 py-2 rounded-pill filter-chip"
+                        style="cursor:pointer">Villas</span>
+                    <span class="badge bg-white text-secondary border px-3 py-2 rounded-pill filter-chip"
+                        style="cursor:pointer">Apartments</span>
+                    <span class="badge bg-white text-secondary border px-3 py-2 rounded-pill filter-chip"
+                        style="cursor:pointer">Commercial</span>
+                    <span class="badge bg-white text-secondary border px-3 py-2 rounded-pill filter-chip"
+                        style="cursor:pointer">New Launch</span>
                 </div>
             </div>
 
@@ -379,12 +438,15 @@
         <div class="container py-lg-4">
             <div class="row align-items-center g-5">
                 <div class="col-lg-6">
-                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="Investment" class="img-fluid rounded-5 shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80"
+                        alt="Investment" class="img-fluid rounded-5 shadow-lg">
                 </div>
                 <div class="col-lg-6">
                     <h2 class="display-6 fw-bold text-dark mb-4">Why Invest in Tricity Real Estate?</h2>
                     <p class="text-secondary leading-relaxed mb-4">
-                        Chandigarh and its satellites (Mohali, Kharar, Zirakpur) are witnessing an annual appreciation of <strong>12-15%</strong>. With the new International Airport Road and IT City expansion, now is the best time to invest.
+                        Chandigarh and its satellites (Mohali, Kharar, Zirakpur) are witnessing an annual appreciation
+                        of <strong>12-15%</strong>. With the new International Airport Road and IT City expansion, now
+                        is the best time to invest.
                     </p>
 
                     <div class="row g-4">
@@ -443,14 +505,17 @@
                 <div class="col-lg-4 col-md-2">
                     <h6 class="footer-heading">About Us</h6>
                     <p class="text-white-50 small leading-loose mb-1">
-                        We are India's most trusted platform for renting homes, flats, and commercial spaces. Our mission is to make moving hassle-free and secure.
+                        We are India's most trusted platform for renting homes, flats, and commercial spaces. Our
+                        mission is to make moving hassle-free and secure.
                     </p>
                     <div class="d-flex gap-2">
-                        <a href="https://www.youtube.com/@TricityRents" class="social-icon" aria-label="Tricity Rents on YouTube">
+                        <a href="https://www.youtube.com/@TricityRents" class="social-icon"
+                            aria-label="Tricity Rents on YouTube">
                             <i class="bi bi-youtube"></i>
                         </a>
 
-                        <a href="https://www.instagram.com/tricityrents/" class="social-icon" aria-label="Tricity Rents on Instagram">
+                        <a href="https://www.instagram.com/tricityrents/" class="social-icon"
+                            aria-label="Tricity Rents on Instagram">
                             <i class="bi bi-instagram"></i>
                         </a>
                     </div>
@@ -480,7 +545,8 @@
                     <ul class="list-unstyled text-white-50 small">
                         <li class="mb-3 d-flex gap-3">
                             <i class="bi bi-envelope-fill text-success"></i>
-                            <a href="mailto:tricity0rent@gmail.com" class="text-white-50 text-decoration-none">tricity0rent@gmail.com</a>
+                            <a href="mailto:tricity0rent@gmail.com"
+                                class="text-white-50 text-decoration-none">tricity0rent@gmail.com</a>
                         </li>
                         <li class="mb-3 d-flex gap-3">
                             <i class="bi bi-telephone-fill text-success"></i>
@@ -495,7 +561,8 @@
                     <p class="small text-white-50 mb-0">&copy; 2025 Tricityrent. All rights reserved.</p>
                 </div>
                 <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
-                    <a href="/legal/privacy" class="text-white-50 text-decoration-none small me-3 footer-bottom-link">Privacy
+                    <a href="/legal/privacy"
+                        class="text-white-50 text-decoration-none small me-3 footer-bottom-link">Privacy
                         Policy</a>
                     <a href="/legal/terms" class="text-white-50 text-decoration-none small footer-bottom-link">Terms of
                         Service</a>
@@ -512,7 +579,7 @@
 
     <script>
         // Mobile Nav Fade Logic
-        document.addEventListener("scroll", function() {
+        document.addEventListener("scroll", function () {
             const bottomNav = document.getElementById("mobileBottomNav");
             const footer = document.querySelector("footer");
             if (!bottomNav || !footer) return;

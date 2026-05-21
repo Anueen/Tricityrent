@@ -6,11 +6,70 @@
     --color-gray-50: #f9fafb;
     --color-gray-700: #374151;
     --color-gray-600: #4b5563;
+    --primary-green: #22c55e;
+    --dark-green: #15803d;
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --blur-strength: 12px;
+    --primary-green-dark: #16a34a;
+    --text-white: #ffffff;
 }
+
 
 body {
     font-family: system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
+}
+
+/* GREEN SUCCESS OVERLAY */
+.overlay-container {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+}
+
+.success-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    transform: scale(0.8);
+    transition: transform 0.3s ease-out;
+}
+
+/* Green Checkmark */
+.checkmark-circle {
+    width: 80px;
+    height: 80px;
+    background: #d1e7dd;
+    /* Light Green */
+    color: #198754;
+    /* Dark Green */
+    border-radius: 50%;
+    font-size: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.overlay-container.active {
+    display: flex;
+}
+
+.overlay-container.active .success-card {
+    transform: scale(1);
 }
 
 .navbar {
@@ -87,6 +146,346 @@ body {
     font-size: 0.875rem;
 }
 
+/* --- Variables & Base --- */
+
+/* --- Base Setup --- */
+
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    /* Full screen height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 80px;
+    /* Space for navbar */
+    padding-bottom: 120px;
+    /* Space for wave */
+    overflow: hidden;
+}
+
+/* Background */
+.hero-bg,
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-bg video {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    /* This gradient is cleaner: clear at top, dark at bottom */
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.4) 0%,
+            /* See video clearly at top */
+            rgba(0, 0, 0, 0.6) 60%,
+            /* Darken behind text */
+            rgba(0, 0, 0, 0.9) 100%
+            /* Blend into bottom */
+        );
+    /* Soften the video slightly for a "Dreamy" look */
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+/* --- Typography (Responsive Fixes) --- */
+.hero-title {
+    color: #ffffff !important;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    /* Lift text off bg */
+}
+
+.highlight-text {
+    color: #86efac;
+    /* Soft Green */
+    position: relative;
+    display: inline-block;
+}
+
+/* Underline effect */
+.highlight-text::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 4px;
+    background: rgba(134, 239, 172, 0.5);
+    border-radius: 2px;
+    margin-top: -5px;
+}
+
+.hero-subtitle {
+    color: #e5e7eb !important;
+    /* Light gray (almost white) */
+    font-weight: 500;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    /* Strong shadow for readability */
+    opacity: 1 !important;
+    /* Fix invisibility */
+}
+
+/* Badge Design */
+.cute-badge {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* --- THE FIX: Unified Search Pill --- */
+.search-outer-container {
+    max-width: 700px;
+    width: 100%;
+}
+
+.search-form-pill {
+    background: white;
+    /* Clean White Background */
+    border-radius: 100px;
+    /* Perfect Pill Shape */
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    /* Soft Shadow */
+    transition: transform 0.3s ease;
+}
+
+.search-form-pill:hover {
+    transform: translateY(-2px);
+}
+
+.search-icon {
+    padding-left: 20px;
+    padding-right: 10px;
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+}
+
+.search-input-field {
+    border: none;
+    outline: none;
+    background: transparent;
+    flex-grow: 1;
+    /* Takes available space */
+    font-size: 1.1rem;
+    color: #333;
+    padding: 10px 0;
+}
+
+.search-input-field::placeholder {
+    color: #9ca3af;
+    font-weight: 400;
+}
+
+.btn-search-pill {
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 32px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    /* Prevents text breaking */
+}
+
+.btn-search-pill:hover {
+    background: var(--primary-green-dark);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+}
+
+/* --- Cute Buttons --- */
+.btn-cute-white {
+    background: white;
+    color: #333;
+    border-radius: 50px;
+    padding: 12px 28px;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.btn-cute-green {
+    background: #25D366;
+    color: white;
+    border-radius: 50px;
+    padding: 12px 28px;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    transition: transform 0.2s;
+}
+
+.btn-cute-white:hover,
+.btn-cute-green:hover {
+    transform: translateY(-3px);
+}
+
+/* --- Bottom Wave --- */
+.bottom-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    line-height: 0;
+}
+
+.bottom-wave svg path {
+    fill: #ffffff;
+    /* Pure White */
+}
+
+/* --- ANIMATIONS --- */
+.animate-fade-up {
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+}
+
+.animate-fade-down {
+    opacity: 0;
+    animation: fadeDown 0.8s ease forwards;
+}
+
+.delay-100 {
+    animation-delay: 0.1s;
+}
+
+.delay-200 {
+    animation-delay: 0.2s;
+}
+
+.delay-300 {
+    animation-delay: 0.3s;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS (The Important Part)
+   ========================================= */
+
+/* Tablets and Desktops */
+@media (min-width: 992px) {
+    .hero-title {
+        font-size: 3.5rem;
+    }
+
+    /* Big but not too big */
+}
+
+/* Small Laptops/Tablets */
+@media (max-width: 991px) {
+    .hero-title {
+        font-size: 2.8rem;
+    }
+
+    .search-outer-container {
+        padding: 0 20px;
+    }
+}
+
+/* Mobile Phones (Portrait) */
+@media (max-width: 576px) {
+    .hero-section {
+        padding-top: 100px;
+        /* More space from top */
+        padding-bottom: 80px;
+    }
+
+    /* Make text smaller */
+    .hero-title {
+        font-size: 2rem;
+        /* Much smaller to fit screen */
+        margin-bottom: 1rem !important;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+        margin-bottom: 2rem !important;
+    }
+
+    /* Fix Search Bar on Mobile */
+    .search-form-pill {
+        padding: 4px;
+        /* Less padding to save space */
+    }
+
+    .search-input-field {
+        font-size: 1rem;
+        padding-left: 5px;
+        /* Bring text closer to icon */
+    }
+
+    .search-icon {
+        padding-left: 15px;
+        padding-right: 8px;
+    }
+
+    .search-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* Compact Button */
+    .btn-search-pill {
+        padding: 10px 20px;
+        /* Smaller button */
+        font-size: 0.95rem;
+    }
+
+    /* Stack Action Buttons vertically if needed, or keep smaller row */
+    .action-buttons .btn {
+        width: 100%;
+        /* Full width buttons on mobile look very modern */
+        justify-content: center;
+        display: flex;
+    }
+}
+
 .text-green-brand {
     color: var(--color-green-600);
 }
@@ -114,41 +513,6 @@ body {
 .mobile-link-icon:hover {
     color: var(--color-green-600);
     background-color: var(--color-gray-50);
-}
-
-.hero-section {
-    min-height: 100vh;
-    padding-top: 80px;
-    overflow: hidden;
-}
-
-.hero-bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-}
-
-.hero-bg video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.hero-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(to right, rgba(17, 24, 39, 0.6), rgba(17, 24, 39, 0.3));
-}
-
-.hero-text h1 {
-    font-size: 3.5rem;
-    line-height: 1.1;
 }
 
 @media (min-width: 768px) {
@@ -284,6 +648,225 @@ body {
     }
 }
 
+/* Card Design */
+.testimonial-card {
+    background: #ffffff;
+    border-radius: 24px;
+    /* Super rounded */
+    padding: 3rem 2rem;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+    /* Deep, soft shadow */
+    overflow: hidden;
+    margin: 10px;
+    /* Space for shadow */
+    border-bottom: 4px solid var(--primary-green);
+    /* Nice accent at bottom */
+}
+
+/* Big Faded Quote Mark */
+.quote-watermark {
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    font-size: 10rem;
+    color: rgba(34, 197, 94, 0.05);
+    /* Very faint green */
+    font-family: serif;
+    line-height: 1;
+    pointer-events: none;
+}
+
+/* Image Styling */
+.img-ring {
+    padding: 5px;
+    border: 2px dashed #86efac;
+    /* Cute dashed border */
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.testimonial-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Typography */
+.review-text {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    font-style: italic;
+    color: #374151;
+    max-width: 80%;
+    text-align: center;
+}
+
+/* Navigation Buttons */
+.custom-nav-btn {
+    width: 50px;
+    height: 50px;
+    background: #ffffff;
+    border-radius: 50%;
+    color: #16a34a;
+    /* Green Icon */
+    opacity: 1;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.custom-nav-btn:hover {
+    background: #16a34a;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);
+}
+
+.custom-nav-btn i {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Positioning Buttons closer to card */
+.carousel-control-prev.custom-nav-btn {
+    left: 10px;
+}
+
+.carousel-control-next.custom-nav-btn {
+    right: 10px;
+}
+
+@media (min-width: 992px) {
+
+    /* Pull buttons further out on desktop so they don't cover text */
+    .carousel-control-prev.custom-nav-btn {
+        left: -60px;
+    }
+
+    .carousel-control-next.custom-nav-btn {
+        right: -60px;
+    }
+}
+
+/* Indicators */
+.carousel-indicators button {
+    width: 10px !important;
+    height: 10px !important;
+    border-radius: 50%;
+    margin: 0 5px;
+    opacity: 0.5;
+}
+
+.carousel-indicators button.active {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* Section Background */
+.inquiry-section {
+    padding: 80px 0;
+    /* Beautiful Green Gradient */
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+}
+
+/* Glass Container */
+.form-card-glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    /* Cute rounded corners */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Badge */
+.badge-pill-white {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Custom Input Styling */
+.input-group-pill {
+    position: relative;
+    width: 100%;
+}
+
+.input-group-pill .icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #16a34a;
+    z-index: 2;
+}
+
+.form-control-pill {
+    border-radius: 50px;
+    padding: 15px 20px 15px 50px;
+    /* Space for icon */
+    border: 2px solid transparent;
+    background: #ffffff;
+    font-size: 1rem;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.form-control-pill:focus {
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
+    border-color: #86efac;
+}
+
+/* Button */
+.btn-white-pill {
+    background: #ffffff;
+    color: #16a34a;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 15px 40px;
+    border-radius: 50px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+}
+
+.btn-white-pill:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+/* Decorative Background Circles */
+.decorative-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.circle-1 {
+    width: 300px;
+    height: 300px;
+    top: -100px;
+    left: -100px;
+}
+
+.circle-2 {
+    width: 200px;
+    height: 200px;
+    bottom: -50px;
+    right: -50px;
+}
+
 .icon-lg {
     width: 56px;
     height: 56px;
@@ -303,17 +886,205 @@ body {
     color: #4b5563 !important;
 }
 
-.img-wrapper {
-    height: 220px;
-    width: 100%;
-    overflow: hidden;
-}
-
 .glass-badge {
     background-color: rgba(255, 255, 255, 0.9);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* --- 1. Compact Hero Layout --- */
+.hero-buy-compact {
+    position: relative;
+    /* Height Control: Compact on desktop */
+    min-height: 600px;
+    padding-top: 80px;
+    /* Space for Navbar */
+    padding-bottom: 60px;
+    background: url('https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=1920') no-repeat center center/cover;
+    /* Fallback color */
+    background-color: #1a202c;
+}
+
+.hero-overlay-dark {
+    position: absolute;
+    inset: 0;
+    /* Modern Gradient: Clear top, dark bottom for text contrast */
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.4) 40%, rgba(0, 0, 0, 0.8) 100%);
+    backdrop-filter: blur(2px);
+}
+
+/* --- 2. Typography (Keyword Focused) --- */
+.hero-title {
+    font-size: 3rem;
+    /* Big but fits well */
+    font-weight: 800;
+    line-height: 1.1;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.text-highlight-green {
+    color: #86efac;
+    /* Soft Green */
+    text-decoration: underline;
+    text-decoration-color: rgba(134, 239, 172, 0.3);
+    text-underline-offset: 8px;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    max-width: 650px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+/* Badge */
+.badge-glass {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    backdrop-filter: blur(5px);
+}
+
+/* --- 3. The Search Pill (Desktop) --- */
+.search-pill-container {
+    background: #ffffff;
+    border-radius: 100px;
+    /* Full pill shape */
+    padding: 8px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    max-width: 950px;
+    width: 100%;
+}
+
+.search-form-flex {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.search-group {
+    flex: 1;
+    /* Each input takes equal space */
+    padding: 5px 20px;
+    text-align: left;
+    position: relative;
+}
+
+.search-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+}
+
+.search-select {
+    border: none;
+    padding: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    box-shadow: none !important;
+    background-color: transparent;
+    width: 100%;
+}
+
+.search-select:focus {
+    color: #111;
+}
+
+/* Vertical Divider */
+.search-divider {
+    width: 1px;
+    height: 40px;
+    background-color: #e5e7eb;
+}
+
+/* Button */
+.search-btn-wrapper {
+    padding-left: 10px;
+}
+
+.btn-search-primary {
+    background: #16a34a;
+    /* Primary Green */
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-search-primary:hover {
+    background: #15803d;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(22, 163, 74, 0.4);
+}
+
+/* --- 4. Mobile Responsiveness (Critical) --- */
+@media (max-width: 991px) {
+
+    /* Adjust Height */
+    .hero-buy-compact {
+        min-height: auto;
+        /* Let content define height */
+        padding-top: 100px;
+        padding-bottom: 50px;
+    }
+
+    /* Adjust Text */
+    .hero-title {
+        font-size: 2.2rem;
+    }
+
+    /* Search Bar transforms from Pill to Card */
+    .search-pill-container {
+        border-radius: 24px;
+        /* Card shape */
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.98);
+        margin-top: 20px;
+    }
+
+    .search-form-flex {
+        flex-direction: column;
+        /* Stack vertically */
+        gap: 15px;
+    }
+
+    .search-group {
+        width: 100%;
+        padding: 0;
+        border-bottom: 1px solid #f3f4f6;
+        padding-bottom: 10px;
+    }
+
+    .search-select {
+        margin-top: 5px;
+    }
+
+    .search-btn-wrapper {
+        width: 100%;
+        padding-left: 0;
+        margin-top: 10px;
+    }
+
+    .btn-search-primary {
+        width: 100%;
+        /* Full width button */
+        padding: 12px;
+    }
 }
 
 .property-card {
@@ -743,33 +1514,183 @@ body {
     }
 }
 
+/* Card Container */
 .locality-card {
-    border-radius: 16px;
+    display: block;
+    background: #fff;
+    border-radius: 24px;
+    /* Super rounded = Cute */
     overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    background: white;
+    text-decoration: none;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Bouncy effect */
+    height: 100%;
 }
 
-.locality-card:not(.disabled-locality):hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+/* Hover: Float Up */
+.locality-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(34, 197, 94, 0.15);
+    /* Green Glow */
+    border-color: #86efac;
 }
 
-.img-overflow {
-    overflow: hidden;
+/* Image Wrapper */
+.img-wrapper {
     position: relative;
-    aspect-ratio: 4/3;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 24px;
+    /* Matches parent */
+    margin: 8px;
+    /* Gap creates a frame effect */
 }
 
-.locality-img {
+/* The Image */
+.img-wrapper img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform 0.6s ease;
+    border-radius: 16px;
 }
 
-.locality-card:hover .locality-img {
+/* Hover: Zoom Image */
+.locality-card:hover .img-wrapper img {
     transform: scale(1.1);
+}
+
+/* Cute Pin Icon Overlay */
+.pin-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    /* Hidden by default */
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #dc2626;
+    /* Red Pin */
+    font-size: 1.2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 2;
+}
+
+/* Show Pin on Hover */
+.locality-card:hover .pin-overlay {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Text Content */
+.card-content {
+    text-align: center;
+    padding: 12px 15px 20px 15px;
+}
+
+.card-content h5 {
+    margin-bottom: 4px;
+    font-size: 1.1rem;
+}
+
+.link-text {
+    font-size: 0.85rem;
+    color: #16a34a;
+    /* Green text */
+    font-weight: 500;
+    background: #f0fdf4;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .img-wrapper {
+        height: 140px;
+    }
+
+    .locality-card {
+        border-radius: 20px;
+    }
+
+    /* Show pin always on mobile because there is no hover */
+    .pin-overlay {
+        transform: translate(-50%, -50%) scale(1);
+        background: rgba(255, 255, 255, 0.9);
+    }
+}
+
+/* Card Container */
+.amenity-card {
+    background: #ffffff;
+    border-radius: 20px;
+    /* Soft corners */
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    /* Very faint border */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    /* Very subtle shadow initially */
+}
+
+/* Hover Effect: Card lifts up */
+.amenity-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+    border-color: rgba(34, 197, 94, 0.2);
+    /* Slight green border on hover */
+}
+
+/* The Circle Icon Wrapper */
+.icon-box {
+    width: 64px;
+    height: 64px;
+    background-color: #dcfce7;
+    /* Light Green Background */
+    color: #16a34a;
+    /* Dark Green Icon */
+    border-radius: 50%;
+    /* Makes it a perfect circle */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem auto;
+    /* Centers it and adds space below */
+    font-size: 1.75rem;
+    /* Icon size */
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect: Icon Colors Swap */
+.amenity-card:hover .icon-box {
+    background-color: #16a34a;
+    /* Circle becomes dark green */
+    color: #ffffff;
+    /* Icon becomes white */
+    transform: rotateY(180deg);
+    /* Optional: Fun 3D flip */
+}
+
+/* Typography */
+.amenity-card .card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.amenity-card .card-text {
+    font-size: 0.9rem;
+    color: #6b7280;
+    line-height: 1.4;
 }
 
 .disabled-locality {
@@ -1316,6 +2237,113 @@ body {
     /* Faster slide */
 }
 
+/* Container Layout */
+.gallery-section {
+    position: relative;
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+/* Marquee Wrapper */
+.marquee-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    gap: 20px;
+}
+
+/* The Moving Track */
+.marquee-track {
+    display: flex;
+    gap: 20px;
+    /* Space between images */
+    width: max-content;
+}
+
+/* Animations */
+.marquee-left {
+    animation: scrollLeft 30s linear infinite;
+}
+
+.marquee-right {
+    animation: scrollRight 30s linear infinite;
+}
+
+/* Hover: Pause animation so user can look at photo */
+.marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes scrollLeft {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+
+    /* Adjust based on image width */
+}
+
+@keyframes scrollRight {
+    0% {
+        transform: translateX(-50%);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* Image Cards - The "Cute" Look */
+.gallery-item {
+    width: 300px;
+    /* Fixed width */
+    height: 200px;
+    /* Fixed height */
+    flex-shrink: 0;
+    border-radius: 20px;
+    /* Rounded corners */
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Hover Effect on Image */
+.gallery-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Side Fades */
+.gallery-fade-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(90deg, #ffffff 0%, transparent 10%, transparent 90%, #ffffff 100%);
+    z-index: 2;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .gallery-item {
+        width: 220px;
+        height: 150px;
+    }
+}
+
 /* ================== MOBILE DETAIL PAGE STYLES ================== */
 
 /* 1. Hero Gallery Responsiveness */
@@ -1397,4 +2425,287 @@ body {
 
 .hover-lift:hover {
     transform: translateY(-3px);
+}
+
+/* Card Container */
+.category-card {
+    position: relative;
+    height: 320px;
+    /* Taller for better visual */
+    border-radius: 24px;
+    /* Cute rounded corners */
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease;
+}
+
+/* Hover: Lift Card */
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Image Wrapper for Zoom */
+.img-zoom-wrapper {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+.img-zoom-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Hover: Zoom Image */
+.category-card:hover .img-zoom-wrapper img {
+    transform: scale(1.15);
+}
+
+/* Gradient Overlay (Readable Text) */
+.category-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.5) 60%, transparent 100%);
+    z-index: 2;
+    transition: transform 0.4s ease;
+}
+
+/* Hover: Text moves up slightly */
+.category-card:hover .category-content {
+    transform: translateY(-5px);
+}
+
+/* Cute Icon Circle */
+.icon-circle {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Glass Badge (Top Right) */
+.category-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #15803d;
+    /* Green Text */
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Link Wrapper Fix */
+.category-card-link {
+    text-decoration: none;
+    display: block;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .category-card {
+        height: 250px;
+        /* Slightly shorter on mobile */
+        border-radius: 20px;
+    }
+
+    .category-content {
+        padding: 20px;
+    }
+
+    .h4 {
+        font-size: 1.25rem;
+    }
+}
+
+/* --- Property Card Design --- */
+.listing-card {
+    border: none;
+    border-radius: 20px;
+    /* Cute rounded corners */
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    /* Soft shadow */
+    transition: all 0.3s ease;
+    overflow: hidden;
+    height: 100%;
+    /* Equal height */
+}
+
+/* Hover Effect: Float Up */
+.listing-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Image Wrapper */
+.listing-img-wrapper {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+}
+
+.listing-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+/* Hover Zoom Image */
+.listing-card:hover .listing-img-wrapper img {
+    transform: scale(1.1);
+}
+
+/* Badges */
+.badge-status {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    z-index: 2;
+}
+
+.badge-city {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    z-index: 2;
+}
+
+/* Typography */
+.listing-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #1f2937;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.listing-location {
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+/* Price & Button Section */
+.listing-price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #1f2937;
+}
+
+.listing-price.on-request {
+    font-size: 0.9rem;
+    color: #16a34a;
+    /* Green */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-details {
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 8px 24px;
+    transition: all 0.2s;
+}
+
+.btn-details:hover {
+    background: #16a34a;
+    color: white;
+    border-color: #16a34a;
+}
+
+/* Footer Specs */
+.listing-footer {
+    background: #f9fafb;
+    border-top: 1px solid #f3f4f6;
+    padding: 12px 20px;
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+/* Price on Request Style */
+.price-request-text {
+    font-size: 0.9rem;
+    color: #16a34a;
+    /* Green */
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: #f0fdf4;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+/* Normal Price Style */
+.price-number {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #1f2937;
+}
+
+/* --- Filter Chips (Cute Pills) --- */
+.filter-chip {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 10px 24px !important;
+    /* Bigger click area */
+    border: 1px solid #e5e7eb !important;
+    background-color: #ffffff;
+    color: #6b7280;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+/* Hover Effect */
+.filter-chip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    border-color: #16a34a !important;
+    /* Green Border */
+    color: #16a34a;
+}
+
+/* Active State (Selected) */
+.filter-chip.active {
+    background-color: #16a34a !important;
+    /* Beautiful Green */
+    color: #ffffff !important;
+    border-color: #16a34a !important;
+    box-shadow: 0 5px 15px rgba(22, 163, 74, 0.3);
+    /* Green Glow */
 }

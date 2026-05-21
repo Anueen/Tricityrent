@@ -1,0 +1,230 @@
+/* =========================================
+   1. GLOBAL VARIABLES & TYPOGRAPHY
+   ========================================= */
+:root {
+    --primary-green: #16a34a;
+    --primary-dark: #15803d;
+    --text-dark: #0f172a;
+    --text-grey: #64748b;
+    --bg-light: #f8fafc;
+    --radius-xl: 1rem;
+    /* Rounded-4 equivalent */
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-dark);
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Links */
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: var(--primary-green);
+}
+
+/* Letter Spacing helper */
+.ls-1 {
+    letter-spacing: 0.5px;
+}
+
+/* =========================================
+   2. PHOTO GRID (Airbnb Style)
+   ========================================= */
+.photo-container {
+    height: 300px;
+    /* Mobile Height */
+    background-color: #e2e8f0;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.photo-item {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.2s ease;
+}
+
+/* Hover effect on images */
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.hover-zoom:hover,
+.photo-item:hover {
+    filter: brightness(0.9);
+}
+
+@media (min-width: 992px) {
+    .photo-container {
+        height: 500px;
+        /* Desktop Height - Big & Premium */
+    }
+}
+
+/* =========================================
+   3. QUICK STATS (Horizontal Scroll)
+   ========================================= */
+.stats-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+    /* Hide Scrollbar */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE */
+}
+
+.stats-scroll::-webkit-scrollbar {
+    display: none;
+    /* Chrome/Safari */
+}
+
+.stat-pill {
+    white-space: nowrap;
+    background: var(--bg-light);
+    border: 1px solid #e2e8f0;
+    padding: 8px 16px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+/* =========================================
+   4. STICKY SIDEBAR (Booking Card)
+   ========================================= */
+.sticky-card {
+    position: -webkit-sticky;
+    /* Safari */
+    position: sticky;
+    top: 100px;
+    /* Offset from Navbar */
+    z-index: 10;
+}
+
+.card {
+    border-color: #f1f5f9;
+}
+
+/* Buttons */
+.btn-success {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-success:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(22, 163, 74, 0.2);
+}
+
+/* =========================================
+   5. FAQ ACCORDION (Cleaner Look)
+   ========================================= */
+.accordion-button {
+    font-weight: 600;
+    color: var(--text-dark);
+    background-color: transparent;
+    box-shadow: none !important;
+    padding-left: 0;
+}
+
+.accordion-button:not(.collapsed) {
+    color: var(--primary-green);
+    background-color: transparent;
+}
+
+.accordion-body {
+    padding-left: 0;
+    color: var(--text-grey);
+}
+
+.accordion-item {
+    border: none;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* =========================================
+   6. GALLERY MODAL (Fullscreen)
+   ========================================= */
+.modal-fullscreen .modal-content {
+    background-color: rgba(0, 0, 0, 0.95);
+}
+
+.btn-close-white {
+    filter: invert(1) grayscale(100%) brightness(200%);
+    opacity: 0.8;
+}
+
+#modalImage {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+/* =========================================
+   7. ANIMATIONS & LOADING
+   ========================================= */
+@keyframes pulse {
+    0% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.6;
+    }
+}
+
+.animate-pulse {
+    animation: pulse 1.5s infinite;
+}
+
+/* Text alignment helpers */
+.text-justify {
+    text-align: justify;
+}
+
+/* =========================================
+   8. MOBILE RESPONSIVENESS
+   ========================================= */
+@media (max-width: 768px) {
+    .display-5 {
+        font-size: 1.75rem;
+        /* Smaller title on mobile */
+    }
+
+    .container-xl {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .sticky-card {
+        position: static;
+        /* Stack on bottom for mobile */
+        margin-top: 2rem;
+    }
+
+    /* On mobile, only show 1st image in grid, JS handles click */
+    .photo-container {
+        border-radius: 12px;
+    }
+}
